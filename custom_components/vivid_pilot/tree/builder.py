@@ -109,13 +109,17 @@ class TreeBuilder:
         )
 
     def _to_sort(self, leaves: list[TreeLeaf], labels: tuple[LabelNode, ...]) -> list[TreeLeaf]:
-        """Leaves without a room, minus the phones a label already groups."""
+        """Leaves without a room, minus every one of a phone a label already groups."""
         grouped = {
-            leaf.entity_id
+            leaf.device_id
             for label in labels
             if label.grouped
             for node in label.categories
             for leaf in node.leaves
             if self._labels.is_personal(leaf)
         }
-        return [leaf for leaf in leaves if leaf.entity_id not in grouped]
+        return [
+            leaf
+            for leaf in leaves
+            if not (self._labels.is_personal(leaf) and leaf.device_id in grouped)
+        ]

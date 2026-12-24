@@ -167,7 +167,7 @@ async def test_labels_stay_out_of_the_home(hass: HomeAssistant, phones: Phones, 
     members = hass.states.get("sensor.vivid_pilot_all_battery").attributes["entity_id"]
     assert not [entity_id for entity_id in members if "alpha" in entity_id]
     unassigned = [leaf.entity_id for leaf in loaded.runtime_data.tree.tree.unassigned]
-    assert "sensor.alpha_battery" not in unassigned
+    assert not [entity_id for entity_id in unassigned if "alpha" in entity_id]
 
 
 async def test_any_label_groups_lamps(hass: HomeAssistant, home, loaded) -> None:
