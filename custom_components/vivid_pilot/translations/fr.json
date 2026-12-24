@@ -179,7 +179,7 @@
     },
     "notify": {
       "name": "Notifier un groupe",
-      "description": "Envoie un message à tous les téléphones d'un groupe. Les groupes viennent de vos étiquettes Home Assistant.",
+      "description": "Envoie un message à tous les téléphones d'un groupe. Les groupes viennent de vos étiquettes Home Assistant. Demande Home Assistant 2026.5 ou plus récent.",
       "fields": {
         "groups": {
           "name": "Groupes",
@@ -231,7 +231,7 @@
       "message": "Aucun appareil du groupe n'a pu être joint."
     },
     "not_a_group": {
-      "message": "{entity_id} n'est pas un groupe de notification de Vivid Pilot."
+      "message": "Aucun groupe de notification de Vivid Pilot parmi : {entity_id}."
     }
   }
 }

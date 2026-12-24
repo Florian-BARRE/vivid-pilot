@@ -64,8 +64,22 @@ MESSAGE_TIMEOUT_SECONDS: Final = 15.0
 STRIP_PLATFORMS: Final = frozenset({"wled"})
 # Platforms whose entities aggregate others: never leaves of the tree.
 EXCLUDED_PLATFORMS: Final = frozenset({"group"})
-# Platforms of personal devices: a label group reads their notification,
-# position and battery only.
-PERSONAL_PLATFORMS: Final = frozenset({"mobile_app"})
+# Platforms of personal devices (phones, then health services, from the core or
+# HACS): a label group reads their notification, position and battery only. The
+# list cannot be complete: docs/concepts/labels.md states the limit.
+PERSONAL_PLATFORMS: Final = frozenset(
+    {
+        "mobile_app",
+        "dexcom",
+        "fitbit",
+        "garmin_connect",
+        "google_health",
+        "nightscout",
+        "oura",
+        "sleep_as_android",
+        "whoop",
+        "withings",
+    }
+)
 # Registry changes often come in bursts (renames, device moves).
 TREE_DEBOUNCE_SECONDS: Final = 1.0

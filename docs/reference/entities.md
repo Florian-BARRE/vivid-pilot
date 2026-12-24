@@ -78,7 +78,10 @@ And, by kind:
 
 ### `vivid_pilot.notify`
 
-Sends one message to every member of one or several label groups.
+Sends one message to every member of one or several label groups. Needs Home
+Assistant 2026.5 or later. A group that no longer exists is logged and skipped;
+the action is refused when none of them exists. See the
+[limit on failures](../concepts/labels.md#send-a-message).
 
 | Field     | Does                                                                              |
 | --------- | --------------------------------------------------------------------------------- |

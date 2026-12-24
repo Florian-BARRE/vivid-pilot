@@ -155,3 +155,29 @@ async def test_only_groups_are_accepted(hass: HomeAssistant, app) -> None:
         await _notify(hass, "notify.alpha")
     assert error.value.translation_key == "not_a_group"
     assert not app.plain
+
+
+async def test_a_vanished_group_does_not_stop_the_others(
+    hass: HomeAssistant, app, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Family has no phone left: Phones still gets the message, the log says why."""
+    device = er.async_get(hass).async_get("notify.alpha").device_id
+    dr.async_get(hass).async_update_device(device, labels={"phones"})
+    await hass.async_block_till_done()
+    await tick(hass)
+    assert hass.states.get(FAMILY) is None
+    await _notify(hass, [FAMILY, PHONES])
+    assert [name for name, _ in app.plain] == ["alpha", "beta"]
+    assert FAMILY in caplog.text
+
+
+async def test_a_group_outlives_its_phones_not_loaded(hass: HomeAssistant, app, loaded) -> None:
+    """The mobile app is not loaded: the group is still there, nobody is reached."""
+    for entity_id in ("notify.alpha", "notify.beta"):
+        hass.states.async_set(entity_id, "unavailable", {"restored": True})
+    loaded.runtime_data.tree.async_rebuild_now()
+    await tick(hass)
+    assert hass.states.get(PHONES) is not None
+    with pytest.raises(HomeAssistantError) as error:
+        await _notify(hass, PHONES)
+    assert error.value.translation_key == "nobody_notified"

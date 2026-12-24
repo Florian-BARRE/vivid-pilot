@@ -62,7 +62,7 @@ class LabelBuilder:
         return tuple(nodes)
 
     def is_personal(self, leaf: TreeLeaf) -> bool:
-        """True for a leaf of someone's phone, which belongs to no room."""
+        """True for a leaf of a personal device (a phone), which belongs to no room."""
         return self._detector.is_personal(leaf.platform)
 
     # ====== Helpers ======
@@ -75,7 +75,9 @@ class LabelBuilder:
             device = devices.async_get(entry.device_id) if entry.device_id else None
             if not entry.labels and not (device and device.labels):
                 continue
-            if self._detector.is_candidate(entry) and not self._leaves.is_orphan(entry.entity_id):
+            # Unlike in a room, an entity whose integration is not loaded stays a
+            # member: a phone without news is an unknown position, not an absence.
+            if self._detector.is_candidate(entry):
                 found.append((entry, device))
         return found
 
@@ -86,6 +88,6 @@ class LabelBuilder:
         override: Mapping[str, Any],
     ) -> TreeLeaf | None:
         leaf = self._leaves.build(entry, device, override, self._detector.detect)
-        if leaf is None or not self._detector.allows(entry.platform, leaf.category):
+        if leaf is None or not self._detector.allows(entry, leaf.category):
             return None
         return leaf

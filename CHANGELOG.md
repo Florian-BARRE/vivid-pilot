@@ -3,8 +3,8 @@
 ## Unreleased
 
 - **Label groups**: put a Home Assistant label on devices, whatever their room, and Vivid Pilot turns it into a group. First use: the phones. One label gives one notification for all of them, *Someone home*, *Everyone home* and the lowest battery; adding a phone is putting the label on it.
-- **New action "Notify a group"** (`vivid_pilot.notify`): pick the groups in a list, write the message; urgent, replace the previous one, open a page, picture. A phone out of reach does not stop the others.
-- An unknown position is never counted as an absence, and only the notification, position and battery of a phone are read, never its health data.
+- **New action "Notify a group"** (`vivid_pilot.notify`): pick the groups in a list, write the message; urgent, replace the previous one, open a page, picture. A phone out of reach, or a group that no longer exists, does not stop the others. Group notifications need Home Assistant 2026.5 or later.
+- An unknown position is never counted as an absence, even while the mobile app is not loaded. Only the notification, position and battery of a phone are read, never its health data; the same holds for the common health services (Withings, Fitbit, Garmin Connect…).
 - Any other label works too: lamps, LEDs, switches, openings, climate, batteries.
 - **Labels in the panel**, under the rooms, with a page that explains them and how to create a group, and a switch to leave a label aside. A phone in a label group no longer shows under "No room".
 

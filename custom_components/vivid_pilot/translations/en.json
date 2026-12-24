@@ -179,7 +179,7 @@
     },
     "notify": {
       "name": "Notify a group",
-      "description": "Send one message to every phone of a group. Groups come from your Home Assistant labels.",
+      "description": "Send one message to every phone of a group. Groups come from your Home Assistant labels. Needs Home Assistant 2026.5 or later.",
       "fields": {
         "groups": {
           "name": "Groups",
@@ -231,7 +231,7 @@
       "message": "No device of the group could be reached."
     },
     "not_a_group": {
-      "message": "{entity_id} is not a notification group of Vivid Pilot."
+      "message": "No notification group of Vivid Pilot among: {entity_id}."
     }
   }
 }

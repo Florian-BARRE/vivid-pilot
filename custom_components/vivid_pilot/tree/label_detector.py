@@ -1,9 +1,9 @@
 # ====== Code Summary ======
 # LabelDetector: guesses the category of an entity inside a label group. Same
 # rules as in a room (CategoryDetector), plus what only makes sense in a label
-# group: notification and position entities. Personal devices (phones) give
-# their notification, position and battery only: whatever else a phone
-# reports, health data included, is never read.
+# group: notification and position entities. Personal devices (phones, health
+# trackers) give their notification, position and battery only: whatever else
+# they report, health data included, is never read, even corrected by hand.
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ LABEL_DOMAINS: dict[str, Category] = {
     "device_tracker": Category.TRACKER,
 }
 PERSONAL_CATEGORIES: frozenset[Category] = frozenset(
-    {Category.NOTIFY, Category.TRACKER, Category.BATTERY, Category.IGNORED}
+    {Category.NOTIFY, Category.TRACKER, Category.BATTERY}
 )
 
 
@@ -35,12 +35,23 @@ class LabelDetector:
         return self._detector.is_candidate(entry)
 
     def is_personal(self, platform: str) -> bool:
-        """True for the platform of someone's phone."""
+        """True for the platform of someone's phone or health tracker."""
         return platform in self._personal_platforms
 
-    def allows(self, platform: str, category: Category) -> bool:
-        """False for what a personal device must not share, even set by hand."""
-        return not self.is_personal(platform) or category in PERSONAL_CATEGORIES
+    def allows(self, entry: er.RegistryEntry, category: Category) -> bool:
+        """False for what a personal device must not share.
+
+        A correction by hand may set such an entity aside, never rename its
+        data: a heart rate called "battery" is still a heart rate.
+        """
+        if not self.is_personal(entry.platform) or category is Category.IGNORED:
+            return True
+        detection = self.detect(entry)
+        return (
+            detection is not None
+            and detection.category is category
+            and category in PERSONAL_CATEGORIES
+        )
 
     def detect(self, entry: er.RegistryEntry) -> Detection | None:
         """Return the category of a candidate entity, or None if it has none."""

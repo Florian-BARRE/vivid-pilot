@@ -66,7 +66,8 @@ Beside the rooms, the tree holds one branch per Home Assistant label worn by a u
 
 - **Every label groups by default**; the panel leaves one aside (`nodes["label:<id>"].grouped = false` in the store). Labels on areas are ignored.
 - **A device has one room but several labels**, so label groups overlap: no home total, power, energy or memory.
-- `LabelDetector` adds two categories that only exist under a label: `notify` (`notify` entities) and `tracker` (`device_tracker` entities). From a personal device (`mobile_app`) only `notify`, `tracker` and `battery` are accepted, corrections by hand included, so health data never enters a group.
+- `LabelDetector` adds two categories that only exist under a label: `notify` (`notify` entities) and `tracker` (`device_tracker` entities). From a personal device (`PERSONAL_PLATFORMS`: the mobile app and the common health services) only `notify`, `tracker` and `battery` are accepted, and only when detection itself recognises them: a correction by hand can ignore such an entity, never turn a heart rate into a battery.
+- **An entity whose integration is not loaded stays a member** (a room drops it): a phone without news is an unknown position, and its notification group does not vanish.
 - **Node key** `label:<label_id>[__<category>]`: area ids have no `:`, so a label never reads as a room. Entity ids: `vivid_pilot_label_<label_id>_…`.
 - `HomePresenceSensor` has three answers: an unknown position gives *unknown* whenever it could change the answer.
 - `messaging/`: `GroupMessenger` sends to each member separately, in a bounded time, and raises only when nobody was reached. `notify.send_message` carries a title and a message only, so messages with data go through the mobile app's own action of each phone (`MobileAppActions`, the only code that knows the mobile app).

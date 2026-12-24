@@ -48,15 +48,31 @@ class Phones:
         self._entity(device.id, "sensor", f"{name}_heart_rate", "61")
         return device.id
 
+    def add_scale(self) -> str:
+        """Create the scale of a health service; return its device id."""
+        device = dr.async_get(self._hass).async_get_or_create(
+            config_entry_id=self._source.entry_id, identifiers={("test", "scale")}, name="scale"
+        )
+        self._entity(device.id, "sensor", "scale_skin", "33.1", "temperature", "withings")
+        self._entity(device.id, "sensor", "scale_battery", "70", "battery", "withings")
+        return device.id
+
     def tag(self, device_id: str, *labels: str) -> None:
         dr.async_get(self._hass).async_update_device(device_id, labels=set(labels))
 
     def _entity(
-        self, device_id: str, domain: str, uid: str, state: str, device_class=None, **kwargs
+        self,
+        device_id: str,
+        domain: str,
+        uid: str,
+        state: str,
+        device_class=None,
+        platform: str = "mobile_app",
+        **kwargs,
     ) -> None:
         entry = er.async_get(self._hass).async_get_or_create(
             domain,
-            "mobile_app",
+            platform,
             uid,
             suggested_object_id=uid,
             device_id=device_id,
@@ -119,15 +135,50 @@ async def test_adding_and_removing_a_phone_is_the_label(
     assert "notify.gamma" not in hass.states.get(NOTIFY).attributes["entity_id"]
 
 
-async def test_health_data_is_never_read(hass: HomeAssistant, phones: Phones, loaded) -> None:
+@pytest.mark.parametrize("category", ["temperature", "battery"])
+@pytest.mark.parametrize("sensor", ["sensor.alpha_heart_rate", "sensor.alpha_body_temperature"])
+async def test_health_data_is_never_read(
+    hass: HomeAssistant, phones: Phones, loaded, sensor: str, category: str
+) -> None:
     """Only notification, position and battery, even with a correction by hand."""
     runtime = loaded.runtime_data
-    runtime.store.data.overrides["sensor.alpha_heart_rate"] = {"category": "temperature"}
+    runtime.store.data.overrides[sensor] = {"category": category}
     runtime.tree.async_rebuild_now()
     await _settle(hass)
     label = runtime.tree.tree.labels[0]
     assert [node.category.value for node in label.categories] == ["notify", "tracker", "battery"]
     assert hass.states.get("sensor.vivid_pilot_label_phones_temperature") is None
+    batteries = [leaf.entity_id for leaf in label.categories[-1].leaves]
+    assert batteries == ["sensor.alpha_battery", "sensor.beta_battery"]
+
+
+async def test_health_services_share_their_battery_only(
+    hass: HomeAssistant, phones: Phones, loaded
+) -> None:
+    """A labelled scale is a personal device too: no temperature from it."""
+    phones.tag(phones.add_scale(), phones.label)
+    await _settle(hass)
+    label = loaded.runtime_data.tree.tree.labels[0]
+    assert [node.category.value for node in label.categories] == ["notify", "tracker", "battery"]
+    assert "sensor.scale_battery" in [leaf.entity_id for leaf in label.categories[-1].leaves]
+
+
+@pytest.mark.parametrize(
+    ("alpha", "any_home", "all_home"), [("home", "on", "unknown"), ("not_home", "unknown", "off")]
+)
+async def test_phone_not_loaded_stays_in_the_group(
+    hass: HomeAssistant, phones: Phones, loaded, alpha: str, any_home: str, all_home: str
+) -> None:
+    """Rebuilding while its integration is not loaded keeps it, position unknown."""
+    hass.states.async_set("device_tracker.alpha", alpha)
+    for entity_id in ("device_tracker.beta", "notify.beta", "sensor.beta_battery"):
+        hass.states.async_set(entity_id, "unavailable", {"restored": True})
+    loaded.runtime_data.tree.async_rebuild_now()
+    await _settle(hass)
+    assert hass.states.get(ANY_HOME).state == any_home
+    assert hass.states.get(ALL_HOME).state == all_home
+    assert hass.states.get(ALL_HOME).attributes["members_unknown"] == ["device_tracker.beta"]
+    assert "notify.beta" in hass.states.get(NOTIFY).attributes["entity_id"]
 
 
 @pytest.mark.parametrize(
