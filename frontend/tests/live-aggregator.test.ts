@@ -87,7 +87,7 @@ describe("LiveAggregator", () => {
       area_id: "bureau",
       categories: [{ category: "power", leaves: [leaf("sensor.p2", "power")] }],
     };
-    const tree: HomeTree = { rooms: [salon, bureau], unassigned: [], ignored: [] };
+    const tree: HomeTree = { rooms: [salon, bureau], unassigned: [], ignored: [], labels: [] };
     expect(aggregator.home(tree, states)).toEqual({
       lightsOn: 2,
       lightsTotal: 3,

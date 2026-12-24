@@ -31,6 +31,8 @@ const EDITABLE: CategoryId[] = [
   "battery",
   "power",
 ];
+/** Kinds that only exist under a label: they can be ignored, not changed. */
+const LABEL_ONLY = new Set<CategoryId>(["notify", "tracker"]);
 const SWITCHABLE = new Set<CategoryId>(["light", "led", "switch"]);
 const ROOM_ICON = "M4 21V9l8-6 8 6v12M9 21v-6h6v6";
 
@@ -90,7 +92,8 @@ export class VividPilotLeafEditor extends LitElement {
           </button>
         </header>
         ${this.error ? html`<p class="error" role="alert">${this.error}</p>` : nothing}
-        ${this.renderCategory(model, leaf)} ${this.renderRoom(model, leaf, room?.area_id ?? null)}
+        ${this.renderCategory(model, leaf)}
+        ${LABEL_ONLY.has(leaf.category) ? nothing : this.renderRoom(model, leaf, room?.area_id ?? null)}
         ${
           SWITCHABLE.has(leaf.category) || leaf.category === "power"
             ? html`<vivid-pilot-leaf-power
@@ -120,18 +123,19 @@ export class VividPilotLeafEditor extends LitElement {
     const pick = (category: CategoryId | null) =>
       this.run(() => model.api.setCategory(leaf.entity_id, category));
     const manual = leaf.source === "manual";
+    const choices = LABEL_ONLY.has(leaf.category) ? [leaf.category] : EDITABLE;
     return html`
       <section class="block">
         <h2>${renderIcon(UI_ICONS.layers, "currentColor", 16)} ${t("category")}</h2>
         <div class="choices">
-          ${EDITABLE.map(
+          ${choices.map(
             (category) =>
               html`<button
                 type="button"
                 aria-pressed=${leaf.category === category ? "true" : "false"}
                 class="chip ${leaf.category === category ? "on" : ""}"
                 style="--accent: ${CATEGORIES[category].color}"
-                @click=${() => pick(category)}
+                @click=${() => pick(LABEL_ONLY.has(category) ? null : category)}
               >
                 ${renderIcon(CATEGORIES[category].icon, CATEGORIES[category].color, 15)}
                 ${CATEGORIES[category].label}

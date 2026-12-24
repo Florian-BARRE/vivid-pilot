@@ -1,6 +1,6 @@
 // ====== Code Summary ======
 // VividPilotTree: the left-hand tree (Maison → rooms → categories). Rooms
-// expand in place; home, a room, a category, "no room" and "ignored"
+// expand in place; the labels (VividPilotLabelList) sit under them; home, a room, a category, "no room" and "ignored"
 // are all clickable and fire "vp-select" with the node key ("all",
 // "<area>", "<area>__<category>", "unassigned", "ignored").
 
@@ -109,6 +109,7 @@ export class VividPilotTree extends LitElement {
           </button>
         </div>
         <div class="rooms">${model.rooms.map((room) => this.renderRoom(room))}</div>
+        <vivid-pilot-label-list .model=${model} selected=${this.selected}></vivid-pilot-label-list>
         ${this.renderExtra("unassigned", t("node_unassigned"), UI_ICONS.inbox, model.payload.tree.unassigned.length, true)}
         ${this.renderExtra("ignored", t("node_ignored"), UI_ICONS.hidden, model.payload.tree.ignored.length, false)}
       </nav>
