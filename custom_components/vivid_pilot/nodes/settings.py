@@ -5,12 +5,12 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from ..tree import Category, HomeTree, TreeLeaf
-from .node_key import NodeKey
+from ..tree import Category, HomeTree, LabelNode, RoomNode, TreeLeaf
+from .node_key import LABEL_PREFIX, NodeKey
 
 # Categories a light group drives, and those a memory may cover.
 LIGHT_CATEGORIES: tuple[Category, ...] = (Category.LIGHT, Category.LED)
@@ -53,6 +53,15 @@ class NodeSettings:
         }
 
 
+def ungrouped_labels(nodes: Mapping[str, Mapping[str, Any]]) -> frozenset[str]:
+    """Labels switched off in the panel; every other label groups by itself."""
+    return frozenset(
+        key.removeprefix(LABEL_PREFIX)
+        for key, raw in nodes.items()
+        if key.startswith(LABEL_PREFIX) and not raw.get("grouped", True)
+    )
+
+
 class NodeMembers:
     """Resolve the leaves of a node, its group members and its memory members."""
 
@@ -68,18 +77,21 @@ class NodeMembers:
         wanted = set(categories)
         if key.category is not None:
             wanted &= {key.category}
-        rooms = (
-            self._tree.rooms
-            if key.area_id is None
-            else [room for room in self._tree.rooms if room.area_id == key.area_id]
-        )
         return [
             leaf
-            for room in rooms
-            for node in room.categories
+            for branch in self._branches(key)
+            for node in branch.categories
             if node.category in wanted
             for leaf in node.leaves
         ]
+
+    def _branches(self, key: NodeKey) -> Sequence[RoomNode | LabelNode]:
+        """The rooms or the label group a node covers."""
+        if key.label_id is not None:
+            return [label for label in self._tree.groups if label.label_id == key.label_id]
+        if key.area_id is None:
+            return self._tree.rooms
+        return [room for room in self._tree.rooms if room.area_id == key.area_id]
 
     def group(self, key: NodeKey, categories: tuple[Category, ...]) -> list[str]:
         """Entity ids the node's group drives."""

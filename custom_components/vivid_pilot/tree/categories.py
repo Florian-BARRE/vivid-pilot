@@ -24,6 +24,8 @@ class Category(StrEnum):
     ILLUMINANCE = "illuminance"
     BATTERY = "battery"  # battery levels (diagnostic entities included)
     POWER = "power"  # power meters, used by the power aggregates
+    NOTIFY = "notify"  # label groups only: what receives a notification
+    TRACKER = "tracker"  # label groups only: what has a position (phones)
     IGNORED = "ignored"  # manual only: left out of the tree
 
     @classmethod
@@ -50,6 +52,17 @@ CATEGORY_ORDER: tuple[Category, ...] = (
     Category.ILLUMINANCE,
     Category.BATTERY,
     Category.POWER,
+)
+
+# Categories a room never has: they only exist under a label.
+LABEL_ONLY: frozenset[Category] = frozenset({Category.NOTIFY, Category.TRACKER})
+
+# Categories of a label group, in display order. No power: a labelled device
+# already counts in its room, and a label is not a total.
+LABEL_CATEGORY_ORDER: tuple[Category, ...] = (
+    Category.NOTIFY,
+    Category.TRACKER,
+    *(category for category in CATEGORY_ORDER if category is not Category.POWER),
 )
 
 

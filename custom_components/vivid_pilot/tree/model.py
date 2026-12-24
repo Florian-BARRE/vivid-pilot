@@ -1,7 +1,8 @@
 # ====== Code Summary ======
-# The tree data model: Home (all) -> RoomNode (one per HA area) ->
-# CategoryNode -> TreeLeaf (a real HA entity). Plain immutable data, with a
-# to_dict() used by the websocket API. Building it is TreeBuilder's job.
+# The tree data model: Home (all) -> RoomNode (one per HA area) or LabelNode
+# (one per HA label in use) -> CategoryNode -> TreeLeaf (a real HA entity).
+# Plain immutable data, with a to_dict() used by the websocket API. Building it
+# is TreeBuilder's job.
 
 from __future__ import annotations
 
@@ -84,12 +85,41 @@ class RoomNode:
 
 
 @dataclass(frozen=True, slots=True)
+class LabelNode:
+    """One HA label and its non-empty categories; grouped is False when switched off."""
+
+    label_id: str
+    name: str
+    icon: str | None
+    color: str | None
+    grouped: bool
+    categories: tuple[CategoryNode, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        """Serialise for the panel."""
+        return {
+            "label_id": self.label_id,
+            "name": self.name,
+            "icon": self.icon,
+            "color": self.color,
+            "grouped": self.grouped,
+            "categories": [node.to_dict() for node in self.categories],
+        }
+
+
+@dataclass(frozen=True, slots=True)
 class HomeTree:
-    """The whole tree: rooms with at least one leaf, plus leaves without area."""
+    """The whole tree: rooms and labels with at least one leaf, plus leaves without area."""
 
     rooms: tuple[RoomNode, ...] = ()
     unassigned: tuple[TreeLeaf, ...] = ()
     ignored: tuple[TreeLeaf, ...] = field(default=())
+    labels: tuple[LabelNode, ...] = ()
+
+    @property
+    def groups(self) -> tuple[LabelNode, ...]:
+        """The labels that group: every label except those switched off."""
+        return tuple(label for label in self.labels if label.grouped)
 
     def to_dict(self) -> dict[str, Any]:
         """Serialise for the panel."""
@@ -97,4 +127,5 @@ class HomeTree:
             "rooms": [room.to_dict() for room in self.rooms],
             "unassigned": [leaf.to_dict() for leaf in self.unassigned],
             "ignored": [leaf.to_dict() for leaf in self.ignored],
+            "labels": [label.to_dict() for label in self.labels],
         }

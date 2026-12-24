@@ -1,0 +1,28 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "any_home": {
+        "default": "mdi:home-off-outline",
+        "state": {
+          "on": "mdi:home-account"
+        }
+      },
+      "all_home": {
+        "default": "mdi:home-outline",
+        "state": {
+          "on": "mdi:home-heart"
+        }
+      }
+    },
+    "notify": {
+      "group_notify": {
+        "default": "mdi:message-badge-outline"
+      }
+    }
+  },
+  "services": {
+    "notify": {
+      "service": "mdi:message-badge-outline"
+    }
+  }
+}

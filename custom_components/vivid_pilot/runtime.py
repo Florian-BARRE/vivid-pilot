@@ -16,7 +16,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.event import async_track_state_change_event
 from homeassistant.loader import async_get_integration
 
-from .api import PanelHub, PayloadBuilder, PilotServices, PilotWebsocketApi
+from .api import NotifyService, PanelHub, PayloadBuilder, PilotServices, PilotWebsocketApi
 from .const import (
     CURRENT_TRANSLATION_KEYS,
     DEFAULT_BATTERY_LOW,
@@ -26,6 +26,7 @@ from .const import (
     EXCLUDED_PLATFORMS,
     HOME_DEVICE_NAMES,
     MEMORY_DEBOUNCE_SECONDS,
+    MESSAGE_TIMEOUT_SECONDS,
     PANEL_BUNDLE_FILE,
     PANEL_ELEMENT_NAME,
     PANEL_FRONTEND_DIR,
@@ -33,6 +34,7 @@ from .const import (
     PANEL_STATIC_URL,
     PANEL_TITLE,
     PANEL_URL_PATH,
+    PERSONAL_PLATFORMS,
     SIGNAL_REFRESH,
     STORAGE_KEY,
     STORAGE_VERSION,
@@ -43,11 +45,20 @@ from .control import GroupController
 from .entities import FACTORIES, EntityCatalog, EntitySpec, EntitySync, PilotContext
 from .language import in_language
 from .memory import MemoryEngine
-from .nodes import NodeMembers
+from .messaging import GroupMessenger, MobileAppActions
+from .nodes import NodeMembers, ungrouped_labels
 from .panel import PanelRegistrar, PanelSettings
 from .power import PowerModel, PowerSettings
 from .storage import PilotStore
-from .tree import CategoryDetector, DetectorSettings, HomeTree, PilotTree, TreeBuilder
+from .tree import (
+    CategoryDetector,
+    DetectorSettings,
+    HomeTree,
+    LabelBuilder,
+    LabelDetector,
+    PilotTree,
+    TreeBuilder,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -63,12 +74,14 @@ class PilotRuntime:
     power: PowerModel
     memory: MemoryEngine
     groups: GroupController
+    messenger: GroupMessenger
     catalog: EntityCatalog
     entities: EntitySync
     hub: PanelHub
     panel: PanelRegistrar
     api: PilotWebsocketApi
     services: PilotServices
+    notify_service: NotifyService
     specs: list[EntitySpec] = field(default_factory=list)
     _unsubscribers: list[CALLBACK_TYPE] = field(default_factory=list)
     _untrack: CALLBACK_TYPE | None = None
@@ -88,9 +101,12 @@ class PilotRuntime:
         )
         tree = PilotTree(
             hass,
-            TreeBuilder(hass, detector),
+            TreeBuilder(
+                hass, detector, LabelBuilder(hass, LabelDetector(detector, PERSONAL_PLATFORMS))
+            ),
             overrides=lambda: store.data.overrides,
             debounce_seconds=TREE_DEBOUNCE_SECONDS,
+            ungrouped=lambda: ungrouped_labels(store.data.nodes),
         )
 
         def members() -> NodeMembers:
@@ -107,6 +123,7 @@ class PilotRuntime:
                 default_voltage=DEFAULT_STRIP_VOLTAGE,
             ),
         )
+        messenger = GroupMessenger(hass, MobileAppActions(hass), DOMAIN, MESSAGE_TIMEOUT_SECONDS)
         context = PilotContext(
             hass=hass,
             domain=DOMAIN,
@@ -115,6 +132,7 @@ class PilotRuntime:
             groups=groups,
             memory=memory,
             power=power,
+            messenger=messenger,
             battery_low=lambda: float(store.data.settings.get("battery_low", DEFAULT_BATTERY_LOW)),
             energy_interval=ENERGY_INTERVAL_SECONDS,
         )
@@ -139,15 +157,18 @@ class PilotRuntime:
             power=power,
             memory=memory,
             groups=groups,
+            messenger=messenger,
             catalog=EntityCatalog(in_language(HOME_DEVICE_NAMES, hass.config.language)),
             entities=EntitySync(hass, context, FACTORIES),
             hub=hub,
             panel=panel,
             api=None,  # type: ignore[arg-type]  # set right below (needs the runtime)
             services=None,  # type: ignore[arg-type]
+            notify_service=None,  # type: ignore[arg-type]
         )
         runtime.api = PilotWebsocketApi(hass, runtime, DOMAIN)
         runtime.services = PilotServices(hass, runtime, DOMAIN)
+        runtime.notify_service = NotifyService(hass, runtime, DOMAIN)
         hub.set_builder(PayloadBuilder(hass, runtime, DOMAIN))
         return runtime
 
@@ -162,6 +183,7 @@ class PilotRuntime:
         self._on_tree(self.tree.tree)
         self.api.register()
         self.services.register()
+        self.notify_service.register()
         await self.panel.register()
         _LOGGER.info("END vivid_pilot runtime start (rooms=%d)", len(self.tree.tree.rooms))
 
@@ -170,6 +192,7 @@ class PilotRuntime:
         _LOGGER.info("START vivid_pilot runtime stop")
         self.panel.unregister()
         self.services.unregister()
+        self.notify_service.unregister()
         for unsubscribe in self._unsubscribers:
             unsubscribe()
         if self._untrack:
@@ -208,8 +231,8 @@ class PilotRuntime:
             self._untrack = None
         watched = {
             leaf.entity_id
-            for room in tree.rooms
-            for node in room.categories
+            for branch in (*tree.rooms, *tree.groups)
+            for node in branch.categories
             for leaf in node.leaves
         }
         watched |= self.power.inputs()

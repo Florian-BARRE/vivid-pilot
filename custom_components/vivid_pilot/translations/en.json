@@ -50,6 +50,20 @@
       },
       "presence": {
         "name": "Presence"
+      },
+      "any_home": {
+        "name": "Someone home",
+        "state": {
+          "on": "Yes",
+          "off": "No"
+        }
+      },
+      "all_home": {
+        "name": "Everyone home",
+        "state": {
+          "on": "Yes",
+          "off": "No"
+        }
       }
     },
     "sensor": {
@@ -125,6 +139,11 @@
       "switch_energy": {
         "name": "Switches energy"
       }
+    },
+    "notify": {
+      "group_notify": {
+        "name": "Group notification"
+      }
     }
   },
   "services": {
@@ -157,6 +176,62 @@
           "description": "Node key: all, an area id (salon), or an area id and a category (salon__led)."
         }
       }
+    },
+    "notify": {
+      "name": "Notify a group",
+      "description": "Send one message to every phone of a group. Groups come from your Home Assistant labels.",
+      "fields": {
+        "groups": {
+          "name": "Groups",
+          "description": "Who receives the message. Pick one or several groups: a phone in two groups receives it once."
+        },
+        "title": {
+          "name": "Title",
+          "description": "First line of the notification, in bold."
+        },
+        "message": {
+          "name": "Message",
+          "description": "Text of the notification."
+        },
+        "urgent": {
+          "name": "Urgent",
+          "description": "Deliver at once, even when the phone sleeps or a focus mode is on."
+        },
+        "tag": {
+          "name": "Replace the previous one",
+          "description": "A word of your choice. A new notification with the same word replaces the previous one instead of adding up."
+        },
+        "thread": {
+          "name": "Stack together",
+          "description": "A word of your choice. Notifications with the same word are stacked together on the phone."
+        },
+        "link": {
+          "name": "Open on tap",
+          "description": "Dashboard or web address opened by a tap on the notification."
+        },
+        "image": {
+          "name": "Picture",
+          "description": "Address of a picture shown in the notification."
+        },
+        "data": {
+          "name": "Advanced data",
+          "description": "Anything else the Home Assistant app accepts, such as action buttons. Leave empty if you do not need it."
+        }
+      },
+      "sections": {
+        "options": {
+          "name": "More options",
+          "description": "Replace, stack, open a page, add a picture."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "nobody_notified": {
+      "message": "No device of the group could be reached."
+    },
+    "not_a_group": {
+      "message": "{entity_id} is not a notification group of Vivid Pilot."
     }
   }
 }

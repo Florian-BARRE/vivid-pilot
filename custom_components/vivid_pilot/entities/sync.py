@@ -15,6 +15,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .base import PilotContext, PilotEntity
 from .catalog import EntitySpec
+from .label_devices import LabelDevices
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -36,6 +37,7 @@ class EntitySync:
         self._adders: dict[str, AddEntitiesCallback] = {}
         self._entities: dict[str, PilotEntity] = {}
         self._specs: list[EntitySpec] = []
+        self._label_devices = LabelDevices(hass, context.domain)
 
     @callback
     def register_platform(self, platform: str, add_entities: AddEntitiesCallback) -> None:
@@ -67,6 +69,7 @@ class EntitySync:
         self._specs = specs
         for platform in list(self._adders):
             self._apply(platform)
+        self._label_devices.update(specs)
 
     @callback
     def _apply(self, platform: str) -> None:
