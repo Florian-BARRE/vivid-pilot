@@ -5,6 +5,7 @@
 #   leaf/update   category and options (nominal power, voltage, upstream, counted)
 #   leaf/area     move an entity (or its whole device) to another room
 #   node/update   memory on/off, memory categories, memory / group exclusions
+#   label/update  group a label, or leave it aside
 #   memory/save, memory/restore, memory/forget, group/turn_on, group/turn_off
 #   settings/update
 # Every change is written to the store, then the runtime rebuilds what
@@ -21,9 +22,10 @@ from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import label_registry as lr
 
 from ..nodes import MEMORY_CAPABLE, NodeKey
-from ..tree import Category
+from ..tree import LABEL_ONLY, Category
 
 if TYPE_CHECKING:
     from ..runtime import PilotRuntime
@@ -88,6 +90,11 @@ class PilotWebsocketApi:
                     vol.Optional("group_excluded"): [str],
                 },
                 self._node_update,
+            ),
+            (
+                "label/update",
+                {vol.Required("label_id"): str, vol.Required("grouped"): bool},
+                self._label_update,
             ),
             ("memory/save", NODE, self._memory_save),
             ("memory/restore", NODE, self._memory_restore),
@@ -179,7 +186,7 @@ class PilotWebsocketApi:
             override = overrides.setdefault(entity_id, {})
             if "category" in msg:
                 category = msg["category"]
-                if category is not None and Category.parse(category) is None:
+                if category is not None and Category.parse(category) in (None, *LABEL_ONLY):
                     raise ValueError(f"Unknown category: {category}")
                 _set(override, "category", category)
             for name, value in msg.get("options", {}).items():
@@ -216,6 +223,18 @@ class PilotWebsocketApi:
             if name in msg:
                 node[name] = sorted(set(msg[name]))
         self._changed(rebuild=False)
+
+    async def _label_update(self, connection: Any, msg: dict[str, Any]) -> None:
+        if lr.async_get(self._hass).async_get_label(msg["label_id"]) is None:
+            raise ValueError("Unknown label")
+        nodes = self._runtime.store.data.nodes
+        key = str(NodeKey(label_id=msg["label_id"]))
+        # Grouping is the default: only a label left aside is stored.
+        if msg["grouped"]:
+            nodes.pop(key, None)
+        else:
+            nodes[key] = {"grouped": False}
+        self._changed(rebuild=True)
 
     async def _memory_save(self, connection: Any, msg: dict[str, Any]) -> dict[str, Any]:
         """Store now; the reason tells the panel why nothing was stored."""

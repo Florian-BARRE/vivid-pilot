@@ -28,6 +28,10 @@ with the [installation](../README.md#installation).
     <td width="50%" valign="top"><a href="concepts/memory.md"><img src="assets/headers/memory.jpg" alt="Lighting memory" width="100%" /></a><br /><b><a href="concepts/memory.md">Lighting memory</a></b><br /><sub>Each room remembers its last lighting and gives it back in one tap.</sub></td>
     <td width="50%" valign="top"><a href="reference/entities.md"><img src="assets/headers/entities.jpg" alt="Entities and services" width="100%" /></a><br /><b><a href="reference/entities.md">Entities and services</a></b><br /><sub>Every generated entity, its attributes, and the services.</sub></td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="concepts/labels.md"><img src="assets/headers/labels.jpg" alt="Label groups" width="100%" /></a><br /><b><a href="concepts/labels.md">Label groups</a></b><br /><sub>All the phones, the Christmas lights: one label, one group for your automations.</sub></td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## Guides

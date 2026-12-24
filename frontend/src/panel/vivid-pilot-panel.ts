@@ -213,7 +213,16 @@ export class VividPilotPanel extends LitElement {
         <aside class="enter">
           <vivid-pilot-tree .model=${model} selected=${this.selected}></vivid-pilot-tree>
         </aside>
-        <main><vivid-pilot-node .model=${model} selected=${this.selected}></vivid-pilot-node></main>
+        <main>
+          ${
+            this.selected === "labels"
+              ? html`<vivid-pilot-labels-view .model=${model}></vivid-pilot-labels-view>`
+              : html`<vivid-pilot-node
+                  .model=${model}
+                  selected=${this.selected}
+                ></vivid-pilot-node>`
+          }
+        </main>
       `,
     );
   }

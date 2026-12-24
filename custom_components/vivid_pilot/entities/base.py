@@ -5,7 +5,9 @@
 # home), translated name, suggested entity id, live refresh on the signal, and
 # the card contract: every state carries `vivid_pilot_node` (all, salon,
 # salon__light…) and `vivid_pilot_kind` (group, state, mean, power…), so
-# cards find generated entities without ever reading names.
+# cards find generated entities without ever reading names. A label group
+# carries `vivid_pilot_label` and `vivid_pilot_category` instead of the node:
+# cards that only know rooms leave it alone.
 
 from __future__ import annotations
 
@@ -22,6 +24,7 @@ from ..const import NODE_MODELS
 from ..control import GroupController
 from ..language import in_language
 from ..memory import MemoryEngine
+from ..messaging import GroupMessenger
 from ..nodes import NodeMembers
 from ..power import PowerModel
 from .catalog import EntitySpec
@@ -38,6 +41,7 @@ class PilotContext:
     groups: GroupController
     memory: MemoryEngine
     power: PowerModel
+    messenger: GroupMessenger
     battery_low: Callable[[], float]
     energy_interval: float
 
@@ -59,9 +63,7 @@ class PilotEntity(Entity):
             identifiers={(context.domain, spec.device.identifier)},
             name=spec.device.name,
             manufacturer="Vivid Pilot",
-            model=in_language(NODE_MODELS, context.hass.config.language)[
-                0 if spec.device.area_id is None else 1
-            ],
+            model=in_language(NODE_MODELS, context.hass.config.language)[spec.device.kind],
             # Matched by name to the existing area of the room.
             suggested_area=spec.device.name if spec.device.area_id else None,
         )
@@ -74,9 +76,19 @@ class PilotEntity(Entity):
     def extra_state_attributes(self) -> dict[str, Any]:
         """The card contract, then the entity's own attributes."""
         return {
-            "vivid_pilot_node": str(self._spec.node),
+            **self._place(),
             "vivid_pilot_kind": self._spec.kind,
             **self._attributes(),
+        }
+
+    def _place(self) -> dict[str, Any]:
+        """Where the entity sits: a node of the rooms' tree, or a label group."""
+        node = self._spec.node
+        if node.label_id is None:
+            return {"vivid_pilot_node": str(node)}
+        return {
+            "vivid_pilot_label": node.label_id,
+            "vivid_pilot_category": node.category.value if node.category else None,
         }
 
     def _attributes(self) -> dict[str, Any]:

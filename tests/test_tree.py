@@ -19,6 +19,8 @@ from custom_components.vivid_pilot.tree import (
     CategoryDetector,
     DetectorSettings,
     HomeTree,
+    LabelBuilder,
+    LabelDetector,
     LeafSource,
     PilotTree,
     TreeBuilder,
@@ -29,6 +31,12 @@ SETTINGS = DetectorSettings(
     strip_platforms=frozenset({"wled"}),
     excluded_platforms=frozenset({"group"}),
 )
+
+
+def _builder(hass: HomeAssistant) -> TreeBuilder:
+    detector = CategoryDetector(SETTINGS)
+    labels = LabelBuilder(hass, LabelDetector(detector, frozenset({"mobile_app"})))
+    return TreeBuilder(hass, detector, labels)
 
 
 def _categories(tree: HomeTree, room: str) -> dict[str, list[str]]:
@@ -89,7 +97,7 @@ def home(hass: HomeAssistant) -> dict[str, str]:
 
 async def test_detection_and_placement(hass: HomeAssistant, home: dict[str, str]) -> None:
     """Roles come from the registries, rooms from areas, noise is left out."""
-    tree = TreeBuilder(hass, CategoryDetector(SETTINGS)).build({})
+    tree = _builder(hass).build({})
 
     assert [room.name for room in tree.rooms] == ["Chambre", "Salon"]
     assert _categories(tree, "Salon") == {
@@ -107,7 +115,7 @@ async def test_detection_and_placement(hass: HomeAssistant, home: dict[str, str]
 async def test_overrides(hass: HomeAssistant, home: dict[str, str]) -> None:
     """A manual category wins; 'ignored' takes the leaf out of the rooms."""
     overrides = {home["plug"]: {"category": "light"}, home["temp"]: {"category": "ignored"}}
-    tree = TreeBuilder(hass, CategoryDetector(SETTINGS)).build(overrides)
+    tree = _builder(hass).build(overrides)
 
     salon = _categories(tree, "Salon")
     assert sorted(salon["light"]) == sorted([home["lamp"], home["plug"]])
@@ -125,7 +133,7 @@ async def test_overrides(hass: HomeAssistant, home: dict[str, str]) -> None:
 
 async def test_live_rebuild(hass: HomeAssistant, home: dict[str, str]) -> None:
     """Moving the device to another area rebuilds the tree and notifies."""
-    engine = PilotTree(hass, TreeBuilder(hass, CategoryDetector(SETTINGS)), lambda: {}, 1.0)
+    engine = PilotTree(hass, _builder(hass), lambda: {}, 1.0)
     engine.async_start()
     received: list[HomeTree] = []
     engine.async_subscribe(received.append)

@@ -1,6 +1,6 @@
 // ====== Code Summary ======
 // VividPilotNode: the right-hand view of the selected node — home, a room,
-// a category of a room, "no room" or "ignored". A hero with live
+// a label, a category of any of them, "no room" or "ignored". A hero with live
 // aggregates and actions (restore, turn off, memory settings), then one card
 // per category; a card header opens that category, a leaf opens its editor.
 
@@ -13,10 +13,12 @@ import { UI_ICONS } from "../theme/ui-icons";
 import { sharedStyles, themeTokens } from "../theme/styles";
 import { nodeViewStyles } from "./node-view.styles";
 import { CATEGORIES, reasonLabel } from "../tree/categories";
+import { deviceCount } from "../tree/labels";
 import type { PanelModel } from "../tree/panel-model";
 import {
-  nodeKey,
+  childKey,
   parseNodeKey,
+  type LabelNode,
   type CategoryNode,
   type CategoryId,
   type TreeLeaf,
@@ -33,6 +35,7 @@ interface ViewData {
   cards: CategoryNode[];
   areaId: string | null;
   category: CategoryId | null;
+  label?: LabelNode;
 }
 
 export class VividPilotNode extends LitElement {
@@ -62,7 +65,8 @@ export class VividPilotNode extends LitElement {
         category: null,
       };
     }
-    const { areaId, category } = parseNodeKey(this.selected);
+    const { areaId, labelId, category } = parseNodeKey(this.selected);
+    if (labelId) return this.labelData(model, labelId, category);
     const room = areaId ? model.room(areaId) : undefined;
     const leaves = room
       ? room.categories.flatMap((node) => node.leaves)
@@ -83,6 +87,21 @@ export class VividPilotNode extends LitElement {
     };
   }
 
+  private labelData(model: PanelModel, labelId: string, category: CategoryId | null): ViewData {
+    const label = model.label(labelId);
+    const cards = byCategory(label?.categories.flatMap((node) => node.leaves) ?? []);
+    return {
+      key: this.selected,
+      eyebrow: category ? t("crumb_label", { label: label?.name ?? labelId }) : t("labels"),
+      heading: category ? CATEGORIES[category].label : (label?.name ?? labelId),
+      note: category || !label ? "" : plural("devices", deviceCount(label)),
+      cards: cards.filter((node) => !category || node.category === category),
+      areaId: null,
+      category,
+      label,
+    };
+  }
+
   protected override render() {
     const model = this.model;
     if (!model) return nothing;
@@ -93,6 +112,14 @@ export class VividPilotNode extends LitElement {
       html`<div class="view">
         ${this.renderHero(model, view)}
         ${
+          view.label && !view.category
+            ? html`<vivid-pilot-label-tools
+                .model=${model}
+                .label=${view.label}
+              ></vivid-pilot-label-tools>`
+            : nothing
+        }
+        ${
           view.cards.length === 0
             ? html`<p class="muted empty">${t("nothing_here")}</p>`
             : html`<div
@@ -100,7 +127,7 @@ export class VividPilotNode extends LitElement {
               >
                 ${view.cards.map((node) => this.renderCard(model, view, node))}
                 ${
-                  view.key
+                  view.key && !view.label
                     ? html`<vivid-pilot-power-sources
                         .model=${model}
                         .areaId=${view.areaId}
@@ -118,7 +145,7 @@ export class VividPilotNode extends LitElement {
     const fmt = (value: number) => model.aggregator.formatNumber(value);
     const chips: Array<[string, string, string, string]> = [];
     if (view.key) {
-      const power = model.power(view.areaId, view.category);
+      const power = model.powerOf(view.key);
       if (power !== null)
         chips.push([UI_ICONS.bolt, "#f5b042", t("chip_power"), `${fmt(power)} W`]);
       // Lamps and LEDs, as the side tree and the room's button count them.
@@ -137,6 +164,7 @@ export class VividPilotNode extends LitElement {
             : `${fmt(range.min)} – ${fmt(range.max)} °C`;
         chips.push([UI_ICONS.thermometer, "#5aa9ff", t("chip_temperature"), text]);
       }
+      chips.push(...this.phoneChips(model, view));
     }
     const info = view.key ? model.node(view.key) : undefined;
     const switchable = view.key && (view.category ? SWITCHABLE.has(view.category) : true) && info;
@@ -196,6 +224,26 @@ export class VividPilotNode extends LitElement {
     `;
   }
 
+  /** Who is home and the lowest battery, for a label. */
+  private phoneChips(model: PanelModel, view: ViewData): Array<[string, string, string, string]> {
+    if (!view.label) return [];
+    const chip = (category: CategoryId, label: string, read: (node: CategoryNode) => string) =>
+      view.cards
+        .filter((node) => node.category === category)
+        .map((node): [string, string, string, string] => {
+          const meta = CATEGORIES[category];
+          return [meta.icon, meta.color, label, read(node)];
+        });
+    const { aggregator, hass } = model;
+    return [
+      ...chip("tracker", t("chip_home"), (node) => aggregator.category(node, hass.states).text),
+      ...chip("battery", t("chip_battery"), (node) => {
+        const range = aggregator.range(node, hass.states);
+        return range ? `${aggregator.formatNumber(range.min)} %` : "—";
+      }),
+    ];
+  }
+
   private renderMemoryLine(
     model: PanelModel,
     key: string,
@@ -224,13 +272,8 @@ export class VividPilotNode extends LitElement {
   private renderCard(model: PanelModel, view: ViewData, node: CategoryNode) {
     const meta = CATEGORIES[node.category];
     const summary = model.aggregator.category(node, model.hass.states);
-    const target = view.areaId
-      ? nodeKey(view.areaId, node.category)
-      : view.key
-        ? nodeKey(null, node.category)
-        : null;
-    const power =
-      target && SWITCHABLE.has(node.category) ? model.power(view.areaId, node.category) : null;
+    const target = view.key ? childKey(view.key, node.category) : null;
+    const power = target && SWITCHABLE.has(node.category) ? model.powerOf(target) : null;
     const header = html`
       <div class="badge" style="background: color-mix(in srgb, ${meta.color} 18%, transparent)">
         ${renderIcon(meta.icon, meta.color)}

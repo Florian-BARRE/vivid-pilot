@@ -1,13 +1,14 @@
 # ====== Code Summary ======
 # TreeBuilder: builds a HomeTree from the entity, device and area registries
 # plus the stored manual overrides. A leaf's room is its entity's area, else
-# its device's area; its category is the override, else the detection.
+# its device's area; its category is the override, else the detection. The
+# label groups, the other branches of the tree, come from LabelBuilder.
 
 from __future__ import annotations
 
 import logging
 from collections import defaultdict
-from collections.abc import Mapping
+from collections.abc import Mapping, Set
 from typing import Any
 
 from homeassistant.core import HomeAssistant
@@ -15,9 +16,11 @@ from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
-from .categories import CATEGORY_ORDER, Category, LeafSource
-from .detector import CategoryDetector, Detection
-from .model import CategoryNode, HomeTree, RoomNode, TreeLeaf
+from .categories import CATEGORY_ORDER, Category
+from .detector import CategoryDetector
+from .label_builder import LabelBuilder
+from .leaves import LeafFactory
+from .model import HomeTree, LabelNode, RoomNode, TreeLeaf
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -25,12 +28,18 @@ _LOGGER = logging.getLogger(__name__)
 class TreeBuilder:
     """Turn the registries and the overrides into a HomeTree."""
 
-    def __init__(self, hass: HomeAssistant, detector: CategoryDetector) -> None:
+    def __init__(
+        self, hass: HomeAssistant, detector: CategoryDetector, labels: LabelBuilder
+    ) -> None:
         self._hass = hass
         self._detector = detector
+        self._labels = labels
+        self._leaves = LeafFactory(hass)
 
-    def build(self, overrides: Mapping[str, Mapping[str, Any]]) -> HomeTree:
-        """Build the tree from the current registries."""
+    def build(
+        self, overrides: Mapping[str, Mapping[str, Any]], ungrouped: Set[str] = frozenset()
+    ) -> HomeTree:
+        """Build the tree from the current registries (ungrouped: labels switched off)."""
         _LOGGER.debug("START tree build (overrides=%d)", len(overrides))
         entities = er.async_get(self._hass)
         devices = dr.async_get(self._hass)
@@ -40,10 +49,11 @@ class TreeBuilder:
         by_area: dict[str | None, list[TreeLeaf]] = defaultdict(list)
         ignored: list[TreeLeaf] = []
         for entry in entities.entities.values():
-            if not self._detector.is_candidate(entry) or self._is_orphan(entry.entity_id):
+            override = overrides.get(entry.entity_id, {})
+            if not self._is_shown(entry, override) or self._leaves.is_orphan(entry.entity_id):
                 continue
             device = devices.async_get(entry.device_id) if entry.device_id else None
-            leaf = self._leaf(entry, device, overrides.get(entry.entity_id, {}))
+            leaf = self._leaves.build(entry, device, override, self._detector.detect)
             if leaf is None:
                 continue
             if leaf.category is Category.IGNORED:
@@ -63,14 +73,18 @@ class TreeBuilder:
         unassigned = [
             leaf for area_id, leaves in by_area.items() if area_id not in known for leaf in leaves
         ]
+        # 3. The label groups, beside the rooms.
+        labels = self._labels.build(overrides, ungrouped)
         tree = HomeTree(
             rooms=tuple(rooms),
-            unassigned=tuple(sorted(unassigned, key=self._sort_key)),
-            ignored=tuple(sorted(ignored, key=self._sort_key)),
+            unassigned=self._leaves.sort(self._to_sort(unassigned, labels)),
+            ignored=self._leaves.sort(ignored),
+            labels=labels,
         )
         _LOGGER.debug(
-            "END tree build (rooms=%d, unassigned=%d, ignored=%d)",
+            "END tree build (rooms=%d, labels=%d, unassigned=%d, ignored=%d)",
             len(tree.rooms),
+            len(tree.labels),
             len(tree.unassigned),
             len(tree.ignored),
         )
@@ -78,71 +92,34 @@ class TreeBuilder:
 
     # ====== Helpers ======
 
-    def _leaf(
-        self,
-        entry: er.RegistryEntry,
-        device: dr.DeviceEntry | None,
-        override: Mapping[str, Any],
-    ) -> TreeLeaf | None:
-        """Build a leaf, or None when the entity has no category."""
-        manual = Category.parse(override.get("category")) if override.get("category") else None
-        if manual is not None:
-            detection: Detection | None = Detection(manual, "set by hand")
-            source = LeafSource.MANUAL
-        else:
-            detection = self._detector.detect(entry)
-            source = LeafSource.AUTO
-        if detection is None:
-            return None
-        options = tuple(
-            sorted((name, value) for name, value in override.items() if name != "category")
-        )
-        return TreeLeaf(
-            entity_id=entry.entity_id,
-            name=self._name(entry, device),
-            category=detection.category,
-            source=source,
-            reason=detection.reason,
-            device_id=entry.device_id,
-            platform=entry.platform,
-            options=options,
-        )
-
-    def _is_orphan(self, entity_id: str) -> bool:
-        """True for a registry entry no integration provides any more."""
-        state = self._hass.states.get(entity_id)
-        return state is not None and bool(state.attributes.get("restored"))
-
-    def _name(self, entry: er.RegistryEntry, device: dr.DeviceEntry | None) -> str:
-        """Prefer the live friendly name, then the registry names."""
-        state = self._hass.states.get(entry.entity_id)
-        if state is not None and state.name:
-            return state.name
-        device_name = (device.name_by_user or device.name) if device else None
-        own = entry.name or entry.original_name
-        if entry.has_entity_name and device_name:
-            return f"{device_name} {own}" if own else device_name
-        return own or device_name or entry.entity_id
+    def _is_shown(self, entry: er.RegistryEntry, override: Mapping[str, Any]) -> bool:
+        """Room candidates, plus what was ignored by hand (a phone's position too)."""
+        if Category.parse(override.get("category")) is Category.IGNORED:
+            return self._detector.is_usable(entry)
+        return self._detector.is_candidate(entry)
 
     def _room(self, area: ar.AreaEntry, leaves: list[TreeLeaf]) -> RoomNode:
         """Group a room's leaves by category, keeping the display order."""
-        by_category: dict[Category, list[TreeLeaf]] = defaultdict(list)
-        for leaf in leaves:
-            by_category[leaf.category].append(leaf)
-        categories = tuple(
-            CategoryNode(category, tuple(sorted(by_category[category], key=self._sort_key)))
-            for category in CATEGORY_ORDER
-            if by_category.get(category)
-        )
         return RoomNode(
             area_id=area.id,
             name=area.name,
             icon=area.icon,
             floor_id=area.floor_id,
-            categories=categories,
+            categories=self._leaves.group(leaves, CATEGORY_ORDER),
         )
 
-    @staticmethod
-    def _sort_key(leaf: TreeLeaf) -> tuple[str, str]:
-        # The entity id breaks ties between leaves with the same name.
-        return (leaf.name.casefold(), leaf.entity_id)
+    def _to_sort(self, leaves: list[TreeLeaf], labels: tuple[LabelNode, ...]) -> list[TreeLeaf]:
+        """Leaves without a room, minus every one of a phone a label already groups."""
+        grouped = {
+            leaf.device_id
+            for label in labels
+            if label.grouped
+            for node in label.categories
+            for leaf in node.leaves
+            if self._labels.is_personal(leaf)
+        }
+        return [
+            leaf
+            for leaf in leaves
+            if not (self._labels.is_personal(leaf) and leaf.device_id in grouped)
+        ]

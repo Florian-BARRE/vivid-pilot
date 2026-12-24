@@ -605,5 +605,119 @@
     }
    }
   ]
+ },
+ {
+  "room": "",
+  "device": "Téléphone bleu",
+  "labels": [
+   "Téléphones"
+  ],
+  "entities": [
+   {
+    "domain": "notify",
+    "platform": "mobile_app",
+    "key": "telephone_bleu",
+    "name": "Téléphone bleu",
+    "device_class": null,
+    "state": "unknown",
+    "attributes": {}
+   },
+   {
+    "domain": "device_tracker",
+    "platform": "mobile_app",
+    "key": "telephone_bleu",
+    "name": "Téléphone bleu",
+    "device_class": null,
+    "state": "home",
+    "attributes": {}
+   },
+   {
+    "domain": "sensor",
+    "platform": "mobile_app",
+    "key": "telephone_bleu_battery",
+    "name": "Téléphone bleu Batterie",
+    "device_class": "battery",
+    "state": "82",
+    "attributes": {
+     "unit_of_measurement": "%"
+    }
+   }
+  ]
+ },
+ {
+  "room": "",
+  "device": "Téléphone vert",
+  "labels": [
+   "Téléphones"
+  ],
+  "entities": [
+   {
+    "domain": "notify",
+    "platform": "mobile_app",
+    "key": "telephone_vert",
+    "name": "Téléphone vert",
+    "device_class": null,
+    "state": "unknown",
+    "attributes": {}
+   },
+   {
+    "domain": "device_tracker",
+    "platform": "mobile_app",
+    "key": "telephone_vert",
+    "name": "Téléphone vert",
+    "device_class": null,
+    "state": "not_home",
+    "attributes": {}
+   },
+   {
+    "domain": "sensor",
+    "platform": "mobile_app",
+    "key": "telephone_vert_battery",
+    "name": "Téléphone vert Batterie",
+    "device_class": "battery",
+    "state": "17",
+    "attributes": {
+     "unit_of_measurement": "%"
+    }
+   }
+  ]
+ },
+ {
+  "room": "",
+  "device": "Téléphone rouge",
+  "labels": [
+   "Téléphones"
+  ],
+  "entities": [
+   {
+    "domain": "notify",
+    "platform": "mobile_app",
+    "key": "telephone_rouge",
+    "name": "Téléphone rouge",
+    "device_class": null,
+    "state": "unknown",
+    "attributes": {}
+   },
+   {
+    "domain": "device_tracker",
+    "platform": "mobile_app",
+    "key": "telephone_rouge",
+    "name": "Téléphone rouge",
+    "device_class": null,
+    "state": "home",
+    "attributes": {}
+   },
+   {
+    "domain": "sensor",
+    "platform": "mobile_app",
+    "key": "telephone_rouge_battery",
+    "name": "Téléphone rouge Batterie",
+    "device_class": "battery",
+    "state": "64",
+    "attributes": {
+     "unit_of_measurement": "%"
+    }
+   }
+  ]
  }
 ]

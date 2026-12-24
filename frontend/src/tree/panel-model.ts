@@ -11,6 +11,7 @@ import type { LiveAggregator } from "./live-aggregator";
 import {
   nodeKey,
   type CategoryId,
+  type LabelNode,
   type NodeInfo,
   type NodeKey,
   type PilotPayload,
@@ -38,6 +39,11 @@ export class PanelModel {
         for (const leaf of node.leaves) this.places.set(leaf.entity_id, { leaf, room });
       }
     }
+    for (const leaf of payload.tree.labels.flatMap((label) =>
+      label.categories.flatMap((node) => node.leaves),
+    )) {
+      if (!this.places.has(leaf.entity_id)) this.places.set(leaf.entity_id, { leaf, room: null });
+    }
     for (const leaf of [...payload.tree.unassigned, ...payload.tree.ignored]) {
       this.places.set(leaf.entity_id, { leaf, room: null });
     }
@@ -49,6 +55,19 @@ export class PanelModel {
 
   room(areaId: string): RoomNode | undefined {
     return this.rooms.find((room) => room.area_id === areaId);
+  }
+
+  get labels(): LabelNode[] {
+    return this.payload.tree.labels;
+  }
+
+  label(labelId: string): LabelNode | undefined {
+    return this.labels.find((label) => label.label_id === labelId);
+  }
+
+  /** Every entity of the tree, once, wherever it sits. */
+  leaves(): TreeLeaf[] {
+    return [...this.places.values()].map((place) => place.leaf);
   }
 
   place(entityId: string): LeafPlace | undefined {
@@ -71,7 +90,12 @@ export class PanelModel {
   }
 
   power(areaId: string | null, category?: CategoryId | null): number | null {
-    return this.number(this.generated(nodeKey(areaId, category), "sensor:power"));
+    return this.powerOf(nodeKey(areaId, category));
+  }
+
+  /** Watts of a node, null when it has no power (labels never do). */
+  powerOf(key: NodeKey): number | null {
+    return this.number(this.generated(key, "sensor:power"));
   }
 
   stripPower(leafId: string): number | null {

@@ -19,3 +19,45 @@ forget:
       example: salon
       selector:
         text:
+notify:
+  fields:
+    groups:
+      required: true
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - integration: vivid_pilot
+              domain: notify
+    title:
+      selector:
+        text:
+    message:
+      required: true
+      selector:
+        text:
+          multiline: true
+    urgent:
+      default: false
+      selector:
+        boolean:
+    options:
+      collapsed: true
+      fields:
+        tag:
+          selector:
+            text:
+        thread:
+          selector:
+            text:
+        link:
+          example: /lovelace/home
+          selector:
+            text:
+        image:
+          example: /local/picture.jpg
+          selector:
+            text:
+        data:
+          selector:
+            object:

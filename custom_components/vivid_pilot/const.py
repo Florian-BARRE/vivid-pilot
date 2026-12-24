@@ -33,7 +33,10 @@ SIGNAL_REFRESH: Final = f"{DOMAIN}_refresh"
 # The node devices' name and model, in Home Assistant's language (English for
 # any other): device names are not translated by Home Assistant itself.
 HOME_DEVICE_NAMES: Final = {"en": "Home", "fr": "Maison"}
-NODE_MODELS: Final = {"en": ("Home", "Room"), "fr": ("Maison", "Pièce")}
+NODE_MODELS: Final = {
+    "en": {"home": "Home", "room": "Room", "label": "Label"},
+    "fr": {"home": "Maison", "room": "Pièce", "label": "Étiquette"},
+}
 
 
 # ====== Power ======
@@ -52,10 +55,31 @@ ENERGY_INTERVAL_SECONDS: Final = 60
 # ====== Memory ======
 MEMORY_DEBOUNCE_SECONDS: Final = 2.0
 
+# ====== Messages ======
+# How long one device may take to accept a message before it counts as failed.
+MESSAGE_TIMEOUT_SECONDS: Final = 15.0
+
 # ====== Tree ======
 # Light platforms whose lights are LED strips rather than lamps.
 STRIP_PLATFORMS: Final = frozenset({"wled"})
 # Platforms whose entities aggregate others: never leaves of the tree.
 EXCLUDED_PLATFORMS: Final = frozenset({"group"})
+# Platforms of personal devices (phones, then health services, from the core or
+# HACS): a label group reads their notification, position and battery only. The
+# list cannot be complete: docs/concepts/labels.md states the limit.
+PERSONAL_PLATFORMS: Final = frozenset(
+    {
+        "mobile_app",
+        "dexcom",
+        "fitbit",
+        "garmin_connect",
+        "google_health",
+        "nightscout",
+        "oura",
+        "sleep_as_android",
+        "whoop",
+        "withings",
+    }
+)
 # Registry changes often come in bursts (renames, device moves).
 TREE_DEBOUNCE_SECONDS: Final = 1.0

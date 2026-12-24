@@ -50,6 +50,17 @@
    "kicker": "Concept"
   },
   {
+   "name": "labels",
+   "title": "Label groups",
+   "text": "All the phones, the Christmas lights: one label, one group.",
+   "accent": "#29a3e0",
+   "images": [
+    "docs/design/crops/label.png",
+    "docs/design/crops/tree.png"
+   ],
+   "kicker": "Concept"
+  },
+  {
    "name": "measures",
    "title": "Measures",
    "text": "Doors, windows, presence, climate and batteries, summed up.",

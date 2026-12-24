@@ -20,6 +20,7 @@ const DOMAINS: Record<string, [StringKey, string, string]> = {
   sensor: ["dom_sensor", UI_ICONS.bolt, "#ff5f6d"],
   binary_sensor: ["dom_binary", UI_ICONS.entity, "#43b581"],
   scene: ["dom_scene", UI_ICONS.memory, "#8a3ffc"],
+  notify: ["dom_notify", UI_ICONS.label, "#29a3e0"],
 };
 
 /** Words for what a correction changed. */
@@ -60,14 +61,9 @@ export class VividPilotUtilitiesTab extends LitElement {
       const domain = entityId.split(".")[0];
       byDomain.set(domain, (byDomain.get(domain) ?? 0) + 1);
     }
-    const leaves = [
-      ...model.rooms.flatMap((room) => room.categories.flatMap((node) => node.leaves)),
-      ...model.payload.tree.unassigned,
-      ...model.payload.tree.ignored,
-    ];
-    const corrected = leaves.filter(
-      (leaf) => leaf.source === "manual" || Object.keys(leaf.options ?? {}).length,
-    );
+    const corrected = model
+      .leaves()
+      .filter((leaf) => leaf.source === "manual" || Object.keys(leaf.options ?? {}).length);
     return html`
       <div class="tools">
         <section class="card tool">

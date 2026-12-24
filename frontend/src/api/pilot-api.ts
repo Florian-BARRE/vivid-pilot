@@ -55,6 +55,11 @@ export class PilotApi {
     return this.call("node/update", { node, ...update });
   }
 
+  /** Use a label as a group, or leave it aside. */
+  setLabelGrouped(labelId: string, grouped: boolean): Promise<unknown> {
+    return this.call("label/update", { label_id: labelId, grouped });
+  }
+
   memory(action: "restore" | "forget", node: NodeKey): Promise<boolean | null> {
     return this.call<boolean | null>(`memory/${action}`, { node });
   }

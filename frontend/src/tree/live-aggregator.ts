@@ -5,11 +5,12 @@
 
 import { t } from "../i18n";
 import type { HassEntityState } from "../types/home-assistant";
-import { CATEGORIES } from "./categories";
+import { CATEGORIES, type CategoryMeta } from "./categories";
 import type { CategoryNode, HomeTree, RoomNode, TreeLeaf } from "./types";
 
 type States = Record<string, HassEntityState | undefined>;
 
+const HOME = "home";
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
 
 export interface LeafView {
@@ -47,6 +48,7 @@ export class LiveAggregator {
   leaf(leaf: TreeLeaf, states: States): LeafView {
     const state = states[leaf.entity_id];
     const meta = CATEGORIES[leaf.category];
+    if (meta.kind === "message" || meta.kind === "position") return this.device(meta, state);
     if (!state || UNAVAILABLE.has(state.state)) {
       return { text: t("unavailable"), active: false, available: false, glow: null };
     }
@@ -83,9 +85,37 @@ export class LiveAggregator {
     };
   }
 
+  /** A phone's notification or position: "unknown" is a normal state for both. */
+  private device(meta: CategoryMeta, state: HassEntityState | undefined): LeafView {
+    if (!state || state.state === "unavailable") {
+      return { text: t("unavailable"), active: false, available: false, glow: null };
+    }
+    if (meta.kind === "message") {
+      return { text: t("notify_ready"), active: false, available: true, glow: null };
+    }
+    const home = state.state === HOME;
+    const words: Record<string, string> = {
+      [HOME]: t("at_home"),
+      not_home: t("away"),
+      unknown: t("position_unknown"),
+    };
+    // Any other state is the name of the zone the phone is in.
+    return {
+      text: words[state.state] ?? state.state,
+      active: home,
+      available: true,
+      glow: home ? meta.color : null,
+    };
+  }
+
   category(node: CategoryNode, states: States): CategorySummary {
     const meta = CATEGORIES[node.category];
     const total = node.leaves.length;
+    if (meta.kind === "message" || meta.kind === "position") {
+      const counts = (view: LeafView) => (meta.kind === "message" ? view.available : view.active);
+      const active = node.leaves.filter((leaf) => counts(this.leaf(leaf, states))).length;
+      return { text: `${active}/${total}`, active, total };
+    }
     if (meta.kind === "switchable" || meta.kind === "binary") {
       const active = node.leaves.filter((leaf) => states[leaf.entity_id]?.state === "on").length;
       return { text: `${active}/${total}`, active, total };

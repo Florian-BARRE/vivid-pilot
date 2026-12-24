@@ -1,13 +1,13 @@
 # ====== Code Summary ======
 # PilotTree: keeps the current HomeTree up to date. It builds the tree once
-# on start, rebuilds it (debounced) whenever the entity, device or area
+# on start, rebuilds it (debounced) whenever the entity, device, area or label
 # registry changes, and notifies subscribers (e.g. the panel) of each new tree.
 
 from __future__ import annotations
 
 import contextlib
 import logging
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Set
 from typing import Any
 
 from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
@@ -15,6 +15,7 @@ from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
 from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import label_registry as lr
 from homeassistant.helpers.debounce import Debouncer
 
 from .builder import TreeBuilder
@@ -34,10 +35,12 @@ class PilotTree:
         builder: TreeBuilder,
         overrides: Callable[[], Mapping[str, Mapping[str, Any]]],
         debounce_seconds: float,
+        ungrouped: Callable[[], Set[str]] = frozenset,
     ) -> None:
         self._hass = hass
         self._builder = builder
         self._overrides = overrides
+        self._ungrouped = ungrouped
         self._tree = HomeTree()
         self._listeners: list[TreeListener] = []
         self._unsubscribers: list[CALLBACK_TYPE] = []
@@ -58,11 +61,12 @@ class PilotTree:
     def async_start(self) -> None:
         """Build the tree now and follow the registries."""
         _LOGGER.debug("START tree engine")
-        self._tree = self._builder.build(self._overrides())
+        self._tree = self._build()
         for event_type in (
             er.EVENT_ENTITY_REGISTRY_UPDATED,
             dr.EVENT_DEVICE_REGISTRY_UPDATED,
             ar.EVENT_AREA_REGISTRY_UPDATED,
+            lr.EVENT_LABEL_REGISTRY_UPDATED,
         ):
             self._unsubscribers.append(self._hass.bus.async_listen(event_type, self._on_change))
         # At boot other integrations are still loading (their entities look
@@ -110,8 +114,11 @@ class PilotTree:
         """A registry changed: schedule a debounced rebuild."""
         self._hass.async_create_task(self._debouncer.async_call())
 
+    def _build(self) -> HomeTree:
+        return self._builder.build(self._overrides(), self._ungrouped())
+
     async def _async_rebuild(self) -> None:
         """Rebuild the tree and notify subscribers."""
-        self._tree = self._builder.build(self._overrides())
+        self._tree = self._build()
         for listener in list(self._listeners):
             listener(self._tree)

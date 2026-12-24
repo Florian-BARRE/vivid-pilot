@@ -1,6 +1,7 @@
 {
   "domain": "vivid_pilot",
   "name": "Vivid Pilot",
+  "after_dependencies": ["mobile_app"],
   "codeowners": ["@Florian-BARRE"],
   "config_flow": true,
   "dependencies": ["frontend", "http", "panel_custom", "websocket_api"],
@@ -10,5 +11,5 @@
   "issue_tracker": "https://github.com/Florian-BARRE/vivid-pilot/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.6.2"
+  "version": "0.7.0"
 }

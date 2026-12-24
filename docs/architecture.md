@@ -13,7 +13,8 @@ Vivid Pilot scans the Home Assistant registries, groups devices by room (HA area
 1. **Auto first, corrected by hand.** Everything is detected, every detection is visible in the panel, and everything can be corrected: role, room, exclusion, manual addition.
 2. **Corrections always win** over detection; they are stored and survive restarts and rescans.
 3. **Area membership, never ids or names.** A device belongs to a room because it is in that area (an entity's own area wins over its device's). Roles come from the registries: platform, device class, supported features. Generated entities are attached to the room's area too, and are found by area + role.
-4. **Live.** Entity, device and area registry updates trigger a recompute; a lamp added to the "Living room" area joins it without a restart.
+   Labels are the one other way to gather devices, and the user's own choice: see [label groups](#label-groups).
+4. **Live.** Entity, device, area and label registry updates trigger a recompute; a lamp added to the "Living room" area joins it without a restart.
 5. **Modular.** Independent modules: Rooms, Memory & scenes, then Utilities. Automations stay in Home Assistant: they use the generated groups, scenes and aggregates. A new module never changes the others.
 
 ## Building blocks
@@ -22,7 +23,7 @@ Vivid Pilot scans the Home Assistant registries, groups devices by room (HA area
 - Sidebar panel (admin only): a Lit web component registered with `panel_custom`, served from `custom_components/vivid_pilot/frontend`, talking to the integration through websocket commands (`vivid_pilot/…`). One tab per module.
 - `PilotStore` (`helpers.storage.Store`, `.storage/vivid_pilot`): overrides, settings and room memories.
 - `PilotRuntime`: composition root; builds and starts every module.
-- Tree engine: a `PilotTree` recomputes all → rooms → categories → entities from the registries and the overrides, then adds or removes generated entities.
+- Tree engine: a `PilotTree` recomputes all → rooms and labels → categories → entities from the registries and the overrides, then adds or removes generated entities.
 
 ## Tree model
 
@@ -59,6 +60,19 @@ all                                  the whole home
   `light` and `led` are siblings, never nested. Typical correction: an outlet driving a lamp moves from `switch` to `light` (on/off member).
 - **Aggregates go up one level at a time**: category → room → `all`. Commands are always sent straight to the leaves and node states are computed from the leaves, so there is no group-of-groups lag.
 
+## Label groups
+
+Beside the rooms, the tree holds one branch per Home Assistant label worn by a usable device or entity (`LabelBuilder`, `LabelNode`). The rules differ from a room's on purpose:
+
+- **Every label groups by default**; the panel leaves one aside (`nodes["label:<id>"].grouped = false` in the store). Labels on areas are ignored.
+- **A device has one room but several labels**, so label groups overlap: no home total, power, energy or memory.
+- `LabelDetector` adds two categories that only exist under a label: `notify` (`notify` entities) and `tracker` (`device_tracker` entities). From a personal device (`PERSONAL_PLATFORMS`: the mobile app and the common health services) only `notify`, `tracker` and `battery` are accepted, and only when detection itself recognises them: a correction by hand can ignore such an entity, never turn a heart rate into a battery.
+- **An entity whose integration is not loaded stays a member** (a room drops it): a phone without news is an unknown position, and its notification group does not vanish.
+- **Node key** `label:<label_id>[__<category>]`: area ids have no `:`, so a label never reads as a room. Entity ids: `vivid_pilot_label_<label_id>_…`.
+- `HomePresenceSensor` has three answers: an unknown position gives *unknown* whenever it could change the answer.
+- `messaging/`: `GroupMessenger` sends to each member separately, in a bounded time, and raises only when nobody was reached. `notify.send_message` carries a title and a message only, so messages with data go through the mobile app's own action of each phone (`MobileAppActions`, the only code that knows the mobile app).
+- `LabelDevices` renames the virtual device with its label and removes it with its group.
+
 ## Generated entities
 
 Entity ids use the `vivid_pilot_` prefix (HA forbids hyphens in entity ids): `vivid_pilot_<room>_<category>[_<suffix>]`, and `vivid_pilot_all_…` at the top. Display names stay readable ("Salon · Lumières · État").
@@ -79,6 +93,7 @@ Entity ids use the `vivid_pilot_` prefix (HA forbids hyphens in entity ids): `vi
 - Each room has a virtual device "Room · <name>" placed in its area; its generated entities belong to it. `all` entities belong to a "Home" device without area.
 - Stable `unique_id`s: `<area_id>__<category>__<kind>` (`all` for the top), and a `translation_key` per kind.
 - **Card contract** (0.5.0): every generated entity's state carries `vivid_pilot_node` (`all`, `salon`, `salon__light`, `all__battery`…) and `vivid_pilot_kind` (`group`, `state`, `mean`, `min`, `max`, `any`, `power`, `energy`, `battery`, `strip_power`). Vivid Cards finds Pilot entities from these two attributes only — never from names or entity ids, so renaming never breaks a card. Groups, aggregates and scenes also list their members in `entity_id`.
+- **Card contract for labels**: `vivid_pilot_label` (label id), `vivid_pilot_category` and `vivid_pilot_kind` (`notify`, `any_home`, `all_home`, or a kind above), and no `vivid_pilot_node`: cards take any node they do not know for a room, so released cards ignore labels and future ones read these attributes.
 - Climate min / max / mean are three separate sensors on purpose: only an entity's state gets long-term statistics, history graphs and the 7-day / 30-day charts Vivid Cards reads; attributes would be lost after the recorder purge. Min / max over time is not a separate entity: the long-term statistics of each sensor already keep the hourly min / mean / max.
 
 ## Power

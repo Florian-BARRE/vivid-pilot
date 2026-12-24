@@ -14,11 +14,12 @@ Read this before changing anything. The design lives in `docs/architecture.md`.
 | `├── storage/` | `PilotStore` — the only persistence point (`.storage/vivid_pilot`) |
 | `├── panel/` | `PanelRegistrar` — serves the bundle, adds the sidebar panel |
 | `├── api/` | `PilotWebsocketApi` — commands called by the panel |
-| `├── tree/` | Categories, `CategoryDetector`, `TreeBuilder`, live `PilotTree` (all → room → category → entities) |
-| `├── nodes/` | `NodeKey` (all / room / category), `NodeSettings`, `NodeMembers` (group and memory members) |
+| `├── tree/` | Categories, `CategoryDetector`, `TreeBuilder`, live `PilotTree` (all → room → category → entities), `LabelBuilder` (label groups) |
+| `├── nodes/` | `NodeKey` (all / room / label / category), `NodeSettings`, `NodeMembers` (group and memory members) |
 | `├── power/` | `PowerModel`: measured, WLED and nominal sources, no double counting |
 | `├── memory/` | `MemoryEngine`: per-node debounced capture, persistence, restore |
 | `├── control/` | `GroupController`: turn a node on (restore) / off |
+| `├── messaging/` | `GroupMessenger`: one message to every member of a label group; the only code that knows the mobile app |
 | `├── entities/` | `EntityCatalog` (what to generate), `EntitySync`, entity classes; platform files (`light.py`…) only register |
 | `├── frontend/` | Built panel bundle (generated, not committed) |
 | `frontend/` | Panel sources (Lit + TypeScript + Vite) |
@@ -31,7 +32,7 @@ New modules (rooms, memory, utilities) each get their own sub-package under `cus
 ## Rules
 
 - **Code, comments and identifiers in English.** User-facing texts go through translations (`strings.json`, `translations/fr.json`, `translations/en.json`; French first for the panel).
-- **Rooms come from area membership, never from entity ids or names.** Roles come from the registries (platform, device class, supported features). Generated entities follow the tree (all → room → category, see `docs/architecture.md`), use the `vivid_pilot_` entity id prefix, belong to a per-room virtual device placed in the area, and have stable `unique_id`s (`<area_id>__<category>__<kind>`) and a `translation_key` per kind.
+- **Rooms come from area membership, never from entity ids or names.** Label groups come from Home Assistant labels; they never feed the home's totals, and only the notification, position and battery of a phone are read. Roles come from the registries (platform, device class, supported features). Generated entities follow the tree (all → room → category, see `docs/architecture.md`), use the `vivid_pilot_` entity id prefix, belong to a per-room virtual device placed in the area, and have stable `unique_id`s (`<area_id>__<category>__<kind>`) and a `translation_key` per kind.
 - Every file starts with a `====== Code Summary ======` header, 400 lines max, one main class per file, settings injected through constructors (only `runtime.py` assembles them).
 - Logs narrate `START <operation> (key=value)` / `END …`, no secrets.
 - **Version source of truth: `manifest.json`.** `pyproject.toml` and `frontend/package.json` must match (`scripts/check_versions.py`, enforced in CI).

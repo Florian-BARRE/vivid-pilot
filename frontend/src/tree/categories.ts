@@ -1,12 +1,13 @@
 // ====== Code Summary ======
 // Display metadata of each category: label in the user's language, stroke icon path, accent
-// colour and how its leaves aggregate (switchable, binary, measure, sum,
+// colour and how its leaves aggregate (message, position, switchable, binary, measure, sum,
 // lowest).
 
 import { t } from "../i18n";
 import type { CategoryId } from "./types";
 
-export type AggregateKind = "switchable" | "binary" | "measure" | "sum" | "lowest";
+export type AggregateKind =
+  "message" | "position" | "switchable" | "binary" | "measure" | "sum" | "lowest";
 
 export interface CategoryMeta {
   label: string;
@@ -18,6 +19,22 @@ export interface CategoryMeta {
 }
 
 export const CATEGORIES: Record<CategoryId, CategoryMeta> = {
+  notify: {
+    get label() {
+      return t("cat_notify");
+    },
+    icon: "M4 5h16v11H9l-5 4zM8 9h8M8 12h5",
+    color: "#29a3e0",
+    kind: "message",
+  },
+  tracker: {
+    get label() {
+      return t("cat_tracker");
+    },
+    icon: "M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+    color: "#7bd88f",
+    kind: "position",
+  },
   light: {
     get label() {
       return t("cat_light");
@@ -150,6 +167,8 @@ export function reasonLabel(reason: string): string {
   const words: Record<string, string> = {
     light: t("reason_light"),
     switch: t("reason_switch"),
+    notify: t("reason_notify"),
+    device_tracker: t("reason_tracker"),
     "set by hand": t("reason_hand"),
   };
   return words[reason] ?? reason;

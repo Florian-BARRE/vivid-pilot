@@ -22,6 +22,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import label_registry as lr
 from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import (
@@ -55,6 +56,7 @@ async def _build_home(hass: HomeAssistant) -> None:
     areas = ar.async_get(hass)
     devices = dr.async_get(hass)
     entities = er.async_get(hass)
+    labels = lr.async_get(hass)
     source = MockConfigEntry(domain="demo")
     source.add_to_hass(hass)
     area_ids = {
@@ -67,6 +69,9 @@ async def _build_home(hass: HomeAssistant) -> None:
         )
         if room:
             devices.async_update_device(device.id, area_id=area_ids[room])
+        if names := item.get("labels"):
+            wanted = {labels.async_get_label_by_name(n) or labels.async_create(n) for n in names}
+            devices.async_update_device(device.id, labels={label.label_id for label in wanted})
         for member in item["entities"]:
             domain, platform, key = member["domain"], member["platform"], member["key"]
             name, device_class = member["name"], member["device_class"]

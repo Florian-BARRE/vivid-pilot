@@ -50,7 +50,7 @@ async def test_setup_registers_panel_and_api(hass: HomeAssistant, hass_ws_client
     assert msg["success"]
     event = await client.receive_json()
     assert event["type"] == "event"
-    assert event["event"]["tree"] == {"rooms": [], "unassigned": [], "ignored": []}
+    assert event["event"]["tree"] == {"rooms": [], "unassigned": [], "ignored": [], "labels": []}
 
 
 async def test_single_instance(hass: HomeAssistant) -> None:

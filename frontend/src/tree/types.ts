@@ -16,6 +16,8 @@ export type CategoryId =
   | "illuminance"
   | "battery"
   | "power"
+  | "notify"
+  | "tracker"
   | "ignored";
 
 export interface LeafOptions {
@@ -58,10 +60,21 @@ export interface RoomNode {
   categories: CategoryNode[];
 }
 
+/** A Home Assistant label and what it gathers; grouped is false when switched off. */
+export interface LabelNode {
+  label_id: string;
+  name: string;
+  icon: string | null;
+  color: string | null;
+  grouped: boolean;
+  categories: CategoryNode[];
+}
+
 export interface HomeTree {
   rooms: RoomNode[];
   unassigned: TreeLeaf[];
   ignored: TreeLeaf[];
+  labels: LabelNode[];
 }
 
 export interface NodeSettings {
@@ -111,7 +124,7 @@ export interface PilotPayload {
   settings: { memory_master: boolean; memory_debounce: number; battery_low: number };
 }
 
-/** "all", "<area>", "all__<cat>" or "<area>__<cat>" */
+/** "all", "<area>" or "label:<label>", alone or followed by "__<cat>" */
 export type NodeKey = string;
 
 export function nodeKey(areaId: string | null, category?: CategoryId | null): NodeKey {
@@ -119,10 +132,27 @@ export function nodeKey(areaId: string | null, category?: CategoryId | null): No
   return category ? `${base}__${category}` : base;
 }
 
-export function parseNodeKey(key: NodeKey): { areaId: string | null; category: CategoryId | null } {
+const LABEL_PREFIX = "label:";
+
+export function labelKey(labelId: string): NodeKey {
+  return `${LABEL_PREFIX}${labelId}`;
+}
+
+/** The node of one category under a node ("salon" → "salon__led"). */
+export function childKey(key: NodeKey, category: CategoryId): NodeKey {
+  return `${key.split("__")[0]}__${category}`;
+}
+
+export function parseNodeKey(key: NodeKey): {
+  areaId: string | null;
+  labelId: string | null;
+  category: CategoryId | null;
+} {
   const [base, category] = key.split("__");
+  const labelId = base.startsWith(LABEL_PREFIX) ? base.slice(LABEL_PREFIX.length) : null;
   return {
-    areaId: base === "all" ? null : base,
+    areaId: base === "all" || labelId ? null : base,
+    labelId,
     category: (category as CategoryId | undefined) ?? null,
   };
 }

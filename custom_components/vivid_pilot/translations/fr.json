@@ -50,6 +50,20 @@
       },
       "presence": {
         "name": "Présence"
+      },
+      "any_home": {
+        "name": "Quelqu'un à la maison",
+        "state": {
+          "on": "Oui",
+          "off": "Non"
+        }
+      },
+      "all_home": {
+        "name": "Tous à la maison",
+        "state": {
+          "on": "Oui",
+          "off": "Non"
+        }
       }
     },
     "sensor": {
@@ -125,6 +139,11 @@
       "switch_energy": {
         "name": "Énergie interrupteurs"
       }
+    },
+    "notify": {
+      "group_notify": {
+        "name": "Notification de groupe"
+      }
     }
   },
   "services": {
@@ -157,6 +176,62 @@
           "description": "Clé du nœud : « all », l'id d'une zone (salon), ou une zone et une catégorie (salon__led)."
         }
       }
+    },
+    "notify": {
+      "name": "Notifier un groupe",
+      "description": "Envoie un message à tous les téléphones d'un groupe. Les groupes viennent de vos étiquettes Home Assistant. Demande Home Assistant 2026.5 ou plus récent.",
+      "fields": {
+        "groups": {
+          "name": "Groupes",
+          "description": "Qui reçoit le message. Choisissez un ou plusieurs groupes : un téléphone présent dans deux groupes le reçoit une fois."
+        },
+        "title": {
+          "name": "Titre",
+          "description": "Première ligne de la notification, en gras."
+        },
+        "message": {
+          "name": "Message",
+          "description": "Texte de la notification."
+        },
+        "urgent": {
+          "name": "Urgent",
+          "description": "Arrive tout de suite, même si le téléphone est en veille ou en mode concentration."
+        },
+        "tag": {
+          "name": "Remplacer la précédente",
+          "description": "Un mot de votre choix. Une nouvelle notification avec le même mot remplace la précédente au lieu de s'ajouter."
+        },
+        "thread": {
+          "name": "Empiler ensemble",
+          "description": "Un mot de votre choix. Les notifications avec le même mot sont empilées ensemble sur le téléphone."
+        },
+        "link": {
+          "name": "Ouvrir au toucher",
+          "description": "Tableau de bord ou adresse web ouverts en touchant la notification."
+        },
+        "image": {
+          "name": "Image",
+          "description": "Adresse d'une image affichée dans la notification."
+        },
+        "data": {
+          "name": "Données avancées",
+          "description": "Tout ce que l'application Home Assistant accepte d'autre, comme des boutons d'action. Laissez vide si vous n'en avez pas besoin."
+        }
+      },
+      "sections": {
+        "options": {
+          "name": "Plus d'options",
+          "description": "Remplacer, empiler, ouvrir une page, ajouter une image."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "nobody_notified": {
+      "message": "Aucun appareil du groupe n'a pu être joint."
+    },
+    "not_a_group": {
+      "message": "Aucun groupe de notification de Vivid Pilot parmi : {entity_id}."
     }
   }
 }

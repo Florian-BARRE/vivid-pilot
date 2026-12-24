@@ -4,6 +4,9 @@
 
 import { ELEMENT_NAMES } from "./constants";
 import { VividPilotGraph } from "./panel/graph-view";
+import { VividPilotLabelList } from "./panel/label-list";
+import { VividPilotLabelTools } from "./panel/label-tools";
+import { VividPilotLabelsView } from "./panel/labels-view";
 import { VividPilotLeafEditor } from "./panel/leaf-editor";
 import { VividPilotLeafPower } from "./panel/leaf-power";
 import { VividPilotMemoryEditor } from "./panel/memory-editor";
@@ -20,6 +23,9 @@ const ELEMENTS: Array<[string, CustomElementConstructor]> = [
   [ELEMENT_NAMES.tree, VividPilotTree],
   [ELEMENT_NAMES.powerSources, VividPilotPowerSources],
   [ELEMENT_NAMES.node, VividPilotNode],
+  [ELEMENT_NAMES.labelList, VividPilotLabelList],
+  [ELEMENT_NAMES.labelsView, VividPilotLabelsView],
+  [ELEMENT_NAMES.labelTools, VividPilotLabelTools],
   [ELEMENT_NAMES.graph, VividPilotGraph],
   [ELEMENT_NAMES.leafPower, VividPilotLeafPower],
   [ELEMENT_NAMES.leafEditor, VividPilotLeafEditor],

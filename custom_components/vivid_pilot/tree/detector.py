@@ -66,8 +66,8 @@ class CategoryDetector:
     def __init__(self, settings: DetectorSettings) -> None:
         self._settings = settings
 
-    def is_candidate(self, entry: er.RegistryEntry) -> bool:
-        """Tell whether the entity may appear in the tree at all."""
+    def is_usable(self, entry: er.RegistryEntry) -> bool:
+        """False for our own, grouped, disabled or replaced entities."""
         settings = self._settings
         if entry.platform == settings.own_platform:
             return False
@@ -76,7 +76,11 @@ class CategoryDetector:
         if entry.disabled_by is not None:
             return False
         # Hidden by an integration = replaced by another entity (switch_as_x).
-        if entry.hidden_by is er.RegistryEntryHider.INTEGRATION:
+        return entry.hidden_by is not er.RegistryEntryHider.INTEGRATION
+
+    def is_candidate(self, entry: er.RegistryEntry) -> bool:
+        """Tell whether the entity may appear in a room."""
+        if not self.is_usable(entry):
             return False
         # Configuration and diagnostic entities are not things in a room,
         # except battery levels, which integrations file as diagnostic.
