@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 — 2026-12-24
 
 - **Label groups**: put a Home Assistant label on devices, whatever their room, and Vivid Pilot turns it into a group. First use: the phones. One label gives one notification for all of them, *Someone home*, *Everyone home* and the lowest battery; adding a phone is putting the label on it.
 - **New action "Notify a group"** (`vivid_pilot.notify`): pick the groups in a list, write the message; urgent, replace the previous one, open a page, picture. A phone out of reach, or a group that no longer exists, does not stop the others. Group notifications need Home Assistant 2026.5 or later.
