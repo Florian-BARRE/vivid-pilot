@@ -20,7 +20,8 @@ Three tabs: **Tree**, **Memory**, **Utilities**.
 
 - **On the left**, the tree: the home, then each room with its lights on and its
   power. Unfold a room for its kinds; the button under *Home* folds or unfolds
-  them all. *Unassigned* lists the devices without an area, *Ignored* the ones
+  them all. **Labels** lists the [label groups](../concepts/labels.md); its title
+  opens a page that explains them and how to create one. *Unassigned* lists the devices without an area, *Ignored* the ones
   set aside.
 - **On the right**, the selected node: its power, lights on and temperature, its
   memory ("Memorised at 18:03"), **Restore** / **Turn off** and its memory
@@ -32,6 +33,16 @@ Three tabs: **Tree**, **Memory**, **Utilities**.
 <p align="center">
   <img src="../assets/panel/panel-graph.png" alt="The graph view" width="100%" />
 </p>
+
+## A label
+
+<p align="center">
+  <img src="../assets/panel/panel-label.png" alt="A label group in the panel" width="100%" />
+</p>
+
+Who is home, the lowest battery, what the group offers to automations, then its
+members. **Use this label as a group** leaves aside a label that serves another
+purpose.
 
 ## A device
 

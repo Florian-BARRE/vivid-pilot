@@ -44,6 +44,13 @@ pilot: salon__led     # the LEDs of the Salon
 | Climate                                | [Climate badges](https://github.com/Florian-BARRE/vivid-cards/blob/main/docs/badges/climate-badges.md), [climate card](https://github.com/Florian-BARRE/vivid-cards/blob/main/docs/cards/climate.md) |
 | Energy per room                        | [Electricity cards](https://github.com/Florian-BARRE/vivid-cards/blob/main/docs/guides/electricity.md)      |
 
+## Label groups
+
+[Label groups](../concepts/labels.md) have no card of their own yet: use them in
+regular Home Assistant cards. They carry `vivid_pilot_label` and
+`vivid_pilot_category` instead of `vivid_pilot_node`, so today's cards do not
+take a label for a room.
+
 ## Without Vivid Cards
 
 Vivid Pilot does not need Vivid Cards: its entities are regular Home Assistant

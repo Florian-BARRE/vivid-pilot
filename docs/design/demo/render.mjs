@@ -46,6 +46,11 @@ const SHOTS = [
     set: { tab: "tree", mode: "list", selected: "salon" },
     after: { editing: "light.salon_tv_leds" },
   },
+  {
+    name: "panel-label",
+    set: { tab: "tree", mode: "list", selected: "label:telephones" },
+    height: 1000,
+  },
   { name: "panel-memory", set: { tab: "memory" } },
   {
     name: "panel-memory-settings",
@@ -77,6 +82,13 @@ const CROPS = [
     name: "tree",
     set: { tab: "tree", mode: "list", selected: "salon" },
     selector: "vivid-pilot-tree nav",
+  },
+  {
+    name: "label",
+    width: 1060,
+    height: 1000,
+    set: { tab: "tree", mode: "list", selected: "label:telephones" },
+    selector: "vivid-pilot-node .view",
   },
   {
     name: "memory",

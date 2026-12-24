@@ -1,6 +1,6 @@
 {
  "payload": {
-  "version": "0.5.2",
+  "version": "0.6.2",
   "tree": {
    "rooms": [
     {
@@ -18,7 +18,7 @@
          "category": "light",
          "source": "manual",
          "reason": "set by hand",
-         "device_id": "8b5c178d5df72f7232831e438874424e",
+         "device_id": "a5db9a4dd76c60561b35ab5601bb87e4",
          "platform": "zigbee",
          "options": {}
         }
@@ -33,7 +33,7 @@
          "category": "door",
          "source": "auto",
          "reason": "device class door",
-         "device_id": "c4d7af98c5632f8c564dd1e29b51ac5c",
+         "device_id": "cf2ef5bab18cad194a131c4fd8f88302",
          "platform": "zigbee",
          "options": {}
         }
@@ -48,7 +48,7 @@
          "category": "temperature",
          "source": "auto",
          "reason": "device class temperature",
-         "device_id": "4ab19ae45546321ed7e5bbe9eb489ae4",
+         "device_id": "17439b8ca5df00aade6be8616bf41443",
          "platform": "zigbee",
          "options": {}
         }
@@ -63,7 +63,7 @@
          "category": "power",
          "source": "auto",
          "reason": "device class power",
-         "device_id": "8b5c178d5df72f7232831e438874424e",
+         "device_id": "a5db9a4dd76c60561b35ab5601bb87e4",
          "platform": "zigbee",
          "options": {}
         }
@@ -86,7 +86,7 @@
          "category": "light",
          "source": "auto",
          "reason": "light",
-         "device_id": "f43e18b759a6501e582a7d69e38b2613",
+         "device_id": "62e908905bd4c325ca5992f48d855f85",
          "platform": "hue",
          "options": {}
         }
@@ -101,7 +101,7 @@
          "category": "led",
          "source": "auto",
          "reason": "light from the wled platform",
-         "device_id": "78899073882baf479f59df871ff04567",
+         "device_id": "d5202bb14355c3257ca5a70ea07cd855",
          "platform": "wled",
          "options": {}
         }
@@ -116,7 +116,7 @@
          "category": "window",
          "source": "auto",
          "reason": "device class window",
-         "device_id": "ca76c17a04a9475e3e478dc51d9fe148",
+         "device_id": "4ca204b19e722fe700fa9faa086ac985",
          "platform": "zigbee",
          "options": {}
         }
@@ -131,7 +131,7 @@
          "category": "temperature",
          "source": "auto",
          "reason": "device class temperature",
-         "device_id": "1d95422401a97a8a9b3bedd2b0d6d0b8",
+         "device_id": "1f0326b5c62424f18aef53a746bc033b",
          "platform": "zigbee",
          "options": {}
         }
@@ -146,7 +146,7 @@
          "category": "humidity",
          "source": "auto",
          "reason": "device class humidity",
-         "device_id": "1d95422401a97a8a9b3bedd2b0d6d0b8",
+         "device_id": "1f0326b5c62424f18aef53a746bc033b",
          "platform": "zigbee",
          "options": {}
         }
@@ -161,7 +161,7 @@
          "category": "battery",
          "source": "auto",
          "reason": "device class battery",
-         "device_id": "1d95422401a97a8a9b3bedd2b0d6d0b8",
+         "device_id": "1f0326b5c62424f18aef53a746bc033b",
          "platform": "zigbee",
          "options": {}
         }
@@ -184,7 +184,7 @@
          "category": "light",
          "source": "auto",
          "reason": "light",
-         "device_id": "a149f53d1470db6e237360a877844b3d",
+         "device_id": "00176ba34473cd2e15991d0a9d177c3b",
          "platform": "hue",
          "options": {}
         }
@@ -199,7 +199,7 @@
          "category": "switch",
          "source": "auto",
          "reason": "switch",
-         "device_id": "03a5193a2b9ba7b2132601a6c8e2abcc",
+         "device_id": "b56cdd3d98c21a6918dd11aa99ef9c97",
          "platform": "zigbee",
          "options": {}
         }
@@ -214,7 +214,7 @@
          "category": "temperature",
          "source": "auto",
          "reason": "device class temperature",
-         "device_id": "51e1957ad130e0222be8d7c95aad1f3a",
+         "device_id": "69984537b709ccac0c6c4790ae98acd8",
          "platform": "zigbee",
          "options": {}
         }
@@ -229,7 +229,7 @@
          "category": "power",
          "source": "auto",
          "reason": "device class power",
-         "device_id": "03a5193a2b9ba7b2132601a6c8e2abcc",
+         "device_id": "b56cdd3d98c21a6918dd11aa99ef9c97",
          "platform": "zigbee",
          "options": {}
         }
@@ -252,7 +252,7 @@
          "category": "led",
          "source": "auto",
          "reason": "light from the wled platform",
-         "device_id": "3bf903b747f2028a42b32f480f1eb012",
+         "device_id": "d520e291e3ef2168a6b815df0492e104",
          "platform": "wled",
          "options": {}
         }
@@ -267,7 +267,7 @@
          "category": "humidity",
          "source": "auto",
          "reason": "device class humidity",
-         "device_id": "4bab769d26400641209d5c47fe403488",
+         "device_id": "ec5fc153261ee5e54ebf506f3f7f342d",
          "platform": "zigbee",
          "options": {}
         }
@@ -290,7 +290,7 @@
          "category": "light",
          "source": "auto",
          "reason": "light",
-         "device_id": "e70e77b9fde9ee5128093aba6d07fe9e",
+         "device_id": "1fd85fcf32a001ec834f7f1756ca007b",
          "platform": "hue",
          "options": {}
         }
@@ -305,7 +305,7 @@
          "category": "led",
          "source": "auto",
          "reason": "light from the wled platform",
-         "device_id": "bcebf9ee5ec862256b360d7f6bd1623d",
+         "device_id": "c422a03ba59874308f588a2ad32c3c7f",
          "platform": "wled",
          "options": {}
         },
@@ -315,7 +315,7 @@
          "category": "led",
          "source": "auto",
          "reason": "light from the wled platform",
-         "device_id": "ff44281675da8478f578dbe103ca2cc9",
+         "device_id": "4bcc322cee2719da3ab4bc06f541c06e",
          "platform": "wled",
          "options": {
           "voltage": 12.0
@@ -327,7 +327,7 @@
          "category": "led",
          "source": "auto",
          "reason": "light from the wled platform",
-         "device_id": "ed4d148ba4396c89b9d5a4303f485de8",
+         "device_id": "a545a59ac235bb91503434220257d986",
          "platform": "wled",
          "options": {}
         }
@@ -342,7 +342,7 @@
          "category": "switch",
          "source": "auto",
          "reason": "switch",
-         "device_id": "b4ecbc64e6715f787aa2afd1b657bd1f",
+         "device_id": "2bda8b5387195f9f6a5ec2fabffe964f",
          "platform": "zigbee",
          "options": {}
         },
@@ -352,7 +352,7 @@
          "category": "switch",
          "source": "auto",
          "reason": "switch",
-         "device_id": "4b972efb4cd81e35b2e611515ace611a",
+         "device_id": "362e4b303726d7e47b8a178c04612fee",
          "platform": "zigbee",
          "options": {}
         }
@@ -367,7 +367,7 @@
          "category": "door",
          "source": "auto",
          "reason": "device class door",
-         "device_id": "ce94f4241c8baf94959855480d30ba5a",
+         "device_id": "228b8b6564d727b85060d5d3a62023f1",
          "platform": "zigbee",
          "options": {}
         }
@@ -382,7 +382,7 @@
          "category": "window",
          "source": "auto",
          "reason": "device class window",
-         "device_id": "77141969c011d3bf9f0097ba06d5cd64",
+         "device_id": "57f495a507efb18a0241f8bd97cf71a1",
          "platform": "zigbee",
          "options": {}
         }
@@ -397,7 +397,7 @@
          "category": "presence",
          "source": "auto",
          "reason": "device class occupancy",
-         "device_id": "c65bcdf36004130644f75caab641ab57",
+         "device_id": "39410622ce8b8e418470e11784879106",
          "platform": "zigbee",
          "options": {}
         }
@@ -412,7 +412,7 @@
          "category": "temperature",
          "source": "auto",
          "reason": "device class temperature",
-         "device_id": "43b1b1640caf16321d0fc0acdc226182",
+         "device_id": "95d75dfd5ecab7cb6c683b111648dfb7",
          "platform": "esphome",
          "options": {}
         }
@@ -427,7 +427,7 @@
          "category": "humidity",
          "source": "auto",
          "reason": "device class humidity",
-         "device_id": "43b1b1640caf16321d0fc0acdc226182",
+         "device_id": "95d75dfd5ecab7cb6c683b111648dfb7",
          "platform": "esphome",
          "options": {}
         }
@@ -442,7 +442,7 @@
          "category": "pressure",
          "source": "auto",
          "reason": "device class atmospheric_pressure",
-         "device_id": "43b1b1640caf16321d0fc0acdc226182",
+         "device_id": "95d75dfd5ecab7cb6c683b111648dfb7",
          "platform": "esphome",
          "options": {}
         }
@@ -457,7 +457,7 @@
          "category": "co2",
          "source": "auto",
          "reason": "device class carbon_dioxide",
-         "device_id": "43b1b1640caf16321d0fc0acdc226182",
+         "device_id": "95d75dfd5ecab7cb6c683b111648dfb7",
          "platform": "esphome",
          "options": {}
         }
@@ -472,7 +472,7 @@
          "category": "illuminance",
          "source": "auto",
          "reason": "device class illuminance",
-         "device_id": "c65bcdf36004130644f75caab641ab57",
+         "device_id": "39410622ce8b8e418470e11784879106",
          "platform": "zigbee",
          "options": {}
         }
@@ -487,7 +487,7 @@
          "category": "battery",
          "source": "auto",
          "reason": "device class battery",
-         "device_id": "77141969c011d3bf9f0097ba06d5cd64",
+         "device_id": "57f495a507efb18a0241f8bd97cf71a1",
          "platform": "zigbee",
          "options": {}
         },
@@ -497,7 +497,7 @@
          "category": "battery",
          "source": "auto",
          "reason": "device class battery",
-         "device_id": "ce94f4241c8baf94959855480d30ba5a",
+         "device_id": "228b8b6564d727b85060d5d3a62023f1",
          "platform": "zigbee",
          "options": {}
         }
@@ -512,7 +512,7 @@
          "category": "power",
          "source": "auto",
          "reason": "device class power",
-         "device_id": "b4ecbc64e6715f787aa2afd1b657bd1f",
+         "device_id": "2bda8b5387195f9f6a5ec2fabffe964f",
          "platform": "zigbee",
          "options": {}
         },
@@ -522,7 +522,7 @@
          "category": "power",
          "source": "auto",
          "reason": "device class power",
-         "device_id": "4b972efb4cd81e35b2e611515ace611a",
+         "device_id": "362e4b303726d7e47b8a178c04612fee",
          "platform": "zigbee",
          "options": {}
         }
@@ -538,7 +538,7 @@
      "category": "switch",
      "source": "auto",
      "reason": "switch",
-     "device_id": "52982b52930e05347fd3df46dc07ce12",
+     "device_id": "54c492e0ad8312654e9b253d96253760",
      "platform": "zigbee",
      "options": {}
     },
@@ -548,12 +548,128 @@
      "category": "power",
      "source": "auto",
      "reason": "device class power",
-     "device_id": "52982b52930e05347fd3df46dc07ce12",
+     "device_id": "54c492e0ad8312654e9b253d96253760",
      "platform": "zigbee",
      "options": {}
     }
    ],
-   "ignored": []
+   "ignored": [],
+   "labels": [
+    {
+     "label_id": "telephones",
+     "name": "Téléphones",
+     "icon": null,
+     "color": null,
+     "grouped": true,
+     "categories": [
+      {
+       "category": "notify",
+       "leaves": [
+        {
+         "entity_id": "notify.telephone_bleu",
+         "name": "Téléphone bleu",
+         "category": "notify",
+         "source": "auto",
+         "reason": "notify",
+         "device_id": "96d02f8d666c7385a27f626e211d8883",
+         "platform": "mobile_app",
+         "options": {}
+        },
+        {
+         "entity_id": "notify.telephone_rouge",
+         "name": "Téléphone rouge",
+         "category": "notify",
+         "source": "auto",
+         "reason": "notify",
+         "device_id": "aa5063805e97c0eae4ca3c3cf705fc72",
+         "platform": "mobile_app",
+         "options": {}
+        },
+        {
+         "entity_id": "notify.telephone_vert",
+         "name": "Téléphone vert",
+         "category": "notify",
+         "source": "auto",
+         "reason": "notify",
+         "device_id": "0473588b97850c373cc2bbbe4c55f692",
+         "platform": "mobile_app",
+         "options": {}
+        }
+       ]
+      },
+      {
+       "category": "tracker",
+       "leaves": [
+        {
+         "entity_id": "device_tracker.telephone_bleu",
+         "name": "Téléphone bleu",
+         "category": "tracker",
+         "source": "auto",
+         "reason": "device_tracker",
+         "device_id": "96d02f8d666c7385a27f626e211d8883",
+         "platform": "mobile_app",
+         "options": {}
+        },
+        {
+         "entity_id": "device_tracker.telephone_rouge",
+         "name": "Téléphone rouge",
+         "category": "tracker",
+         "source": "auto",
+         "reason": "device_tracker",
+         "device_id": "aa5063805e97c0eae4ca3c3cf705fc72",
+         "platform": "mobile_app",
+         "options": {}
+        },
+        {
+         "entity_id": "device_tracker.telephone_vert",
+         "name": "Téléphone vert",
+         "category": "tracker",
+         "source": "auto",
+         "reason": "device_tracker",
+         "device_id": "0473588b97850c373cc2bbbe4c55f692",
+         "platform": "mobile_app",
+         "options": {}
+        }
+       ]
+      },
+      {
+       "category": "battery",
+       "leaves": [
+        {
+         "entity_id": "sensor.telephone_bleu",
+         "name": "Téléphone bleu Batterie",
+         "category": "battery",
+         "source": "auto",
+         "reason": "device class battery",
+         "device_id": "96d02f8d666c7385a27f626e211d8883",
+         "platform": "mobile_app",
+         "options": {}
+        },
+        {
+         "entity_id": "sensor.telephone_rouge",
+         "name": "Téléphone rouge Batterie",
+         "category": "battery",
+         "source": "auto",
+         "reason": "device class battery",
+         "device_id": "aa5063805e97c0eae4ca3c3cf705fc72",
+         "platform": "mobile_app",
+         "options": {}
+        },
+        {
+         "entity_id": "sensor.telephone_vert",
+         "name": "Téléphone vert Batterie",
+         "category": "battery",
+         "source": "auto",
+         "reason": "device class battery",
+         "device_id": "0473588b97850c373cc2bbbe4c55f692",
+         "platform": "mobile_app",
+         "options": {}
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "nodes": {
    "all": {
@@ -568,7 +684,7 @@
     },
     "memory": {
      "active": true,
-     "saved_at": "2026-11-13T17:12:32.274006+00:00",
+     "saved_at": "2026-12-24T13:55:28.201992+00:00",
      "count": 9,
      "on": 5,
      "colors": [
@@ -741,7 +857,7 @@
     },
     "memory": {
      "active": true,
-     "saved_at": "2026-11-13T17:12:32.274518+00:00",
+     "saved_at": "2026-12-24T13:55:28.201699+00:00",
      "count": 1,
      "on": 1,
      "colors": [],
@@ -765,7 +881,7 @@
     },
     "memory": {
      "active": true,
-     "saved_at": "2026-11-13T17:12:32.272448+00:00",
+     "saved_at": "2026-12-24T13:55:28.202145+00:00",
      "count": 1,
      "on": 1,
      "colors": [],
@@ -859,7 +975,7 @@
     },
     "memory": {
      "active": true,
-     "saved_at": "2026-11-13T17:12:32.273275+00:00",
+     "saved_at": "2026-12-24T13:55:28.201901+00:00",
      "count": 4,
      "on": 3,
      "colors": [
@@ -900,7 +1016,7 @@
     },
     "memory": {
      "active": true,
-     "saved_at": "2026-11-13T17:12:32.273510+00:00",
+     "saved_at": "2026-12-24T13:55:28.201565+00:00",
      "count": 1,
      "on": 1,
      "colors": [],
@@ -924,7 +1040,7 @@
     },
     "memory": {
      "active": true,
-     "saved_at": "2026-11-13T17:12:32.273714+00:00",
+     "saved_at": "2026-12-24T13:55:28.202577+00:00",
      "count": 3,
      "on": 2,
      "colors": [
@@ -1119,6 +1235,16 @@
     "sensor:power": "sensor.vivid_pilot_salon_power",
     "sensor:energy": "sensor.vivid_pilot_salon_energy",
     "scene:state": "scene.vivid_pilot_salon_state"
+   },
+   "label:telephones__notify": {
+    "notify:notify": "notify.vivid_pilot_label_telephones_notify"
+   },
+   "label:telephones__tracker": {
+    "binary_sensor:any_home": "binary_sensor.vivid_pilot_label_telephones_any_home",
+    "binary_sensor:all_home": "binary_sensor.vivid_pilot_label_telephones_all_home"
+   },
+   "label:telephones__battery": {
+    "sensor:battery": "sensor.vivid_pilot_label_telephones_battery"
    },
    "all": {
     "scene:state": "scene.vivid_pilot_all_state",
@@ -1388,7 +1514,7 @@
   "light.salon_lampadaire": {
    "entity_id": "light.salon_lampadaire",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.245968+00:00",
+   "last_changed": "2026-12-24T13:55:28.182359+00:00",
    "attributes": {
     "friendly_name": "Lampadaire",
     "supported_color_modes": [
@@ -1401,7 +1527,7 @@
   "switch.salon_suspension": {
    "entity_id": "switch.salon_suspension",
    "state": "off",
-   "last_changed": "2026-11-13T17:12:32.009948+00:00",
+   "last_changed": "2026-12-24T13:55:27.983736+00:00",
    "attributes": {
     "friendly_name": "Suspension"
    }
@@ -1409,7 +1535,7 @@
   "sensor.salon_suspension": {
    "entity_id": "sensor.salon_suspension",
    "state": "0",
-   "last_changed": "2026-11-13T17:12:32.010041+00:00",
+   "last_changed": "2026-12-24T13:55:27.983836+00:00",
    "attributes": {
     "friendly_name": "Suspension Puissance",
     "unit_of_measurement": "W"
@@ -1418,7 +1544,7 @@
   "light.salon_tv_leds": {
    "entity_id": "light.salon_tv_leds",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.251710+00:00",
+   "last_changed": "2026-12-24T13:55:28.186539+00:00",
    "attributes": {
     "friendly_name": "TV LEDs",
     "supported_color_modes": [
@@ -1436,7 +1562,7 @@
   "sensor.salon_tv_leds": {
    "entity_id": "sensor.salon_tv_leds",
    "state": "1400",
-   "last_changed": "2026-11-13T17:12:32.010283+00:00",
+   "last_changed": "2026-12-24T13:55:27.984078+00:00",
    "attributes": {
     "friendly_name": "TV LEDs Courant estimé",
     "unit_of_measurement": "mA"
@@ -1445,7 +1571,7 @@
   "light.salon_buffet_leds": {
    "entity_id": "light.salon_buffet_leds",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.258205+00:00",
+   "last_changed": "2026-12-24T13:55:28.190691+00:00",
    "attributes": {
     "friendly_name": "Buffet LEDs",
     "supported_color_modes": [
@@ -1463,7 +1589,7 @@
   "sensor.salon_buffet_leds": {
    "entity_id": "sensor.salon_buffet_leds",
    "state": "620",
-   "last_changed": "2026-11-13T17:12:32.010497+00:00",
+   "last_changed": "2026-12-24T13:55:27.984356+00:00",
    "attributes": {
     "friendly_name": "Buffet LEDs Courant estimé",
     "unit_of_measurement": "mA"
@@ -1472,7 +1598,7 @@
   "light.salon_canape_leds": {
    "entity_id": "light.salon_canape_leds",
    "state": "off",
-   "last_changed": "2026-11-13T17:12:32.014734+00:00",
+   "last_changed": "2026-12-24T13:55:27.987735+00:00",
    "attributes": {
     "friendly_name": "Canapé LEDs",
     "supported_color_modes": [
@@ -1484,7 +1610,7 @@
   "sensor.salon_canape_leds": {
    "entity_id": "sensor.salon_canape_leds",
    "state": "0",
-   "last_changed": "2026-11-13T17:12:32.015078+00:00",
+   "last_changed": "2026-12-24T13:55:27.988172+00:00",
    "attributes": {
     "friendly_name": "Canapé LEDs Courant estimé",
     "unit_of_measurement": "mA"
@@ -1493,7 +1619,7 @@
   "switch.salon_prise_tv": {
    "entity_id": "switch.salon_prise_tv",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.015322+00:00",
+   "last_changed": "2026-12-24T13:55:27.988437+00:00",
    "attributes": {
     "friendly_name": "Prise TV"
    }
@@ -1501,7 +1627,7 @@
   "sensor.salon_prise_tv": {
    "entity_id": "sensor.salon_prise_tv",
    "state": "86.4",
-   "last_changed": "2026-11-13T17:12:32.015401+00:00",
+   "last_changed": "2026-12-24T13:55:27.988515+00:00",
    "attributes": {
     "friendly_name": "Prise TV Puissance",
     "unit_of_measurement": "W"
@@ -1510,7 +1636,7 @@
   "binary_sensor.salon_porte_d_entree": {
    "entity_id": "binary_sensor.salon_porte_d_entree",
    "state": "off",
-   "last_changed": "2026-11-13T17:12:32.015638+00:00",
+   "last_changed": "2026-12-24T13:55:27.988861+00:00",
    "attributes": {
     "friendly_name": "Porte d'entrée"
    }
@@ -1518,7 +1644,7 @@
   "sensor.salon_porte_d_entree": {
    "entity_id": "sensor.salon_porte_d_entree",
    "state": "86",
-   "last_changed": "2026-11-13T17:12:32.015844+00:00",
+   "last_changed": "2026-12-24T13:55:27.989040+00:00",
    "attributes": {
     "friendly_name": "Porte d'entrée Batterie",
     "unit_of_measurement": "%"
@@ -1527,7 +1653,7 @@
   "binary_sensor.salon_fenetre": {
    "entity_id": "binary_sensor.salon_fenetre",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.016143+00:00",
+   "last_changed": "2026-12-24T13:55:27.989436+00:00",
    "attributes": {
     "friendly_name": "Fenêtre"
    }
@@ -1535,7 +1661,7 @@
   "sensor.salon_fenetre": {
    "entity_id": "sensor.salon_fenetre",
    "state": "64",
-   "last_changed": "2026-11-13T17:12:32.016290+00:00",
+   "last_changed": "2026-12-24T13:55:27.989638+00:00",
    "attributes": {
     "friendly_name": "Fenêtre Batterie",
     "unit_of_measurement": "%"
@@ -1544,7 +1670,7 @@
   "sensor.salon_station_d_air": {
    "entity_id": "sensor.salon_station_d_air",
    "state": "21.4",
-   "last_changed": "2026-11-13T17:12:32.016450+00:00",
+   "last_changed": "2026-12-24T13:55:27.989828+00:00",
    "attributes": {
     "friendly_name": "Station d'air Température",
     "unit_of_measurement": "°C"
@@ -1553,7 +1679,7 @@
   "sensor.salon_station_d_air_2": {
    "entity_id": "sensor.salon_station_d_air_2",
    "state": "46",
-   "last_changed": "2026-11-13T17:12:32.016524+00:00",
+   "last_changed": "2026-12-24T13:55:27.989922+00:00",
    "attributes": {
     "friendly_name": "Station d'air Humidité",
     "unit_of_measurement": "%"
@@ -1562,7 +1688,7 @@
   "sensor.salon_station_d_air_3": {
    "entity_id": "sensor.salon_station_d_air_3",
    "state": "712",
-   "last_changed": "2026-11-13T17:12:32.016592+00:00",
+   "last_changed": "2026-12-24T13:55:27.989980+00:00",
    "attributes": {
     "friendly_name": "Station d'air CO2",
     "unit_of_measurement": "ppm"
@@ -1571,7 +1697,7 @@
   "sensor.salon_station_d_air_4": {
    "entity_id": "sensor.salon_station_d_air_4",
    "state": "1014",
-   "last_changed": "2026-11-13T17:12:32.016656+00:00",
+   "last_changed": "2026-12-24T13:55:27.990019+00:00",
    "attributes": {
     "friendly_name": "Station d'air Pression",
     "unit_of_measurement": "hPa"
@@ -1580,7 +1706,7 @@
   "binary_sensor.salon_presence": {
    "entity_id": "binary_sensor.salon_presence",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.016943+00:00",
+   "last_changed": "2026-12-24T13:55:27.990268+00:00",
    "attributes": {
     "friendly_name": "Présence"
    }
@@ -1588,7 +1714,7 @@
   "sensor.salon_presence": {
    "entity_id": "sensor.salon_presence",
    "state": "180",
-   "last_changed": "2026-11-13T17:12:32.017081+00:00",
+   "last_changed": "2026-12-24T13:55:27.990386+00:00",
    "attributes": {
     "friendly_name": "Présence Éclairement",
     "unit_of_measurement": "lx"
@@ -1597,7 +1723,7 @@
   "light.chambre_lampe_de_chevet": {
    "entity_id": "light.chambre_lampe_de_chevet",
    "state": "off",
-   "last_changed": "2026-11-13T17:12:32.017234+00:00",
+   "last_changed": "2026-12-24T13:55:27.990544+00:00",
    "attributes": {
     "friendly_name": "Lampe de chevet",
     "supported_color_modes": [
@@ -1609,7 +1735,7 @@
   "light.chambre_miroir_leds": {
    "entity_id": "light.chambre_miroir_leds",
    "state": "off",
-   "last_changed": "2026-11-13T17:12:32.017375+00:00",
+   "last_changed": "2026-12-24T13:55:27.990680+00:00",
    "attributes": {
     "friendly_name": "Miroir LEDs",
     "supported_color_modes": [
@@ -1621,7 +1747,7 @@
   "sensor.chambre_miroir_leds": {
    "entity_id": "sensor.chambre_miroir_leds",
    "state": "0",
-   "last_changed": "2026-11-13T17:12:32.017440+00:00",
+   "last_changed": "2026-12-24T13:55:27.990737+00:00",
    "attributes": {
     "friendly_name": "Miroir LEDs Courant estimé",
     "unit_of_measurement": "mA"
@@ -1630,7 +1756,7 @@
   "sensor.chambre_thermometre": {
    "entity_id": "sensor.chambre_thermometre",
    "state": "19.2",
-   "last_changed": "2026-11-13T17:12:32.017644+00:00",
+   "last_changed": "2026-12-24T13:55:27.991022+00:00",
    "attributes": {
     "friendly_name": "Thermomètre Température",
     "unit_of_measurement": "°C"
@@ -1639,7 +1765,7 @@
   "sensor.chambre_thermometre_2": {
    "entity_id": "sensor.chambre_thermometre_2",
    "state": "52",
-   "last_changed": "2026-11-13T17:12:32.017808+00:00",
+   "last_changed": "2026-12-24T13:55:27.991200+00:00",
    "attributes": {
     "friendly_name": "Thermomètre Humidité",
     "unit_of_measurement": "%"
@@ -1648,7 +1774,7 @@
   "sensor.chambre_thermometre_3": {
    "entity_id": "sensor.chambre_thermometre_3",
    "state": "14",
-   "last_changed": "2026-11-13T17:12:32.017952+00:00",
+   "last_changed": "2026-12-24T13:55:27.991338+00:00",
    "attributes": {
     "friendly_name": "Thermomètre Batterie",
     "unit_of_measurement": "%"
@@ -1657,7 +1783,7 @@
   "binary_sensor.chambre_fenetre_chambre": {
    "entity_id": "binary_sensor.chambre_fenetre_chambre",
    "state": "off",
-   "last_changed": "2026-11-13T17:12:32.018159+00:00",
+   "last_changed": "2026-12-24T13:55:27.991596+00:00",
    "attributes": {
     "friendly_name": "Fenêtre chambre"
    }
@@ -1665,7 +1791,7 @@
   "light.cuisine_plafonnier": {
    "entity_id": "light.cuisine_plafonnier",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.263940+00:00",
+   "last_changed": "2026-12-24T13:55:28.194523+00:00",
    "attributes": {
     "friendly_name": "Plafonnier",
     "supported_color_modes": [
@@ -1678,7 +1804,7 @@
   "switch.cuisine_bouilloire": {
    "entity_id": "switch.cuisine_bouilloire",
    "state": "off",
-   "last_changed": "2026-11-13T17:12:32.018421+00:00",
+   "last_changed": "2026-12-24T13:55:27.991832+00:00",
    "attributes": {
     "friendly_name": "Bouilloire"
    }
@@ -1686,7 +1812,7 @@
   "sensor.cuisine_bouilloire": {
    "entity_id": "sensor.cuisine_bouilloire",
    "state": "0",
-   "last_changed": "2026-11-13T17:12:32.018480+00:00",
+   "last_changed": "2026-12-24T13:55:27.991908+00:00",
    "attributes": {
     "friendly_name": "Bouilloire Puissance",
     "unit_of_measurement": "W"
@@ -1695,7 +1821,7 @@
   "sensor.cuisine_thermometre_cuisine": {
    "entity_id": "sensor.cuisine_thermometre_cuisine",
    "state": "22.1",
-   "last_changed": "2026-11-13T17:12:32.018682+00:00",
+   "last_changed": "2026-12-24T13:55:27.992167+00:00",
    "attributes": {
     "friendly_name": "Thermomètre cuisine Température",
     "unit_of_measurement": "°C"
@@ -1704,7 +1830,7 @@
   "switch.bureau_lampe_de_bureau": {
    "entity_id": "switch.bureau_lampe_de_bureau",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.018843+00:00",
+   "last_changed": "2026-12-24T13:55:27.994095+00:00",
    "attributes": {
     "friendly_name": "Lampe de bureau"
    }
@@ -1712,7 +1838,7 @@
   "sensor.bureau_lampe_de_bureau": {
    "entity_id": "sensor.bureau_lampe_de_bureau",
    "state": "9.8",
-   "last_changed": "2026-11-13T17:12:32.018905+00:00",
+   "last_changed": "2026-12-24T13:55:27.994193+00:00",
    "attributes": {
     "friendly_name": "Lampe de bureau Puissance",
     "unit_of_measurement": "W"
@@ -1721,7 +1847,7 @@
   "binary_sensor.bureau_porte_bureau": {
    "entity_id": "binary_sensor.bureau_porte_bureau",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.020802+00:00",
+   "last_changed": "2026-12-24T13:55:27.994367+00:00",
    "attributes": {
     "friendly_name": "Porte bureau"
    }
@@ -1729,7 +1855,7 @@
   "sensor.bureau_thermometre_bureau": {
    "entity_id": "sensor.bureau_thermometre_bureau",
    "state": "20.6",
-   "last_changed": "2026-11-13T17:12:32.021205+00:00",
+   "last_changed": "2026-12-24T13:55:27.994687+00:00",
    "attributes": {
     "friendly_name": "Thermomètre bureau Température",
     "unit_of_measurement": "°C"
@@ -1738,7 +1864,7 @@
   "light.salle_de_bain_miroir_salle_de_bain": {
    "entity_id": "light.salle_de_bain_miroir_salle_de_bain",
    "state": "off",
-   "last_changed": "2026-11-13T17:12:32.021369+00:00",
+   "last_changed": "2026-12-24T13:55:27.994868+00:00",
    "attributes": {
     "friendly_name": "Miroir salle de bain",
     "supported_color_modes": [
@@ -1750,7 +1876,7 @@
   "sensor.salle_de_bain_miroir_salle_de_bain": {
    "entity_id": "sensor.salle_de_bain_miroir_salle_de_bain",
    "state": "0",
-   "last_changed": "2026-11-13T17:12:32.021458+00:00",
+   "last_changed": "2026-12-24T13:55:27.994987+00:00",
    "attributes": {
     "friendly_name": "Miroir salle de bain Courant estimé",
     "unit_of_measurement": "mA"
@@ -1759,7 +1885,7 @@
   "sensor.salle_de_bain_hygrometre": {
    "entity_id": "sensor.salle_de_bain_hygrometre",
    "state": "68",
-   "last_changed": "2026-11-13T17:12:32.021680+00:00",
+   "last_changed": "2026-12-24T13:55:27.995274+00:00",
    "attributes": {
     "friendly_name": "Hygromètre Humidité",
     "unit_of_measurement": "%"
@@ -1768,7 +1894,7 @@
   "switch.prise_garage": {
    "entity_id": "switch.prise_garage",
    "state": "off",
-   "last_changed": "2026-11-13T17:12:32.021843+00:00",
+   "last_changed": "2026-12-24T13:55:27.995397+00:00",
    "attributes": {
     "friendly_name": "Prise garage"
    }
@@ -1776,29 +1902,91 @@
   "sensor.prise_garage": {
    "entity_id": "sensor.prise_garage",
    "state": "0",
-   "last_changed": "2026-11-13T17:12:32.021911+00:00",
+   "last_changed": "2026-12-24T13:55:27.995458+00:00",
    "attributes": {
     "friendly_name": "Prise garage Puissance",
     "unit_of_measurement": "W"
    }
   },
-  "switch.vivid_pilot_cuisine_switch": {
-   "entity_id": "switch.vivid_pilot_cuisine_switch",
-   "state": "off",
-   "last_changed": "2026-11-13T17:12:32.107878+00:00",
+  "notify.telephone_bleu": {
+   "entity_id": "notify.telephone_bleu",
+   "state": "unknown",
+   "last_changed": "2026-12-24T13:55:27.996027+00:00",
    "attributes": {
-    "vivid_pilot_node": "cuisine__switch",
-    "vivid_pilot_kind": "group",
-    "entity_id": [
-     "switch.cuisine_bouilloire"
-    ],
-    "friendly_name": "Cuisine Switches"
+    "friendly_name": "Téléphone bleu"
+   }
+  },
+  "device_tracker.telephone_bleu": {
+   "entity_id": "device_tracker.telephone_bleu",
+   "state": "home",
+   "last_changed": "2026-12-24T13:55:27.996229+00:00",
+   "attributes": {
+    "friendly_name": "Téléphone bleu"
+   }
+  },
+  "sensor.telephone_bleu": {
+   "entity_id": "sensor.telephone_bleu",
+   "state": "82",
+   "last_changed": "2026-12-24T13:55:27.996452+00:00",
+   "attributes": {
+    "friendly_name": "Téléphone bleu Batterie",
+    "unit_of_measurement": "%"
+   }
+  },
+  "notify.telephone_vert": {
+   "entity_id": "notify.telephone_vert",
+   "state": "unknown",
+   "last_changed": "2026-12-24T13:55:27.996788+00:00",
+   "attributes": {
+    "friendly_name": "Téléphone vert"
+   }
+  },
+  "device_tracker.telephone_vert": {
+   "entity_id": "device_tracker.telephone_vert",
+   "state": "not_home",
+   "last_changed": "2026-12-24T13:55:27.997004+00:00",
+   "attributes": {
+    "friendly_name": "Téléphone vert"
+   }
+  },
+  "sensor.telephone_vert": {
+   "entity_id": "sensor.telephone_vert",
+   "state": "17",
+   "last_changed": "2026-12-24T13:55:27.997219+00:00",
+   "attributes": {
+    "friendly_name": "Téléphone vert Batterie",
+    "unit_of_measurement": "%"
+   }
+  },
+  "notify.telephone_rouge": {
+   "entity_id": "notify.telephone_rouge",
+   "state": "unknown",
+   "last_changed": "2026-12-24T13:55:27.997536+00:00",
+   "attributes": {
+    "friendly_name": "Téléphone rouge"
+   }
+  },
+  "device_tracker.telephone_rouge": {
+   "entity_id": "device_tracker.telephone_rouge",
+   "state": "home",
+   "last_changed": "2026-12-24T13:55:27.997747+00:00",
+   "attributes": {
+    "friendly_name": "Téléphone rouge"
+   }
+  },
+  "sensor.telephone_rouge": {
+   "entity_id": "sensor.telephone_rouge",
+   "state": "64",
+   "last_changed": "2026-12-24T13:55:27.997953+00:00",
+   "attributes": {
+    "friendly_name": "Téléphone rouge Batterie",
+    "unit_of_measurement": "%"
    }
   },
   "switch.vivid_pilot_salon_switch": {
    "entity_id": "switch.vivid_pilot_salon_switch",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.109959+00:00",
+   "last_changed": "2026-12-24T13:55:28.063243+00:00",
    "attributes": {
     "vivid_pilot_node": "salon__switch",
     "vivid_pilot_kind": "group",
@@ -1812,7 +2000,7 @@
   "switch.vivid_pilot_all_switch": {
    "entity_id": "switch.vivid_pilot_all_switch",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.110890+00:00",
+   "last_changed": "2026-12-24T13:55:28.063836+00:00",
    "attributes": {
     "vivid_pilot_node": "all__switch",
     "vivid_pilot_kind": "group",
@@ -1821,30 +2009,44 @@
      "switch.salon_prise_tv",
      "switch.salon_suspension"
     ],
-    "friendly_name": "Maison Switches"
+    "friendly_name": "Home Switches"
    }
   },
-  "scene.vivid_pilot_salon_led_state": {
-   "entity_id": "scene.vivid_pilot_salon_led_state",
-   "state": "unknown",
-   "last_changed": "2026-11-13T17:12:32.116247+00:00",
+  "switch.vivid_pilot_cuisine_switch": {
+   "entity_id": "switch.vivid_pilot_cuisine_switch",
+   "state": "off",
+   "last_changed": "2026-12-24T13:55:28.064426+00:00",
    "attributes": {
-    "vivid_pilot_node": "salon__led",
+    "vivid_pilot_node": "cuisine__switch",
+    "vivid_pilot_kind": "group",
+    "entity_id": [
+     "switch.cuisine_bouilloire"
+    ],
+    "friendly_name": "Cuisine Switches"
+   }
+  },
+  "scene.vivid_pilot_salon_state": {
+   "entity_id": "scene.vivid_pilot_salon_state",
+   "state": "unknown",
+   "last_changed": "2026-12-24T13:55:28.082937+00:00",
+   "attributes": {
+    "vivid_pilot_node": "salon",
     "vivid_pilot_kind": "state",
     "entity_id": [
+     "light.salon_lampadaire",
      "light.salon_buffet_leds",
      "light.salon_canape_leds",
      "light.salon_tv_leds"
     ],
     "saved_at": null,
     "stored_entities": 0,
-    "friendly_name": "Salon LEDs state"
+    "friendly_name": "Salon State"
    }
   },
   "scene.vivid_pilot_all_state": {
    "entity_id": "scene.vivid_pilot_all_state",
    "state": "unknown",
-   "last_changed": "2026-11-13T17:12:32.116816+00:00",
+   "last_changed": "2026-12-24T13:55:28.083467+00:00",
    "attributes": {
     "vivid_pilot_node": "all",
     "vivid_pilot_kind": "state",
@@ -1861,28 +2063,43 @@
     ],
     "saved_at": null,
     "stored_entities": 0,
-    "friendly_name": "Maison State"
+    "friendly_name": "Home State"
    }
   },
-  "scene.vivid_pilot_salon_light_state": {
-   "entity_id": "scene.vivid_pilot_salon_light_state",
+  "scene.vivid_pilot_bureau_state": {
+   "entity_id": "scene.vivid_pilot_bureau_state",
    "state": "unknown",
-   "last_changed": "2026-11-13T17:12:32.117321+00:00",
+   "last_changed": "2026-12-24T13:55:28.163250+00:00",
    "attributes": {
-    "vivid_pilot_node": "salon__light",
+    "vivid_pilot_node": "bureau",
     "vivid_pilot_kind": "state",
     "entity_id": [
-     "light.salon_lampadaire"
+     "switch.bureau_lampe_de_bureau"
     ],
     "saved_at": null,
     "stored_entities": 0,
-    "friendly_name": "Salon Lamps state"
+    "friendly_name": "Bureau State"
+   }
+  },
+  "scene.vivid_pilot_chambre_light_state": {
+   "entity_id": "scene.vivid_pilot_chambre_light_state",
+   "state": "unknown",
+   "last_changed": "2026-12-24T13:55:28.084313+00:00",
+   "attributes": {
+    "vivid_pilot_node": "chambre__light",
+    "vivid_pilot_kind": "state",
+    "entity_id": [
+     "light.chambre_lampe_de_chevet"
+    ],
+    "saved_at": null,
+    "stored_entities": 0,
+    "friendly_name": "Chambre Lamps state"
    }
   },
   "scene.vivid_pilot_salle_de_bain_state": {
    "entity_id": "scene.vivid_pilot_salle_de_bain_state",
    "state": "unknown",
-   "last_changed": "2026-11-13T17:12:32.118074+00:00",
+   "last_changed": "2026-12-24T13:55:28.084807+00:00",
    "attributes": {
     "vivid_pilot_node": "salle_de_bain",
     "vivid_pilot_kind": "state",
@@ -1894,10 +2111,18 @@
     "friendly_name": "Salle de bain State"
    }
   },
+  "scene.vivid_pilot_salon_switch_state": {
+   "entity_id": "scene.vivid_pilot_salon_switch_state",
+   "state": "unavailable",
+   "last_changed": "2026-12-24T13:55:28.085519+00:00",
+   "attributes": {
+    "friendly_name": "Salon Switches state"
+   }
+  },
   "scene.vivid_pilot_cuisine_light_state": {
    "entity_id": "scene.vivid_pilot_cuisine_light_state",
    "state": "unknown",
-   "last_changed": "2026-11-13T17:12:32.119331+00:00",
+   "last_changed": "2026-12-24T13:55:28.085805+00:00",
    "attributes": {
     "vivid_pilot_node": "cuisine__light",
     "vivid_pilot_kind": "state",
@@ -1909,51 +2134,26 @@
     "friendly_name": "Cuisine Lamps state"
    }
   },
-  "scene.vivid_pilot_cuisine_switch_state": {
-   "entity_id": "scene.vivid_pilot_cuisine_switch_state",
-   "state": "unavailable",
-   "last_changed": "2026-11-13T17:12:32.119646+00:00",
-   "attributes": {
-    "friendly_name": "Cuisine Switches state"
-   }
-  },
-  "scene.vivid_pilot_salle_de_bain_led_state": {
-   "entity_id": "scene.vivid_pilot_salle_de_bain_led_state",
+  "scene.vivid_pilot_chambre_state": {
+   "entity_id": "scene.vivid_pilot_chambre_state",
    "state": "unknown",
-   "last_changed": "2026-11-13T17:12:32.120026+00:00",
+   "last_changed": "2026-12-24T13:55:28.086345+00:00",
    "attributes": {
-    "vivid_pilot_node": "salle_de_bain__led",
+    "vivid_pilot_node": "chambre",
     "vivid_pilot_kind": "state",
     "entity_id": [
-     "light.salle_de_bain_miroir_salle_de_bain"
+     "light.chambre_lampe_de_chevet",
+     "light.chambre_miroir_leds"
     ],
     "saved_at": null,
     "stored_entities": 0,
-    "friendly_name": "Salle de bain LEDs state"
-   }
-  },
-  "scene.vivid_pilot_salon_state": {
-   "entity_id": "scene.vivid_pilot_salon_state",
-   "state": "unknown",
-   "last_changed": "2026-11-13T17:12:32.120341+00:00",
-   "attributes": {
-    "vivid_pilot_node": "salon",
-    "vivid_pilot_kind": "state",
-    "entity_id": [
-     "light.salon_lampadaire",
-     "light.salon_buffet_leds",
-     "light.salon_canape_leds",
-     "light.salon_tv_leds"
-    ],
-    "saved_at": null,
-    "stored_entities": 0,
-    "friendly_name": "Salon State"
+    "friendly_name": "Chambre State"
    }
   },
   "scene.vivid_pilot_chambre_led_state": {
    "entity_id": "scene.vivid_pilot_chambre_led_state",
    "state": "unknown",
-   "last_changed": "2026-11-13T17:12:32.120900+00:00",
+   "last_changed": "2026-12-24T13:55:28.086575+00:00",
    "attributes": {
     "vivid_pilot_node": "chambre__led",
     "vivid_pilot_kind": "state",
@@ -1968,7 +2168,7 @@
   "scene.vivid_pilot_cuisine_state": {
    "entity_id": "scene.vivid_pilot_cuisine_state",
    "state": "unknown",
-   "last_changed": "2026-11-13T17:12:32.121263+00:00",
+   "last_changed": "2026-12-24T13:55:28.086787+00:00",
    "attributes": {
     "vivid_pilot_node": "cuisine",
     "vivid_pilot_kind": "state",
@@ -1980,81 +2180,65 @@
     "friendly_name": "Cuisine State"
    }
   },
-  "scene.vivid_pilot_chambre_state": {
-   "entity_id": "scene.vivid_pilot_chambre_state",
-   "state": "unknown",
-   "last_changed": "2026-11-13T17:12:32.121574+00:00",
-   "attributes": {
-    "vivid_pilot_node": "chambre",
-    "vivid_pilot_kind": "state",
-    "entity_id": [
-     "light.chambre_lampe_de_chevet",
-     "light.chambre_miroir_leds"
-    ],
-    "saved_at": null,
-    "stored_entities": 0,
-    "friendly_name": "Chambre State"
-   }
-  },
-  "scene.vivid_pilot_chambre_light_state": {
-   "entity_id": "scene.vivid_pilot_chambre_light_state",
-   "state": "unknown",
-   "last_changed": "2026-11-13T17:12:32.121911+00:00",
-   "attributes": {
-    "vivid_pilot_node": "chambre__light",
-    "vivid_pilot_kind": "state",
-    "entity_id": [
-     "light.chambre_lampe_de_chevet"
-    ],
-    "saved_at": null,
-    "stored_entities": 0,
-    "friendly_name": "Chambre Lamps state"
-   }
-  },
-  "scene.vivid_pilot_salon_switch_state": {
-   "entity_id": "scene.vivid_pilot_salon_switch_state",
+  "scene.vivid_pilot_cuisine_switch_state": {
+   "entity_id": "scene.vivid_pilot_cuisine_switch_state",
    "state": "unavailable",
-   "last_changed": "2026-11-13T17:12:32.122205+00:00",
+   "last_changed": "2026-12-24T13:55:28.087024+00:00",
    "attributes": {
-    "friendly_name": "Salon Switches state"
+    "friendly_name": "Cuisine Switches state"
    }
   },
-  "scene.vivid_pilot_bureau_state": {
-   "entity_id": "scene.vivid_pilot_bureau_state",
+  "scene.vivid_pilot_salon_light_state": {
+   "entity_id": "scene.vivid_pilot_salon_light_state",
    "state": "unknown",
-   "last_changed": "2026-11-13T17:12:32.228172+00:00",
+   "last_changed": "2026-12-24T13:55:28.087321+00:00",
    "attributes": {
-    "vivid_pilot_node": "bureau",
+    "vivid_pilot_node": "salon__light",
     "vivid_pilot_kind": "state",
     "entity_id": [
-     "switch.bureau_lampe_de_bureau"
+     "light.salon_lampadaire"
     ],
     "saved_at": null,
     "stored_entities": 0,
-    "friendly_name": "Bureau State"
+    "friendly_name": "Salon Lamps state"
    }
   },
-  "sensor.vivid_pilot_chambre_humidity_min": {
-   "entity_id": "sensor.vivid_pilot_chambre_humidity_min",
-   "state": "52.0",
-   "last_changed": "2026-11-13T17:12:32.127039+00:00",
+  "scene.vivid_pilot_salle_de_bain_led_state": {
+   "entity_id": "scene.vivid_pilot_salle_de_bain_led_state",
+   "state": "unknown",
+   "last_changed": "2026-12-24T13:55:28.087542+00:00",
    "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "chambre__humidity",
-    "vivid_pilot_kind": "min",
+    "vivid_pilot_node": "salle_de_bain__led",
+    "vivid_pilot_kind": "state",
     "entity_id": [
-     "sensor.chambre_thermometre_2"
+     "light.salle_de_bain_miroir_salle_de_bain"
     ],
-    "source": "sensor.chambre_thermometre_2",
-    "unit_of_measurement": "%",
-    "device_class": "humidity",
-    "friendly_name": "Chambre Humidity min"
+    "saved_at": null,
+    "stored_entities": 0,
+    "friendly_name": "Salle de bain LEDs state"
+   }
+  },
+  "scene.vivid_pilot_salon_led_state": {
+   "entity_id": "scene.vivid_pilot_salon_led_state",
+   "state": "unknown",
+   "last_changed": "2026-12-24T13:55:28.087739+00:00",
+   "attributes": {
+    "vivid_pilot_node": "salon__led",
+    "vivid_pilot_kind": "state",
+    "entity_id": [
+     "light.salon_buffet_leds",
+     "light.salon_canape_leds",
+     "light.salon_tv_leds"
+    ],
+    "saved_at": null,
+    "stored_entities": 0,
+    "friendly_name": "Salon LEDs state"
    }
   },
   "sensor.vivid_pilot_salon_humidity": {
    "entity_id": "sensor.vivid_pilot_salon_humidity",
    "state": "46.0",
-   "last_changed": "2026-11-13T17:12:32.127437+00:00",
+   "last_changed": "2026-12-24T13:55:28.092322+00:00",
    "attributes": {
     "state_class": "measurement",
     "vivid_pilot_node": "salon__humidity",
@@ -2067,79 +2251,105 @@
     "friendly_name": "Salon Humidity"
    }
   },
-  "sensor.vivid_pilot_chambre_humidity_max": {
-   "entity_id": "sensor.vivid_pilot_chambre_humidity_max",
-   "state": "52.0",
-   "last_changed": "2026-11-13T17:12:32.127876+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "chambre__humidity",
-    "vivid_pilot_kind": "max",
-    "entity_id": [
-     "sensor.chambre_thermometre_2"
-    ],
-    "source": "sensor.chambre_thermometre_2",
-    "unit_of_measurement": "%",
-    "device_class": "humidity",
-    "friendly_name": "Chambre Humidity max"
-   }
-  },
-  "sensor.vivid_pilot_cuisine_temperature_min": {
-   "entity_id": "sensor.vivid_pilot_cuisine_temperature_min",
+  "sensor.vivid_pilot_cuisine_temperature": {
+   "entity_id": "sensor.vivid_pilot_cuisine_temperature",
    "state": "22.1",
-   "last_changed": "2026-11-13T17:12:32.129077+00:00",
+   "last_changed": "2026-12-24T13:55:28.092922+00:00",
    "attributes": {
     "state_class": "measurement",
     "vivid_pilot_node": "cuisine__temperature",
-    "vivid_pilot_kind": "min",
+    "vivid_pilot_kind": "mean",
     "entity_id": [
      "sensor.cuisine_thermometre_cuisine"
     ],
-    "source": "sensor.cuisine_thermometre_cuisine",
     "unit_of_measurement": "°C",
     "device_class": "temperature",
-    "friendly_name": "Cuisine Temperature min"
+    "friendly_name": "Cuisine Temperature"
    }
   },
-  "sensor.vivid_pilot_all_humidity_max": {
-   "entity_id": "sensor.vivid_pilot_all_humidity_max",
-   "state": "68.0",
-   "last_changed": "2026-11-13T17:12:32.129530+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "all__humidity",
-    "vivid_pilot_kind": "max",
-    "entity_id": [
-     "sensor.chambre_thermometre_2",
-     "sensor.salle_de_bain_hygrometre",
-     "sensor.salon_station_d_air_2"
-    ],
-    "source": "sensor.salle_de_bain_hygrometre",
-    "unit_of_measurement": "%",
-    "device_class": "humidity",
-    "friendly_name": "Maison Humidity max"
-   }
-  },
-  "sensor.vivid_pilot_salle_de_bain_led_power": {
-   "entity_id": "sensor.vivid_pilot_salle_de_bain_led_power",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.130321+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salle_de_bain__led",
-    "vivid_pilot_kind": "power",
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Salle de bain LEDs power"
-   }
-  },
-  "sensor.vivid_pilot_all_co2_max": {
-   "entity_id": "sensor.vivid_pilot_all_co2_max",
+  "sensor.vivid_pilot_all_co2": {
+   "entity_id": "sensor.vivid_pilot_all_co2",
    "state": "712.0",
-   "last_changed": "2026-11-13T17:12:32.130703+00:00",
+   "last_changed": "2026-12-24T13:55:28.093292+00:00",
    "attributes": {
     "state_class": "measurement",
     "vivid_pilot_node": "all__co2",
+    "vivid_pilot_kind": "mean",
+    "entity_id": [
+     "sensor.salon_station_d_air_3"
+    ],
+    "unit_of_measurement": "ppm",
+    "device_class": "carbon_dioxide",
+    "friendly_name": "Home CO2"
+   }
+  },
+  "sensor.vivid_pilot_all_illuminance_min": {
+   "entity_id": "sensor.vivid_pilot_all_illuminance_min",
+   "state": "180.0",
+   "last_changed": "2026-12-24T13:55:28.093615+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "all__illuminance",
+    "vivid_pilot_kind": "min",
+    "entity_id": [
+     "sensor.salon_presence"
+    ],
+    "source": "sensor.salon_presence",
+    "unit_of_measurement": "lx",
+    "device_class": "illuminance",
+    "friendly_name": "Home Illuminance min"
+   }
+  },
+  "sensor.vivid_pilot_salon_switch_energy": {
+   "entity_id": "sensor.vivid_pilot_salon_switch_energy",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.094281+00:00",
+   "attributes": {
+    "state_class": "total_increasing",
+    "vivid_pilot_node": "salon__switch",
+    "vivid_pilot_kind": "energy",
+    "unit_of_measurement": "kWh",
+    "device_class": "energy",
+    "friendly_name": "Salon Switches energy"
+   }
+  },
+  "sensor.vivid_pilot_salon_temperature_max": {
+   "entity_id": "sensor.vivid_pilot_salon_temperature_max",
+   "state": "21.4",
+   "last_changed": "2026-12-24T13:55:28.094824+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salon__temperature",
+    "vivid_pilot_kind": "max",
+    "entity_id": [
+     "sensor.salon_station_d_air"
+    ],
+    "source": "sensor.salon_station_d_air",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "friendly_name": "Salon Temperature max"
+   }
+  },
+  "sensor.vivid_pilot_chambre_power": {
+   "entity_id": "sensor.vivid_pilot_chambre_power",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.095441+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "chambre",
+    "vivid_pilot_kind": "power",
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Chambre Power"
+   }
+  },
+  "sensor.vivid_pilot_salon_co2_max": {
+   "entity_id": "sensor.vivid_pilot_salon_co2_max",
+   "state": "712.0",
+   "last_changed": "2026-12-24T13:55:28.095735+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salon__co2",
     "vivid_pilot_kind": "max",
     "entity_id": [
      "sensor.salon_station_d_air_3"
@@ -2147,13 +2357,42 @@
     "source": "sensor.salon_station_d_air_3",
     "unit_of_measurement": "ppm",
     "device_class": "carbon_dioxide",
-    "friendly_name": "Maison CO2 max"
+    "friendly_name": "Salon CO2 max"
+   }
+  },
+  "sensor.vivid_pilot_salon_illuminance": {
+   "entity_id": "sensor.vivid_pilot_salon_illuminance",
+   "state": "180.0",
+   "last_changed": "2026-12-24T13:55:28.096072+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salon__illuminance",
+    "vivid_pilot_kind": "mean",
+    "entity_id": [
+     "sensor.salon_presence"
+    ],
+    "unit_of_measurement": "lx",
+    "device_class": "illuminance",
+    "friendly_name": "Salon Illuminance"
+   }
+  },
+  "sensor.vivid_pilot_chambre_led_power": {
+   "entity_id": "sensor.vivid_pilot_chambre_led_power",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.096655+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "chambre__led",
+    "vivid_pilot_kind": "power",
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Chambre LEDs power"
    }
   },
   "sensor.vivid_pilot_salon_humidity_max": {
    "entity_id": "sensor.vivid_pilot_salon_humidity_max",
    "state": "46.0",
-   "last_changed": "2026-11-13T17:12:32.131098+00:00",
+   "last_changed": "2026-12-24T13:55:28.097009+00:00",
    "attributes": {
     "state_class": "measurement",
     "vivid_pilot_node": "salon__humidity",
@@ -2167,26 +2406,61 @@
     "friendly_name": "Salon Humidity max"
    }
   },
-  "sensor.vivid_pilot_salon_buffet_leds_power": {
-   "entity_id": "sensor.vivid_pilot_salon_buffet_leds_power",
-   "state": "3.1",
-   "last_changed": "2026-11-13T17:12:32.131829+00:00",
+  "sensor.vivid_pilot_all_illuminance_max": {
+   "entity_id": "sensor.vivid_pilot_all_illuminance_max",
+   "state": "180.0",
+   "last_changed": "2026-12-24T13:55:28.097357+00:00",
    "attributes": {
     "state_class": "measurement",
-    "vivid_pilot_node": "salon",
-    "vivid_pilot_kind": "strip_power",
-    "light": "light.salon_buffet_leds",
-    "current_sensor": "sensor.salon_buffet_leds",
-    "voltage": 5.0,
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Salon Puissance Buffet LEDs"
+    "vivid_pilot_node": "all__illuminance",
+    "vivid_pilot_kind": "max",
+    "entity_id": [
+     "sensor.salon_presence"
+    ],
+    "source": "sensor.salon_presence",
+    "unit_of_measurement": "lx",
+    "device_class": "illuminance",
+    "friendly_name": "Home Illuminance max"
+   }
+  },
+  "sensor.vivid_pilot_all_pressure_max": {
+   "entity_id": "sensor.vivid_pilot_all_pressure_max",
+   "state": "1014.0",
+   "last_changed": "2026-12-24T13:55:28.097990+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "all__pressure",
+    "vivid_pilot_kind": "max",
+    "entity_id": [
+     "sensor.salon_station_d_air_4"
+    ],
+    "source": "sensor.salon_station_d_air_4",
+    "unit_of_measurement": "hPa",
+    "device_class": "atmospheric_pressure",
+    "friendly_name": "Home Pressure max"
+   }
+  },
+  "sensor.vivid_pilot_salon_pressure_max": {
+   "entity_id": "sensor.vivid_pilot_salon_pressure_max",
+   "state": "1014.0",
+   "last_changed": "2026-12-24T13:55:28.099242+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salon__pressure",
+    "vivid_pilot_kind": "max",
+    "entity_id": [
+     "sensor.salon_station_d_air_4"
+    ],
+    "source": "sensor.salon_station_d_air_4",
+    "unit_of_measurement": "hPa",
+    "device_class": "atmospheric_pressure",
+    "friendly_name": "Salon Pressure max"
    }
   },
   "sensor.vivid_pilot_salon_co2": {
    "entity_id": "sensor.vivid_pilot_salon_co2",
    "state": "712.0",
-   "last_changed": "2026-11-13T17:12:32.132235+00:00",
+   "last_changed": "2026-12-24T13:55:28.099540+00:00",
    "attributes": {
     "state_class": "measurement",
     "vivid_pilot_node": "salon__co2",
@@ -2199,39 +2473,178 @@
     "friendly_name": "Salon CO2"
    }
   },
-  "sensor.vivid_pilot_chambre_miroir_leds_power": {
-   "entity_id": "sensor.vivid_pilot_chambre_miroir_leds_power",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.132924+00:00",
+  "sensor.vivid_pilot_salon_humidity_min": {
+   "entity_id": "sensor.vivid_pilot_salon_humidity_min",
+   "state": "46.0",
+   "last_changed": "2026-12-24T13:55:28.100373+00:00",
    "attributes": {
     "state_class": "measurement",
-    "vivid_pilot_node": "chambre",
-    "vivid_pilot_kind": "strip_power",
-    "light": "light.chambre_miroir_leds",
-    "current_sensor": "sensor.chambre_miroir_leds",
-    "voltage": 5.0,
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Chambre Puissance Miroir LEDs"
+    "vivid_pilot_node": "salon__humidity",
+    "vivid_pilot_kind": "min",
+    "entity_id": [
+     "sensor.salon_station_d_air_2"
+    ],
+    "source": "sensor.salon_station_d_air_2",
+    "unit_of_measurement": "%",
+    "device_class": "humidity",
+    "friendly_name": "Salon Humidity min"
    }
   },
-  "sensor.vivid_pilot_cuisine_energy": {
-   "entity_id": "sensor.vivid_pilot_cuisine_energy",
+  "sensor.vivid_pilot_chambre_humidity_min": {
+   "entity_id": "sensor.vivid_pilot_chambre_humidity_min",
+   "state": "52.0",
+   "last_changed": "2026-12-24T13:55:28.100659+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "chambre__humidity",
+    "vivid_pilot_kind": "min",
+    "entity_id": [
+     "sensor.chambre_thermometre_2"
+    ],
+    "source": "sensor.chambre_thermometre_2",
+    "unit_of_measurement": "%",
+    "device_class": "humidity",
+    "friendly_name": "Chambre Humidity min"
+   }
+  },
+  "sensor.vivid_pilot_salon_energy": {
+   "entity_id": "sensor.vivid_pilot_salon_energy",
    "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.134385+00:00",
+   "last_changed": "2026-12-24T13:55:28.101238+00:00",
    "attributes": {
     "state_class": "total_increasing",
-    "vivid_pilot_node": "cuisine",
+    "vivid_pilot_node": "salon",
     "vivid_pilot_kind": "energy",
     "unit_of_measurement": "kWh",
     "device_class": "energy",
-    "friendly_name": "Cuisine Energy"
+    "friendly_name": "Salon Energy"
+   }
+  },
+  "sensor.vivid_pilot_all_co2_min": {
+   "entity_id": "sensor.vivid_pilot_all_co2_min",
+   "state": "712.0",
+   "last_changed": "2026-12-24T13:55:28.101523+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "all__co2",
+    "vivid_pilot_kind": "min",
+    "entity_id": [
+     "sensor.salon_station_d_air_3"
+    ],
+    "source": "sensor.salon_station_d_air_3",
+    "unit_of_measurement": "ppm",
+    "device_class": "carbon_dioxide",
+    "friendly_name": "Home CO2 min"
+   }
+  },
+  "sensor.vivid_pilot_salon_tv_leds_power": {
+   "entity_id": "sensor.vivid_pilot_salon_tv_leds_power",
+   "state": "7.0",
+   "last_changed": "2026-12-24T13:55:28.101999+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salon",
+    "vivid_pilot_kind": "strip_power",
+    "light": "light.salon_tv_leds",
+    "current_sensor": "sensor.salon_tv_leds",
+    "voltage": 5.0,
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Salon Puissance TV LEDs"
+   }
+  },
+  "sensor.vivid_pilot_chambre_energy": {
+   "entity_id": "sensor.vivid_pilot_chambre_energy",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.102579+00:00",
+   "attributes": {
+    "state_class": "total_increasing",
+    "vivid_pilot_node": "chambre",
+    "vivid_pilot_kind": "energy",
+    "unit_of_measurement": "kWh",
+    "device_class": "energy",
+    "friendly_name": "Chambre Energy"
+   }
+  },
+  "sensor.vivid_pilot_salon_pressure": {
+   "entity_id": "sensor.vivid_pilot_salon_pressure",
+   "state": "1014.0",
+   "last_changed": "2026-12-24T13:55:28.103166+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salon__pressure",
+    "vivid_pilot_kind": "mean",
+    "entity_id": [
+     "sensor.salon_station_d_air_4"
+    ],
+    "unit_of_measurement": "hPa",
+    "device_class": "atmospheric_pressure",
+    "friendly_name": "Salon Pressure"
+   }
+  },
+  "sensor.vivid_pilot_salle_de_bain_miroir_salle_de_bain_power": {
+   "entity_id": "sensor.vivid_pilot_salle_de_bain_miroir_salle_de_bain_power",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.103662+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salle_de_bain",
+    "vivid_pilot_kind": "strip_power",
+    "light": "light.salle_de_bain_miroir_salle_de_bain",
+    "current_sensor": "sensor.salle_de_bain_miroir_salle_de_bain",
+    "voltage": 5.0,
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Salle de bain Puissance Miroir salle de bain"
+   }
+  },
+  "sensor.vivid_pilot_all_co2_max": {
+   "entity_id": "sensor.vivid_pilot_all_co2_max",
+   "state": "712.0",
+   "last_changed": "2026-12-24T13:55:28.103911+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "all__co2",
+    "vivid_pilot_kind": "max",
+    "entity_id": [
+     "sensor.salon_station_d_air_3"
+    ],
+    "source": "sensor.salon_station_d_air_3",
+    "unit_of_measurement": "ppm",
+    "device_class": "carbon_dioxide",
+    "friendly_name": "Home CO2 max"
+   }
+  },
+  "sensor.vivid_pilot_bureau_energy": {
+   "entity_id": "sensor.vivid_pilot_bureau_energy",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.104478+00:00",
+   "attributes": {
+    "state_class": "total_increasing",
+    "vivid_pilot_node": "bureau",
+    "vivid_pilot_kind": "energy",
+    "unit_of_measurement": "kWh",
+    "device_class": "energy",
+    "friendly_name": "Bureau Energy"
+   }
+  },
+  "sensor.vivid_pilot_salle_de_bain_led_power": {
+   "entity_id": "sensor.vivid_pilot_salle_de_bain_led_power",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.104953+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salle_de_bain__led",
+    "vivid_pilot_kind": "power",
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Salle de bain LEDs power"
    }
   },
   "sensor.vivid_pilot_all_humidity_min": {
    "entity_id": "sensor.vivid_pilot_all_humidity_min",
    "state": "46.0",
-   "last_changed": "2026-11-13T17:12:32.134794+00:00",
+   "last_changed": "2026-12-24T13:55:28.105250+00:00",
    "attributes": {
     "state_class": "measurement",
     "vivid_pilot_node": "all__humidity",
@@ -2244,47 +2657,80 @@
     "source": "sensor.salon_station_d_air_2",
     "unit_of_measurement": "%",
     "device_class": "humidity",
-    "friendly_name": "Maison Humidity min"
+    "friendly_name": "Home Humidity min"
    }
   },
-  "sensor.vivid_pilot_chambre_temperature_min": {
-   "entity_id": "sensor.vivid_pilot_chambre_temperature_min",
-   "state": "19.2",
-   "last_changed": "2026-11-13T17:12:32.135472+00:00",
+  "sensor.vivid_pilot_cuisine_switch_energy": {
+   "entity_id": "sensor.vivid_pilot_cuisine_switch_energy",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.105771+00:00",
+   "attributes": {
+    "state_class": "total_increasing",
+    "vivid_pilot_node": "cuisine__switch",
+    "vivid_pilot_kind": "energy",
+    "unit_of_measurement": "kWh",
+    "device_class": "energy",
+    "friendly_name": "Cuisine Switches energy"
+   }
+  },
+  "sensor.vivid_pilot_bureau_temperature": {
+   "entity_id": "sensor.vivid_pilot_bureau_temperature",
+   "state": "20.6",
+   "last_changed": "2026-12-24T13:55:28.106280+00:00",
    "attributes": {
     "state_class": "measurement",
-    "vivid_pilot_node": "chambre__temperature",
-    "vivid_pilot_kind": "min",
+    "vivid_pilot_node": "bureau__temperature",
+    "vivid_pilot_kind": "mean",
     "entity_id": [
-     "sensor.chambre_thermometre"
+     "sensor.bureau_thermometre_bureau"
     ],
-    "source": "sensor.chambre_thermometre",
     "unit_of_measurement": "°C",
     "device_class": "temperature",
-    "friendly_name": "Chambre Temperature min"
+    "friendly_name": "Bureau Temperature"
    }
   },
-  "sensor.vivid_pilot_salon_co2_min": {
-   "entity_id": "sensor.vivid_pilot_salon_co2_min",
-   "state": "712.0",
-   "last_changed": "2026-11-13T17:12:32.135887+00:00",
+  "sensor.vivid_pilot_label_telephones_battery": {
+   "entity_id": "sensor.vivid_pilot_label_telephones_battery",
+   "state": "17.0",
+   "last_changed": "2026-12-24T13:55:28.106781+00:00",
    "attributes": {
     "state_class": "measurement",
-    "vivid_pilot_node": "salon__co2",
-    "vivid_pilot_kind": "min",
+    "vivid_pilot_label": "telephones",
+    "vivid_pilot_category": "battery",
+    "vivid_pilot_kind": "battery",
     "entity_id": [
-     "sensor.salon_station_d_air_3"
+     "sensor.telephone_bleu",
+     "sensor.telephone_rouge",
+     "sensor.telephone_vert"
     ],
-    "source": "sensor.salon_station_d_air_3",
-    "unit_of_measurement": "ppm",
-    "device_class": "carbon_dioxide",
-    "friendly_name": "Salon CO2 min"
+    "source": "sensor.telephone_vert",
+    "low": [
+     "sensor.telephone_vert"
+    ],
+    "low_count": 1,
+    "low_threshold": 20.0,
+    "unit_of_measurement": "%",
+    "device_class": "battery",
+    "friendly_name": "Téléphones Lowest battery"
+   }
+  },
+  "sensor.vivid_pilot_salle_de_bain_energy": {
+   "entity_id": "sensor.vivid_pilot_salle_de_bain_energy",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.107383+00:00",
+   "attributes": {
+    "state_class": "total_increasing",
+    "vivid_pilot_node": "salle_de_bain",
+    "vivid_pilot_kind": "energy",
+    "unit_of_measurement": "kWh",
+    "device_class": "energy",
+    "friendly_name": "Salle de bain Energy"
    }
   },
   "sensor.vivid_pilot_salon_battery": {
    "entity_id": "sensor.vivid_pilot_salon_battery",
    "state": "64.0",
-   "last_changed": "2026-11-13T17:12:32.136271+00:00",
+   "last_changed": "2026-12-24T13:55:28.107658+00:00",
    "attributes": {
     "state_class": "measurement",
     "vivid_pilot_node": "salon__battery",
@@ -2302,283 +2748,147 @@
     "friendly_name": "Salon Lowest battery"
    }
   },
-  "sensor.vivid_pilot_bureau_temperature_min": {
-   "entity_id": "sensor.vivid_pilot_bureau_temperature_min",
-   "state": "20.6",
-   "last_changed": "2026-11-13T17:12:32.137252+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "bureau__temperature",
-    "vivid_pilot_kind": "min",
-    "entity_id": [
-     "sensor.bureau_thermometre_bureau"
-    ],
-    "source": "sensor.bureau_thermometre_bureau",
-    "unit_of_measurement": "°C",
-    "device_class": "temperature",
-    "friendly_name": "Bureau Temperature min"
-   }
-  },
-  "sensor.vivid_pilot_salle_de_bain_energy": {
-   "entity_id": "sensor.vivid_pilot_salle_de_bain_energy",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.138860+00:00",
-   "attributes": {
-    "state_class": "total_increasing",
-    "vivid_pilot_node": "salle_de_bain",
-    "vivid_pilot_kind": "energy",
-    "unit_of_measurement": "kWh",
-    "device_class": "energy",
-    "friendly_name": "Salle de bain Energy"
-   }
-  },
-  "sensor.vivid_pilot_bureau_power": {
-   "entity_id": "sensor.vivid_pilot_bureau_power",
-   "state": "9.8",
-   "last_changed": "2026-11-13T17:12:32.139873+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "bureau",
-    "vivid_pilot_kind": "power",
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Bureau Power"
-   }
-  },
-  "sensor.vivid_pilot_salon_pressure": {
-   "entity_id": "sensor.vivid_pilot_salon_pressure",
-   "state": "1014.0",
-   "last_changed": "2026-11-13T17:12:32.140938+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salon__pressure",
-    "vivid_pilot_kind": "mean",
-    "entity_id": [
-     "sensor.salon_station_d_air_4"
-    ],
-    "unit_of_measurement": "hPa",
-    "device_class": "atmospheric_pressure",
-    "friendly_name": "Salon Pressure"
-   }
-  },
-  "sensor.vivid_pilot_chambre_energy": {
-   "entity_id": "sensor.vivid_pilot_chambre_energy",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.141953+00:00",
-   "attributes": {
-    "state_class": "total_increasing",
-    "vivid_pilot_node": "chambre",
-    "vivid_pilot_kind": "energy",
-    "unit_of_measurement": "kWh",
-    "device_class": "energy",
-    "friendly_name": "Chambre Energy"
-   }
-  },
-  "sensor.vivid_pilot_all_temperature_min": {
-   "entity_id": "sensor.vivid_pilot_all_temperature_min",
+  "sensor.vivid_pilot_chambre_temperature_max": {
+   "entity_id": "sensor.vivid_pilot_chambre_temperature_max",
    "state": "19.2",
-   "last_changed": "2026-11-13T17:12:32.142959+00:00",
+   "last_changed": "2026-12-24T13:55:28.108172+00:00",
    "attributes": {
     "state_class": "measurement",
-    "vivid_pilot_node": "all__temperature",
-    "vivid_pilot_kind": "min",
+    "vivid_pilot_node": "chambre__temperature",
+    "vivid_pilot_kind": "max",
     "entity_id": [
-     "sensor.bureau_thermometre_bureau",
-     "sensor.chambre_thermometre",
-     "sensor.cuisine_thermometre_cuisine",
-     "sensor.salon_station_d_air"
+     "sensor.chambre_thermometre"
     ],
     "source": "sensor.chambre_thermometre",
     "unit_of_measurement": "°C",
     "device_class": "temperature",
-    "friendly_name": "Maison Temperature min"
+    "friendly_name": "Chambre Temperature max"
    }
   },
-  "sensor.vivid_pilot_salon_canape_leds_power": {
-   "entity_id": "sensor.vivid_pilot_salon_canape_leds_power",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.143965+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salon",
-    "vivid_pilot_kind": "strip_power",
-    "light": "light.salon_canape_leds",
-    "current_sensor": "sensor.salon_canape_leds",
-    "voltage": 12.0,
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Salon Puissance Canapé LEDs"
-   }
-  },
-  "sensor.vivid_pilot_chambre_led_energy": {
-   "entity_id": "sensor.vivid_pilot_chambre_led_energy",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.144992+00:00",
-   "attributes": {
-    "state_class": "total_increasing",
-    "vivid_pilot_node": "chambre__led",
-    "vivid_pilot_kind": "energy",
-    "unit_of_measurement": "kWh",
-    "device_class": "energy",
-    "friendly_name": "Chambre LEDs energy"
-   }
-  },
-  "sensor.vivid_pilot_cuisine_switch_power": {
-   "entity_id": "sensor.vivid_pilot_cuisine_switch_power",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.146034+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "cuisine__switch",
-    "vivid_pilot_kind": "power",
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Cuisine Switches power"
-   }
-  },
-  "sensor.vivid_pilot_salle_de_bain_power": {
-   "entity_id": "sensor.vivid_pilot_salle_de_bain_power",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.147055+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salle_de_bain",
-    "vivid_pilot_kind": "power",
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Salle de bain Power"
-   }
-  },
-  "sensor.vivid_pilot_chambre_temperature": {
-   "entity_id": "sensor.vivid_pilot_chambre_temperature",
-   "state": "19.2",
-   "last_changed": "2026-11-13T17:12:32.148292+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "chambre__temperature",
-    "vivid_pilot_kind": "mean",
-    "entity_id": [
-     "sensor.chambre_thermometre"
-    ],
-    "unit_of_measurement": "°C",
-    "device_class": "temperature",
-    "friendly_name": "Chambre Temperature"
-   }
-  },
-  "sensor.vivid_pilot_cuisine_power": {
-   "entity_id": "sensor.vivid_pilot_cuisine_power",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.149451+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "cuisine",
-    "vivid_pilot_kind": "power",
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Cuisine Power"
-   }
-  },
-  "sensor.vivid_pilot_cuisine_switch_energy": {
-   "entity_id": "sensor.vivid_pilot_cuisine_switch_energy",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.150581+00:00",
-   "attributes": {
-    "state_class": "total_increasing",
-    "vivid_pilot_node": "cuisine__switch",
-    "vivid_pilot_kind": "energy",
-    "unit_of_measurement": "kWh",
-    "device_class": "energy",
-    "friendly_name": "Cuisine Switches energy"
-   }
-  },
-  "sensor.vivid_pilot_salon_tv_leds_power": {
-   "entity_id": "sensor.vivid_pilot_salon_tv_leds_power",
-   "state": "7.0",
-   "last_changed": "2026-11-13T17:12:32.151587+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salon",
-    "vivid_pilot_kind": "strip_power",
-    "light": "light.salon_tv_leds",
-    "current_sensor": "sensor.salon_tv_leds",
-    "voltage": 5.0,
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Salon Puissance TV LEDs"
-   }
-  },
-  "sensor.vivid_pilot_salle_de_bain_humidity_min": {
-   "entity_id": "sensor.vivid_pilot_salle_de_bain_humidity_min",
-   "state": "68.0",
-   "last_changed": "2026-11-13T17:12:32.152225+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salle_de_bain__humidity",
-    "vivid_pilot_kind": "min",
-    "entity_id": [
-     "sensor.salle_de_bain_hygrometre"
-    ],
-    "source": "sensor.salle_de_bain_hygrometre",
-    "unit_of_measurement": "%",
-    "device_class": "humidity",
-    "friendly_name": "Salle de bain Humidity min"
-   }
-  },
-  "sensor.vivid_pilot_all_pressure_max": {
-   "entity_id": "sensor.vivid_pilot_all_pressure_max",
-   "state": "1014.0",
-   "last_changed": "2026-11-13T17:12:32.153301+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "all__pressure",
-    "vivid_pilot_kind": "max",
-    "entity_id": [
-     "sensor.salon_station_d_air_4"
-    ],
-    "source": "sensor.salon_station_d_air_4",
-    "unit_of_measurement": "hPa",
-    "device_class": "atmospheric_pressure",
-    "friendly_name": "Maison Pressure max"
-   }
-  },
-  "sensor.vivid_pilot_all_humidity": {
-   "entity_id": "sensor.vivid_pilot_all_humidity",
-   "state": "55.33",
-   "last_changed": "2026-11-13T17:12:32.153903+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "all__humidity",
-    "vivid_pilot_kind": "mean",
-    "entity_id": [
-     "sensor.chambre_thermometre_2",
-     "sensor.salle_de_bain_hygrometre",
-     "sensor.salon_station_d_air_2"
-    ],
-    "unit_of_measurement": "%",
-    "device_class": "humidity",
-    "friendly_name": "Maison Humidity"
-   }
-  },
-  "sensor.vivid_pilot_salon_illuminance": {
-   "entity_id": "sensor.vivid_pilot_salon_illuminance",
+  "sensor.vivid_pilot_all_illuminance": {
+   "entity_id": "sensor.vivid_pilot_all_illuminance",
    "state": "180.0",
-   "last_changed": "2026-11-13T17:12:32.154457+00:00",
+   "last_changed": "2026-12-24T13:55:28.108455+00:00",
    "attributes": {
     "state_class": "measurement",
-    "vivid_pilot_node": "salon__illuminance",
+    "vivid_pilot_node": "all__illuminance",
     "vivid_pilot_kind": "mean",
     "entity_id": [
      "sensor.salon_presence"
     ],
     "unit_of_measurement": "lx",
     "device_class": "illuminance",
-    "friendly_name": "Salon Illuminance"
+    "friendly_name": "Home Illuminance"
+   }
+  },
+  "sensor.vivid_pilot_cuisine_temperature_min": {
+   "entity_id": "sensor.vivid_pilot_cuisine_temperature_min",
+   "state": "22.1",
+   "last_changed": "2026-12-24T13:55:28.108962+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "cuisine__temperature",
+    "vivid_pilot_kind": "min",
+    "entity_id": [
+     "sensor.cuisine_thermometre_cuisine"
+    ],
+    "source": "sensor.cuisine_thermometre_cuisine",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "friendly_name": "Cuisine Temperature min"
+   }
+  },
+  "sensor.vivid_pilot_all_pressure_min": {
+   "entity_id": "sensor.vivid_pilot_all_pressure_min",
+   "state": "1014.0",
+   "last_changed": "2026-12-24T13:55:28.109498+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "all__pressure",
+    "vivid_pilot_kind": "min",
+    "entity_id": [
+     "sensor.salon_station_d_air_4"
+    ],
+    "source": "sensor.salon_station_d_air_4",
+    "unit_of_measurement": "hPa",
+    "device_class": "atmospheric_pressure",
+    "friendly_name": "Home Pressure min"
+   }
+  },
+  "sensor.vivid_pilot_chambre_temperature_min": {
+   "entity_id": "sensor.vivid_pilot_chambre_temperature_min",
+   "state": "19.2",
+   "last_changed": "2026-12-24T13:55:28.109963+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "chambre__temperature",
+    "vivid_pilot_kind": "min",
+    "entity_id": [
+     "sensor.chambre_thermometre"
+    ],
+    "source": "sensor.chambre_thermometre",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "friendly_name": "Chambre Temperature min"
+   }
+  },
+  "sensor.vivid_pilot_chambre_humidity_max": {
+   "entity_id": "sensor.vivid_pilot_chambre_humidity_max",
+   "state": "52.0",
+   "last_changed": "2026-12-24T13:55:28.110252+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "chambre__humidity",
+    "vivid_pilot_kind": "max",
+    "entity_id": [
+     "sensor.chambre_thermometre_2"
+    ],
+    "source": "sensor.chambre_thermometre_2",
+    "unit_of_measurement": "%",
+    "device_class": "humidity",
+    "friendly_name": "Chambre Humidity max"
+   }
+  },
+  "sensor.vivid_pilot_all_temperature_max": {
+   "entity_id": "sensor.vivid_pilot_all_temperature_max",
+   "state": "22.1",
+   "last_changed": "2026-12-24T13:55:28.110824+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "all__temperature",
+    "vivid_pilot_kind": "max",
+    "entity_id": [
+     "sensor.bureau_thermometre_bureau",
+     "sensor.chambre_thermometre",
+     "sensor.cuisine_thermometre_cuisine",
+     "sensor.salon_station_d_air"
+    ],
+    "source": "sensor.cuisine_thermometre_cuisine",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "friendly_name": "Home Temperature max"
+   }
+  },
+  "sensor.vivid_pilot_all_pressure": {
+   "entity_id": "sensor.vivid_pilot_all_pressure",
+   "state": "1014.0",
+   "last_changed": "2026-12-24T13:55:28.111424+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "all__pressure",
+    "vivid_pilot_kind": "mean",
+    "entity_id": [
+     "sensor.salon_station_d_air_4"
+    ],
+    "unit_of_measurement": "hPa",
+    "device_class": "atmospheric_pressure",
+    "friendly_name": "Home Pressure"
    }
   },
   "sensor.vivid_pilot_salon_illuminance_min": {
    "entity_id": "sensor.vivid_pilot_salon_illuminance_min",
    "state": "180.0",
-   "last_changed": "2026-11-13T17:12:32.155041+00:00",
+   "last_changed": "2026-12-24T13:55:28.111782+00:00",
    "attributes": {
     "state_class": "measurement",
     "vivid_pilot_node": "salon__illuminance",
@@ -2592,121 +2902,52 @@
     "friendly_name": "Salon Illuminance min"
    }
   },
-  "sensor.vivid_pilot_all_illuminance": {
-   "entity_id": "sensor.vivid_pilot_all_illuminance",
-   "state": "180.0",
-   "last_changed": "2026-11-13T17:12:32.155576+00:00",
+  "sensor.vivid_pilot_salle_de_bain_humidity": {
+   "entity_id": "sensor.vivid_pilot_salle_de_bain_humidity",
+   "state": "68.0",
+   "last_changed": "2026-12-24T13:55:28.112148+00:00",
    "attributes": {
     "state_class": "measurement",
-    "vivid_pilot_node": "all__illuminance",
+    "vivid_pilot_node": "salle_de_bain__humidity",
     "vivid_pilot_kind": "mean",
     "entity_id": [
-     "sensor.salon_presence"
+     "sensor.salle_de_bain_hygrometre"
     ],
-    "unit_of_measurement": "lx",
-    "device_class": "illuminance",
-    "friendly_name": "Maison Illuminance"
-   }
-  },
-  "sensor.vivid_pilot_salon_humidity_min": {
-   "entity_id": "sensor.vivid_pilot_salon_humidity_min",
-   "state": "46.0",
-   "last_changed": "2026-11-13T17:12:32.156167+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salon__humidity",
-    "vivid_pilot_kind": "min",
-    "entity_id": [
-     "sensor.salon_station_d_air_2"
-    ],
-    "source": "sensor.salon_station_d_air_2",
     "unit_of_measurement": "%",
     "device_class": "humidity",
-    "friendly_name": "Salon Humidity min"
+    "friendly_name": "Salle de bain Humidity"
    }
   },
-  "sensor.vivid_pilot_all_pressure": {
-   "entity_id": "sensor.vivid_pilot_all_pressure",
-   "state": "1014.0",
-   "last_changed": "2026-11-13T17:12:32.157222+00:00",
+  "sensor.vivid_pilot_bureau_power": {
+   "entity_id": "sensor.vivid_pilot_bureau_power",
+   "state": "9.8",
+   "last_changed": "2026-12-24T13:55:28.112641+00:00",
    "attributes": {
     "state_class": "measurement",
-    "vivid_pilot_node": "all__pressure",
-    "vivid_pilot_kind": "mean",
-    "entity_id": [
-     "sensor.salon_station_d_air_4"
-    ],
-    "unit_of_measurement": "hPa",
-    "device_class": "atmospheric_pressure",
-    "friendly_name": "Maison Pressure"
+    "vivid_pilot_node": "bureau",
+    "vivid_pilot_kind": "power",
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Bureau Power"
    }
   },
-  "sensor.vivid_pilot_salle_de_bain_led_energy": {
-   "entity_id": "sensor.vivid_pilot_salle_de_bain_led_energy",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.158327+00:00",
-   "attributes": {
-    "state_class": "total_increasing",
-    "vivid_pilot_node": "salle_de_bain__led",
-    "vivid_pilot_kind": "energy",
-    "unit_of_measurement": "kWh",
-    "device_class": "energy",
-    "friendly_name": "Salle de bain LEDs energy"
-   }
-  },
-  "sensor.vivid_pilot_salon_pressure_max": {
-   "entity_id": "sensor.vivid_pilot_salon_pressure_max",
-   "state": "1014.0",
-   "last_changed": "2026-11-13T17:12:32.159462+00:00",
+  "sensor.vivid_pilot_all_power": {
+   "entity_id": "sensor.vivid_pilot_all_power",
+   "state": "106.3",
+   "last_changed": "2026-12-24T13:55:28.113102+00:00",
    "attributes": {
     "state_class": "measurement",
-    "vivid_pilot_node": "salon__pressure",
-    "vivid_pilot_kind": "max",
-    "entity_id": [
-     "sensor.salon_station_d_air_4"
-    ],
-    "source": "sensor.salon_station_d_air_4",
-    "unit_of_measurement": "hPa",
-    "device_class": "atmospheric_pressure",
-    "friendly_name": "Salon Pressure max"
-   }
-  },
-  "sensor.vivid_pilot_all_co2": {
-   "entity_id": "sensor.vivid_pilot_all_co2",
-   "state": "712.0",
-   "last_changed": "2026-11-13T17:12:32.160078+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "all__co2",
-    "vivid_pilot_kind": "mean",
-    "entity_id": [
-     "sensor.salon_station_d_air_3"
-    ],
-    "unit_of_measurement": "ppm",
-    "device_class": "carbon_dioxide",
-    "friendly_name": "Maison CO2"
-   }
-  },
-  "sensor.vivid_pilot_cuisine_temperature": {
-   "entity_id": "sensor.vivid_pilot_cuisine_temperature",
-   "state": "22.1",
-   "last_changed": "2026-11-13T17:12:32.161117+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "cuisine__temperature",
-    "vivid_pilot_kind": "mean",
-    "entity_id": [
-     "sensor.cuisine_thermometre_cuisine"
-    ],
-    "unit_of_measurement": "°C",
-    "device_class": "temperature",
-    "friendly_name": "Cuisine Temperature"
+    "vivid_pilot_node": "all",
+    "vivid_pilot_kind": "power",
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Home Power"
    }
   },
   "sensor.vivid_pilot_chambre_humidity": {
    "entity_id": "sensor.vivid_pilot_chambre_humidity",
    "state": "52.0",
-   "last_changed": "2026-11-13T17:12:32.162643+00:00",
+   "last_changed": "2026-12-24T13:55:28.113395+00:00",
    "attributes": {
     "state_class": "measurement",
     "vivid_pilot_node": "chambre__humidity",
@@ -2719,36 +2960,302 @@
     "friendly_name": "Chambre Humidity"
    }
   },
+  "sensor.vivid_pilot_bureau_temperature_min": {
+   "entity_id": "sensor.vivid_pilot_bureau_temperature_min",
+   "state": "20.6",
+   "last_changed": "2026-12-24T13:55:28.113864+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "bureau__temperature",
+    "vivid_pilot_kind": "min",
+    "entity_id": [
+     "sensor.bureau_thermometre_bureau"
+    ],
+    "source": "sensor.bureau_thermometre_bureau",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "friendly_name": "Bureau Temperature min"
+   }
+  },
+  "sensor.vivid_pilot_all_humidity": {
+   "entity_id": "sensor.vivid_pilot_all_humidity",
+   "state": "55.33",
+   "last_changed": "2026-12-24T13:55:28.114130+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "all__humidity",
+    "vivid_pilot_kind": "mean",
+    "entity_id": [
+     "sensor.chambre_thermometre_2",
+     "sensor.salle_de_bain_hygrometre",
+     "sensor.salon_station_d_air_2"
+    ],
+    "unit_of_measurement": "%",
+    "device_class": "humidity",
+    "friendly_name": "Home Humidity"
+   }
+  },
+  "sensor.vivid_pilot_salon_temperature": {
+   "entity_id": "sensor.vivid_pilot_salon_temperature",
+   "state": "21.4",
+   "last_changed": "2026-12-24T13:55:28.114823+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salon__temperature",
+    "vivid_pilot_kind": "mean",
+    "entity_id": [
+     "sensor.salon_station_d_air"
+    ],
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "friendly_name": "Salon Temperature"
+   }
+  },
+  "sensor.vivid_pilot_cuisine_power": {
+   "entity_id": "sensor.vivid_pilot_cuisine_power",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.115365+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "cuisine",
+    "vivid_pilot_kind": "power",
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Cuisine Power"
+   }
+  },
+  "sensor.vivid_pilot_cuisine_energy": {
+   "entity_id": "sensor.vivid_pilot_cuisine_energy",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.115892+00:00",
+   "attributes": {
+    "state_class": "total_increasing",
+    "vivid_pilot_node": "cuisine",
+    "vivid_pilot_kind": "energy",
+    "unit_of_measurement": "kWh",
+    "device_class": "energy",
+    "friendly_name": "Cuisine Energy"
+   }
+  },
+  "sensor.vivid_pilot_salon_switch_power": {
+   "entity_id": "sensor.vivid_pilot_salon_switch_power",
+   "state": "86.4",
+   "last_changed": "2026-12-24T13:55:28.116410+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salon__switch",
+    "vivid_pilot_kind": "power",
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Salon Switches power"
+   }
+  },
+  "sensor.vivid_pilot_salle_de_bain_led_energy": {
+   "entity_id": "sensor.vivid_pilot_salle_de_bain_led_energy",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.116922+00:00",
+   "attributes": {
+    "state_class": "total_increasing",
+    "vivid_pilot_node": "salle_de_bain__led",
+    "vivid_pilot_kind": "energy",
+    "unit_of_measurement": "kWh",
+    "device_class": "energy",
+    "friendly_name": "Salle de bain LEDs energy"
+   }
+  },
+  "sensor.vivid_pilot_salle_de_bain_humidity_max": {
+   "entity_id": "sensor.vivid_pilot_salle_de_bain_humidity_max",
+   "state": "68.0",
+   "last_changed": "2026-12-24T13:55:28.117229+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salle_de_bain__humidity",
+    "vivid_pilot_kind": "max",
+    "entity_id": [
+     "sensor.salle_de_bain_hygrometre"
+    ],
+    "source": "sensor.salle_de_bain_hygrometre",
+    "unit_of_measurement": "%",
+    "device_class": "humidity",
+    "friendly_name": "Salle de bain Humidity max"
+   }
+  },
+  "sensor.vivid_pilot_salle_de_bain_power": {
+   "entity_id": "sensor.vivid_pilot_salle_de_bain_power",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.117718+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salle_de_bain",
+    "vivid_pilot_kind": "power",
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Salle de bain Power"
+   }
+  },
+  "sensor.vivid_pilot_salon_temperature_min": {
+   "entity_id": "sensor.vivid_pilot_salon_temperature_min",
+   "state": "21.4",
+   "last_changed": "2026-12-24T13:55:28.118234+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salon__temperature",
+    "vivid_pilot_kind": "min",
+    "entity_id": [
+     "sensor.salon_station_d_air"
+    ],
+    "source": "sensor.salon_station_d_air",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "friendly_name": "Salon Temperature min"
+   }
+  },
+  "sensor.vivid_pilot_all_temperature_min": {
+   "entity_id": "sensor.vivid_pilot_all_temperature_min",
+   "state": "19.2",
+   "last_changed": "2026-12-24T13:55:28.118736+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "all__temperature",
+    "vivid_pilot_kind": "min",
+    "entity_id": [
+     "sensor.bureau_thermometre_bureau",
+     "sensor.chambre_thermometre",
+     "sensor.cuisine_thermometre_cuisine",
+     "sensor.salon_station_d_air"
+    ],
+    "source": "sensor.chambre_thermometre",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "friendly_name": "Home Temperature min"
+   }
+  },
+  "sensor.vivid_pilot_all_temperature": {
+   "entity_id": "sensor.vivid_pilot_all_temperature",
+   "state": "20.82",
+   "last_changed": "2026-12-24T13:55:28.119322+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "all__temperature",
+    "vivid_pilot_kind": "mean",
+    "entity_id": [
+     "sensor.bureau_thermometre_bureau",
+     "sensor.chambre_thermometre",
+     "sensor.cuisine_thermometre_cuisine",
+     "sensor.salon_station_d_air"
+    ],
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "friendly_name": "Home Temperature"
+   }
+  },
+  "sensor.vivid_pilot_salon_pressure_min": {
+   "entity_id": "sensor.vivid_pilot_salon_pressure_min",
+   "state": "1014.0",
+   "last_changed": "2026-12-24T13:55:28.119817+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salon__pressure",
+    "vivid_pilot_kind": "min",
+    "entity_id": [
+     "sensor.salon_station_d_air_4"
+    ],
+    "source": "sensor.salon_station_d_air_4",
+    "unit_of_measurement": "hPa",
+    "device_class": "atmospheric_pressure",
+    "friendly_name": "Salon Pressure min"
+   }
+  },
+  "sensor.vivid_pilot_all_humidity_max": {
+   "entity_id": "sensor.vivid_pilot_all_humidity_max",
+   "state": "68.0",
+   "last_changed": "2026-12-24T13:55:28.120068+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "all__humidity",
+    "vivid_pilot_kind": "max",
+    "entity_id": [
+     "sensor.chambre_thermometre_2",
+     "sensor.salle_de_bain_hygrometre",
+     "sensor.salon_station_d_air_2"
+    ],
+    "source": "sensor.salle_de_bain_hygrometre",
+    "unit_of_measurement": "%",
+    "device_class": "humidity",
+    "friendly_name": "Home Humidity max"
+   }
+  },
+  "sensor.vivid_pilot_all_battery": {
+   "entity_id": "sensor.vivid_pilot_all_battery",
+   "state": "14.0",
+   "last_changed": "2026-12-24T13:55:28.120404+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "all__battery",
+    "vivid_pilot_kind": "battery",
+    "entity_id": [
+     "sensor.chambre_thermometre_3",
+     "sensor.salon_fenetre",
+     "sensor.salon_porte_d_entree"
+    ],
+    "source": "sensor.chambre_thermometre_3",
+    "low": [
+     "sensor.chambre_thermometre_3"
+    ],
+    "low_count": 1,
+    "low_threshold": 20.0,
+    "unit_of_measurement": "%",
+    "device_class": "battery",
+    "friendly_name": "Home Lowest battery"
+   }
+  },
   "sensor.vivid_pilot_all_energy": {
    "entity_id": "sensor.vivid_pilot_all_energy",
    "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.163642+00:00",
+   "last_changed": "2026-12-24T13:55:28.120909+00:00",
    "attributes": {
     "state_class": "total_increasing",
     "vivid_pilot_node": "all",
     "vivid_pilot_kind": "energy",
     "unit_of_measurement": "kWh",
     "device_class": "energy",
-    "friendly_name": "Maison Energy"
+    "friendly_name": "Home Energy"
    }
   },
-  "sensor.vivid_pilot_salon_power": {
-   "entity_id": "sensor.vivid_pilot_salon_power",
-   "state": "96.5",
-   "last_changed": "2026-11-13T17:12:32.164460+00:00",
+  "sensor.vivid_pilot_salon_led_energy": {
+   "entity_id": "sensor.vivid_pilot_salon_led_energy",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.121470+00:00",
+   "attributes": {
+    "state_class": "total_increasing",
+    "vivid_pilot_node": "salon__led",
+    "vivid_pilot_kind": "energy",
+    "unit_of_measurement": "kWh",
+    "device_class": "energy",
+    "friendly_name": "Salon LEDs energy"
+   }
+  },
+  "sensor.vivid_pilot_salon_illuminance_max": {
+   "entity_id": "sensor.vivid_pilot_salon_illuminance_max",
+   "state": "180.0",
+   "last_changed": "2026-12-24T13:55:28.121747+00:00",
    "attributes": {
     "state_class": "measurement",
-    "vivid_pilot_node": "salon",
-    "vivid_pilot_kind": "power",
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Salon Power"
+    "vivid_pilot_node": "salon__illuminance",
+    "vivid_pilot_kind": "max",
+    "entity_id": [
+     "sensor.salon_presence"
+    ],
+    "source": "sensor.salon_presence",
+    "unit_of_measurement": "lx",
+    "device_class": "illuminance",
+    "friendly_name": "Salon Illuminance max"
    }
   },
   "sensor.vivid_pilot_chambre_battery": {
    "entity_id": "sensor.vivid_pilot_chambre_battery",
    "state": "14.0",
-   "last_changed": "2026-11-13T17:12:32.164847+00:00",
+   "last_changed": "2026-12-24T13:55:28.121981+00:00",
    "attributes": {
     "state_class": "measurement",
     "vivid_pilot_node": "chambre__battery",
@@ -2767,396 +3274,10 @@
     "friendly_name": "Chambre Lowest battery"
    }
   },
-  "sensor.vivid_pilot_all_illuminance_min": {
-   "entity_id": "sensor.vivid_pilot_all_illuminance_min",
-   "state": "180.0",
-   "last_changed": "2026-11-13T17:12:32.165254+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "all__illuminance",
-    "vivid_pilot_kind": "min",
-    "entity_id": [
-     "sensor.salon_presence"
-    ],
-    "source": "sensor.salon_presence",
-    "unit_of_measurement": "lx",
-    "device_class": "illuminance",
-    "friendly_name": "Maison Illuminance min"
-   }
-  },
-  "sensor.vivid_pilot_salle_de_bain_miroir_salle_de_bain_power": {
-   "entity_id": "sensor.vivid_pilot_salle_de_bain_miroir_salle_de_bain_power",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.165951+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salle_de_bain",
-    "vivid_pilot_kind": "strip_power",
-    "light": "light.salle_de_bain_miroir_salle_de_bain",
-    "current_sensor": "sensor.salle_de_bain_miroir_salle_de_bain",
-    "voltage": 5.0,
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Salle de bain Puissance Miroir salle de bain"
-   }
-  },
-  "sensor.vivid_pilot_salon_switch_power": {
-   "entity_id": "sensor.vivid_pilot_salon_switch_power",
-   "state": "86.4",
-   "last_changed": "2026-11-13T17:12:32.166739+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salon__switch",
-    "vivid_pilot_kind": "power",
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Salon Switches power"
-   }
-  },
-  "sensor.vivid_pilot_bureau_temperature_max": {
-   "entity_id": "sensor.vivid_pilot_bureau_temperature_max",
-   "state": "20.6",
-   "last_changed": "2026-11-13T17:12:32.167715+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "bureau__temperature",
-    "vivid_pilot_kind": "max",
-    "entity_id": [
-     "sensor.bureau_thermometre_bureau"
-    ],
-    "source": "sensor.bureau_thermometre_bureau",
-    "unit_of_measurement": "°C",
-    "device_class": "temperature",
-    "friendly_name": "Bureau Temperature max"
-   }
-  },
-  "sensor.vivid_pilot_salle_de_bain_humidity_max": {
-   "entity_id": "sensor.vivid_pilot_salle_de_bain_humidity_max",
-   "state": "68.0",
-   "last_changed": "2026-11-13T17:12:32.168528+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salle_de_bain__humidity",
-    "vivid_pilot_kind": "max",
-    "entity_id": [
-     "sensor.salle_de_bain_hygrometre"
-    ],
-    "source": "sensor.salle_de_bain_hygrometre",
-    "unit_of_measurement": "%",
-    "device_class": "humidity",
-    "friendly_name": "Salle de bain Humidity max"
-   }
-  },
-  "sensor.vivid_pilot_salon_temperature_min": {
-   "entity_id": "sensor.vivid_pilot_salon_temperature_min",
-   "state": "21.4",
-   "last_changed": "2026-11-13T17:12:32.169533+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salon__temperature",
-    "vivid_pilot_kind": "min",
-    "entity_id": [
-     "sensor.salon_station_d_air"
-    ],
-    "source": "sensor.salon_station_d_air",
-    "unit_of_measurement": "°C",
-    "device_class": "temperature",
-    "friendly_name": "Salon Temperature min"
-   }
-  },
-  "sensor.vivid_pilot_salon_co2_max": {
-   "entity_id": "sensor.vivid_pilot_salon_co2_max",
-   "state": "712.0",
-   "last_changed": "2026-11-13T17:12:32.170078+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salon__co2",
-    "vivid_pilot_kind": "max",
-    "entity_id": [
-     "sensor.salon_station_d_air_3"
-    ],
-    "source": "sensor.salon_station_d_air_3",
-    "unit_of_measurement": "ppm",
-    "device_class": "carbon_dioxide",
-    "friendly_name": "Salon CO2 max"
-   }
-  },
-  "sensor.vivid_pilot_salon_switch_energy": {
-   "entity_id": "sensor.vivid_pilot_salon_switch_energy",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.171116+00:00",
-   "attributes": {
-    "state_class": "total_increasing",
-    "vivid_pilot_node": "salon__switch",
-    "vivid_pilot_kind": "energy",
-    "unit_of_measurement": "kWh",
-    "device_class": "energy",
-    "friendly_name": "Salon Switches energy"
-   }
-  },
-  "sensor.vivid_pilot_chambre_power": {
-   "entity_id": "sensor.vivid_pilot_chambre_power",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.172129+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "chambre",
-    "vivid_pilot_kind": "power",
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Chambre Power"
-   }
-  },
-  "sensor.vivid_pilot_salon_pressure_min": {
-   "entity_id": "sensor.vivid_pilot_salon_pressure_min",
-   "state": "1014.0",
-   "last_changed": "2026-11-13T17:12:32.173158+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salon__pressure",
-    "vivid_pilot_kind": "min",
-    "entity_id": [
-     "sensor.salon_station_d_air_4"
-    ],
-    "source": "sensor.salon_station_d_air_4",
-    "unit_of_measurement": "hPa",
-    "device_class": "atmospheric_pressure",
-    "friendly_name": "Salon Pressure min"
-   }
-  },
-  "sensor.vivid_pilot_salon_illuminance_max": {
-   "entity_id": "sensor.vivid_pilot_salon_illuminance_max",
-   "state": "180.0",
-   "last_changed": "2026-11-13T17:12:32.173661+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salon__illuminance",
-    "vivid_pilot_kind": "max",
-    "entity_id": [
-     "sensor.salon_presence"
-    ],
-    "source": "sensor.salon_presence",
-    "unit_of_measurement": "lx",
-    "device_class": "illuminance",
-    "friendly_name": "Salon Illuminance max"
-   }
-  },
-  "sensor.vivid_pilot_salon_energy": {
-   "entity_id": "sensor.vivid_pilot_salon_energy",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.174697+00:00",
-   "attributes": {
-    "state_class": "total_increasing",
-    "vivid_pilot_node": "salon",
-    "vivid_pilot_kind": "energy",
-    "unit_of_measurement": "kWh",
-    "device_class": "energy",
-    "friendly_name": "Salon Energy"
-   }
-  },
-  "sensor.vivid_pilot_all_temperature_max": {
-   "entity_id": "sensor.vivid_pilot_all_temperature_max",
-   "state": "22.1",
-   "last_changed": "2026-11-13T17:12:32.175749+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "all__temperature",
-    "vivid_pilot_kind": "max",
-    "entity_id": [
-     "sensor.bureau_thermometre_bureau",
-     "sensor.chambre_thermometre",
-     "sensor.cuisine_thermometre_cuisine",
-     "sensor.salon_station_d_air"
-    ],
-    "source": "sensor.cuisine_thermometre_cuisine",
-    "unit_of_measurement": "°C",
-    "device_class": "temperature",
-    "friendly_name": "Maison Temperature max"
-   }
-  },
-  "sensor.vivid_pilot_salon_temperature_max": {
-   "entity_id": "sensor.vivid_pilot_salon_temperature_max",
-   "state": "21.4",
-   "last_changed": "2026-11-13T17:12:32.176857+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salon__temperature",
-    "vivid_pilot_kind": "max",
-    "entity_id": [
-     "sensor.salon_station_d_air"
-    ],
-    "source": "sensor.salon_station_d_air",
-    "unit_of_measurement": "°C",
-    "device_class": "temperature",
-    "friendly_name": "Salon Temperature max"
-   }
-  },
-  "sensor.vivid_pilot_all_co2_min": {
-   "entity_id": "sensor.vivid_pilot_all_co2_min",
-   "state": "712.0",
-   "last_changed": "2026-11-13T17:12:32.177390+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "all__co2",
-    "vivid_pilot_kind": "min",
-    "entity_id": [
-     "sensor.salon_station_d_air_3"
-    ],
-    "source": "sensor.salon_station_d_air_3",
-    "unit_of_measurement": "ppm",
-    "device_class": "carbon_dioxide",
-    "friendly_name": "Maison CO2 min"
-   }
-  },
-  "sensor.vivid_pilot_salon_led_power": {
-   "entity_id": "sensor.vivid_pilot_salon_led_power",
-   "state": "10.1",
-   "last_changed": "2026-11-13T17:12:32.178355+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salon__led",
-    "vivid_pilot_kind": "power",
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Salon LEDs power"
-   }
-  },
-  "sensor.vivid_pilot_salon_temperature": {
-   "entity_id": "sensor.vivid_pilot_salon_temperature",
-   "state": "21.4",
-   "last_changed": "2026-11-13T17:12:32.179356+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salon__temperature",
-    "vivid_pilot_kind": "mean",
-    "entity_id": [
-     "sensor.salon_station_d_air"
-    ],
-    "unit_of_measurement": "°C",
-    "device_class": "temperature",
-    "friendly_name": "Salon Temperature"
-   }
-  },
-  "sensor.vivid_pilot_all_power": {
-   "entity_id": "sensor.vivid_pilot_all_power",
-   "state": "106.3",
-   "last_changed": "2026-11-13T17:12:32.180373+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "all",
-    "vivid_pilot_kind": "power",
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Maison Power"
-   }
-  },
-  "sensor.vivid_pilot_all_battery": {
-   "entity_id": "sensor.vivid_pilot_all_battery",
-   "state": "14.0",
-   "last_changed": "2026-11-13T17:12:32.180955+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "all__battery",
-    "vivid_pilot_kind": "battery",
-    "entity_id": [
-     "sensor.chambre_thermometre_3",
-     "sensor.salon_fenetre",
-     "sensor.salon_porte_d_entree"
-    ],
-    "source": "sensor.chambre_thermometre_3",
-    "low": [
-     "sensor.chambre_thermometre_3"
-    ],
-    "low_count": 1,
-    "low_threshold": 20.0,
-    "unit_of_measurement": "%",
-    "device_class": "battery",
-    "friendly_name": "Maison Lowest battery"
-   }
-  },
-  "sensor.vivid_pilot_chambre_led_power": {
-   "entity_id": "sensor.vivid_pilot_chambre_led_power",
-   "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.181981+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "chambre__led",
-    "vivid_pilot_kind": "power",
-    "unit_of_measurement": "W",
-    "device_class": "power",
-    "friendly_name": "Chambre LEDs power"
-   }
-  },
-  "sensor.vivid_pilot_all_illuminance_max": {
-   "entity_id": "sensor.vivid_pilot_all_illuminance_max",
-   "state": "180.0",
-   "last_changed": "2026-11-13T17:12:32.182544+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "all__illuminance",
-    "vivid_pilot_kind": "max",
-    "entity_id": [
-     "sensor.salon_presence"
-    ],
-    "source": "sensor.salon_presence",
-    "unit_of_measurement": "lx",
-    "device_class": "illuminance",
-    "friendly_name": "Maison Illuminance max"
-   }
-  },
-  "sensor.vivid_pilot_all_pressure_min": {
-   "entity_id": "sensor.vivid_pilot_all_pressure_min",
-   "state": "1014.0",
-   "last_changed": "2026-11-13T17:12:32.183593+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "all__pressure",
-    "vivid_pilot_kind": "min",
-    "entity_id": [
-     "sensor.salon_station_d_air_4"
-    ],
-    "source": "sensor.salon_station_d_air_4",
-    "unit_of_measurement": "hPa",
-    "device_class": "atmospheric_pressure",
-    "friendly_name": "Maison Pressure min"
-   }
-  },
-  "sensor.vivid_pilot_bureau_temperature": {
-   "entity_id": "sensor.vivid_pilot_bureau_temperature",
-   "state": "20.6",
-   "last_changed": "2026-11-13T17:12:32.184637+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "bureau__temperature",
-    "vivid_pilot_kind": "mean",
-    "entity_id": [
-     "sensor.bureau_thermometre_bureau"
-    ],
-    "unit_of_measurement": "°C",
-    "device_class": "temperature",
-    "friendly_name": "Bureau Temperature"
-   }
-  },
-  "sensor.vivid_pilot_salle_de_bain_humidity": {
-   "entity_id": "sensor.vivid_pilot_salle_de_bain_humidity",
-   "state": "68.0",
-   "last_changed": "2026-11-13T17:12:32.185202+00:00",
-   "attributes": {
-    "state_class": "measurement",
-    "vivid_pilot_node": "salle_de_bain__humidity",
-    "vivid_pilot_kind": "mean",
-    "entity_id": [
-     "sensor.salle_de_bain_hygrometre"
-    ],
-    "unit_of_measurement": "%",
-    "device_class": "humidity",
-    "friendly_name": "Salle de bain Humidity"
-   }
-  },
   "sensor.vivid_pilot_cuisine_temperature_max": {
    "entity_id": "sensor.vivid_pilot_cuisine_temperature_max",
    "state": "22.1",
-   "last_changed": "2026-11-13T17:12:32.186206+00:00",
+   "last_changed": "2026-12-24T13:55:28.122515+00:00",
    "attributes": {
     "state_class": "measurement",
     "vivid_pilot_node": "cuisine__temperature",
@@ -3170,147 +3291,177 @@
     "friendly_name": "Cuisine Temperature max"
    }
   },
-  "sensor.vivid_pilot_salon_led_energy": {
-   "entity_id": "sensor.vivid_pilot_salon_led_energy",
+  "sensor.vivid_pilot_chambre_miroir_leds_power": {
+   "entity_id": "sensor.vivid_pilot_chambre_miroir_leds_power",
    "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.187183+00:00",
-   "attributes": {
-    "state_class": "total_increasing",
-    "vivid_pilot_node": "salon__led",
-    "vivid_pilot_kind": "energy",
-    "unit_of_measurement": "kWh",
-    "device_class": "energy",
-    "friendly_name": "Salon LEDs energy"
-   }
-  },
-  "sensor.vivid_pilot_all_temperature": {
-   "entity_id": "sensor.vivid_pilot_all_temperature",
-   "state": "20.82",
-   "last_changed": "2026-11-13T17:12:32.188017+00:00",
+   "last_changed": "2026-12-24T13:55:28.123015+00:00",
    "attributes": {
     "state_class": "measurement",
-    "vivid_pilot_node": "all__temperature",
-    "vivid_pilot_kind": "mean",
-    "entity_id": [
-     "sensor.bureau_thermometre_bureau",
-     "sensor.chambre_thermometre",
-     "sensor.cuisine_thermometre_cuisine",
-     "sensor.salon_station_d_air"
-    ],
-    "unit_of_measurement": "°C",
-    "device_class": "temperature",
-    "friendly_name": "Maison Temperature"
+    "vivid_pilot_node": "chambre",
+    "vivid_pilot_kind": "strip_power",
+    "light": "light.chambre_miroir_leds",
+    "current_sensor": "sensor.chambre_miroir_leds",
+    "voltage": 5.0,
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Chambre Puissance Miroir LEDs"
    }
   },
-  "sensor.vivid_pilot_bureau_energy": {
-   "entity_id": "sensor.vivid_pilot_bureau_energy",
+  "sensor.vivid_pilot_salon_power": {
+   "entity_id": "sensor.vivid_pilot_salon_power",
+   "state": "96.5",
+   "last_changed": "2026-12-24T13:55:28.123563+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salon",
+    "vivid_pilot_kind": "power",
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Salon Power"
+   }
+  },
+  "sensor.vivid_pilot_salon_co2_min": {
+   "entity_id": "sensor.vivid_pilot_salon_co2_min",
+   "state": "712.0",
+   "last_changed": "2026-12-24T13:55:28.123819+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salon__co2",
+    "vivid_pilot_kind": "min",
+    "entity_id": [
+     "sensor.salon_station_d_air_3"
+    ],
+    "source": "sensor.salon_station_d_air_3",
+    "unit_of_measurement": "ppm",
+    "device_class": "carbon_dioxide",
+    "friendly_name": "Salon CO2 min"
+   }
+  },
+  "sensor.vivid_pilot_salon_led_power": {
+   "entity_id": "sensor.vivid_pilot_salon_led_power",
+   "state": "10.1",
+   "last_changed": "2026-12-24T13:55:28.124333+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salon__led",
+    "vivid_pilot_kind": "power",
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Salon LEDs power"
+   }
+  },
+  "sensor.vivid_pilot_salle_de_bain_humidity_min": {
+   "entity_id": "sensor.vivid_pilot_salle_de_bain_humidity_min",
+   "state": "68.0",
+   "last_changed": "2026-12-24T13:55:28.124605+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salle_de_bain__humidity",
+    "vivid_pilot_kind": "min",
+    "entity_id": [
+     "sensor.salle_de_bain_hygrometre"
+    ],
+    "source": "sensor.salle_de_bain_hygrometre",
+    "unit_of_measurement": "%",
+    "device_class": "humidity",
+    "friendly_name": "Salle de bain Humidity min"
+   }
+  },
+  "sensor.vivid_pilot_salon_canape_leds_power": {
+   "entity_id": "sensor.vivid_pilot_salon_canape_leds_power",
    "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.188753+00:00",
+   "last_changed": "2026-12-24T13:55:28.125037+00:00",
+   "attributes": {
+    "state_class": "measurement",
+    "vivid_pilot_node": "salon",
+    "vivid_pilot_kind": "strip_power",
+    "light": "light.salon_canape_leds",
+    "current_sensor": "sensor.salon_canape_leds",
+    "voltage": 12.0,
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Salon Puissance Canapé LEDs"
+   }
+  },
+  "sensor.vivid_pilot_chambre_led_energy": {
+   "entity_id": "sensor.vivid_pilot_chambre_led_energy",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.125606+00:00",
    "attributes": {
     "state_class": "total_increasing",
-    "vivid_pilot_node": "bureau",
+    "vivid_pilot_node": "chambre__led",
     "vivid_pilot_kind": "energy",
     "unit_of_measurement": "kWh",
     "device_class": "energy",
-    "friendly_name": "Bureau Energy"
+    "friendly_name": "Chambre LEDs energy"
    }
   },
-  "sensor.vivid_pilot_chambre_temperature_max": {
-   "entity_id": "sensor.vivid_pilot_chambre_temperature_max",
+  "sensor.vivid_pilot_chambre_temperature": {
+   "entity_id": "sensor.vivid_pilot_chambre_temperature",
    "state": "19.2",
-   "last_changed": "2026-11-13T17:12:32.189548+00:00",
+   "last_changed": "2026-12-24T13:55:28.126087+00:00",
    "attributes": {
     "state_class": "measurement",
     "vivid_pilot_node": "chambre__temperature",
-    "vivid_pilot_kind": "max",
+    "vivid_pilot_kind": "mean",
     "entity_id": [
      "sensor.chambre_thermometre"
     ],
-    "source": "sensor.chambre_thermometre",
     "unit_of_measurement": "°C",
     "device_class": "temperature",
-    "friendly_name": "Chambre Temperature max"
+    "friendly_name": "Chambre Temperature"
    }
   },
-  "light.vivid_pilot_all_light": {
-   "entity_id": "light.vivid_pilot_all_light",
-   "state": "on",
-   "last_changed": "2026-11-13T17:12:32.266804+00:00",
+  "sensor.vivid_pilot_cuisine_switch_power": {
+   "entity_id": "sensor.vivid_pilot_cuisine_switch_power",
+   "state": "0.0",
+   "last_changed": "2026-12-24T13:55:28.126591+00:00",
    "attributes": {
-    "min_color_temp_kelvin": 2000,
-    "max_color_temp_kelvin": 6500,
-    "supported_color_modes": [
-     "color_temp"
-    ],
-    "color_mode": "color_temp",
-    "brightness": 230,
-    "color_temp_kelvin": null,
-    "hs_color": null,
-    "rgb_color": null,
-    "xy_color": null,
-    "vivid_pilot_node": "all__light",
-    "vivid_pilot_kind": "group",
-    "entity_id": [
-     "switch.bureau_lampe_de_bureau",
-     "light.chambre_lampe_de_chevet",
-     "light.cuisine_plafonnier",
-     "light.salon_lampadaire"
-    ],
-    "friendly_name": "Maison Lamps",
-    "supported_features": 32
+    "state_class": "measurement",
+    "vivid_pilot_node": "cuisine__switch",
+    "vivid_pilot_kind": "power",
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Cuisine Switches power"
    }
   },
-  "light.vivid_pilot_salle_de_bain_led": {
-   "entity_id": "light.vivid_pilot_salle_de_bain_led",
-   "state": "off",
-   "last_changed": "2026-11-13T17:12:32.202520+00:00",
+  "sensor.vivid_pilot_bureau_temperature_max": {
+   "entity_id": "sensor.vivid_pilot_bureau_temperature_max",
+   "state": "20.6",
+   "last_changed": "2026-12-24T13:55:28.127129+00:00",
    "attributes": {
-    "supported_color_modes": [
-     "rgb"
-    ],
-    "color_mode": null,
-    "brightness": null,
-    "hs_color": null,
-    "rgb_color": null,
-    "xy_color": null,
-    "vivid_pilot_node": "salle_de_bain__led",
-    "vivid_pilot_kind": "group",
+    "state_class": "measurement",
+    "vivid_pilot_node": "bureau__temperature",
+    "vivid_pilot_kind": "max",
     "entity_id": [
-     "light.salle_de_bain_miroir_salle_de_bain"
+     "sensor.bureau_thermometre_bureau"
     ],
-    "friendly_name": "Salle de bain LEDs",
-    "supported_features": 32
+    "source": "sensor.bureau_thermometre_bureau",
+    "unit_of_measurement": "°C",
+    "device_class": "temperature",
+    "friendly_name": "Bureau Temperature max"
    }
   },
-  "light.vivid_pilot_chambre_light": {
-   "entity_id": "light.vivid_pilot_chambre_light",
-   "state": "off",
-   "last_changed": "2026-11-13T17:12:32.203133+00:00",
+  "sensor.vivid_pilot_salon_buffet_leds_power": {
+   "entity_id": "sensor.vivid_pilot_salon_buffet_leds_power",
+   "state": "3.1",
+   "last_changed": "2026-12-24T13:55:28.127641+00:00",
    "attributes": {
-    "min_color_temp_kelvin": 2000,
-    "max_color_temp_kelvin": 6500,
-    "supported_color_modes": [
-     "color_temp"
-    ],
-    "color_mode": null,
-    "brightness": null,
-    "color_temp_kelvin": null,
-    "hs_color": null,
-    "rgb_color": null,
-    "xy_color": null,
-    "vivid_pilot_node": "chambre__light",
-    "vivid_pilot_kind": "group",
-    "entity_id": [
-     "light.chambre_lampe_de_chevet"
-    ],
-    "friendly_name": "Chambre Lamps",
-    "supported_features": 32
+    "state_class": "measurement",
+    "vivid_pilot_node": "salon",
+    "vivid_pilot_kind": "strip_power",
+    "light": "light.salon_buffet_leds",
+    "current_sensor": "sensor.salon_buffet_leds",
+    "voltage": 5.0,
+    "unit_of_measurement": "W",
+    "device_class": "power",
+    "friendly_name": "Salon Puissance Buffet LEDs"
    }
   },
   "light.vivid_pilot_cuisine_light": {
    "entity_id": "light.vivid_pilot_cuisine_light",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.266811+00:00",
+   "last_changed": "2026-12-24T13:55:28.196488+00:00",
    "attributes": {
     "min_color_temp_kelvin": 2000,
     "max_color_temp_kelvin": 6500,
@@ -3332,57 +3483,10 @@
     "supported_features": 32
    }
   },
-  "light.vivid_pilot_salon_light": {
-   "entity_id": "light.vivid_pilot_salon_light",
-   "state": "on",
-   "last_changed": "2026-11-13T17:12:32.266817+00:00",
-   "attributes": {
-    "min_color_temp_kelvin": 2000,
-    "max_color_temp_kelvin": 6500,
-    "supported_color_modes": [
-     "color_temp"
-    ],
-    "color_mode": "color_temp",
-    "brightness": 180,
-    "color_temp_kelvin": null,
-    "hs_color": null,
-    "rgb_color": null,
-    "xy_color": null,
-    "vivid_pilot_node": "salon__light",
-    "vivid_pilot_kind": "group",
-    "entity_id": [
-     "light.salon_lampadaire"
-    ],
-    "friendly_name": "Salon Lamps",
-    "supported_features": 32
-   }
-  },
-  "light.vivid_pilot_chambre_led": {
-   "entity_id": "light.vivid_pilot_chambre_led",
-   "state": "off",
-   "last_changed": "2026-11-13T17:12:32.205017+00:00",
-   "attributes": {
-    "supported_color_modes": [
-     "rgb"
-    ],
-    "color_mode": null,
-    "brightness": null,
-    "hs_color": null,
-    "rgb_color": null,
-    "xy_color": null,
-    "vivid_pilot_node": "chambre__led",
-    "vivid_pilot_kind": "group",
-    "entity_id": [
-     "light.chambre_miroir_leds"
-    ],
-    "friendly_name": "Chambre LEDs",
-    "supported_features": 32
-   }
-  },
   "light.vivid_pilot_all_led": {
    "entity_id": "light.vivid_pilot_all_led",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.266822+00:00",
+   "last_changed": "2026-12-24T13:55:28.196495+00:00",
    "attributes": {
     "supported_color_modes": [
      "rgb"
@@ -3411,14 +3515,86 @@
      "light.salon_canape_leds",
      "light.salon_tv_leds"
     ],
-    "friendly_name": "Maison LEDs",
+    "friendly_name": "Home LEDs",
+    "supported_features": 32
+   }
+  },
+  "light.vivid_pilot_salon_light": {
+   "entity_id": "light.vivid_pilot_salon_light",
+   "state": "on",
+   "last_changed": "2026-12-24T13:55:28.196501+00:00",
+   "attributes": {
+    "min_color_temp_kelvin": 2000,
+    "max_color_temp_kelvin": 6500,
+    "supported_color_modes": [
+     "color_temp"
+    ],
+    "color_mode": "color_temp",
+    "brightness": 180,
+    "color_temp_kelvin": null,
+    "hs_color": null,
+    "rgb_color": null,
+    "xy_color": null,
+    "vivid_pilot_node": "salon__light",
+    "vivid_pilot_kind": "group",
+    "entity_id": [
+     "light.salon_lampadaire"
+    ],
+    "friendly_name": "Salon Lamps",
+    "supported_features": 32
+   }
+  },
+  "light.vivid_pilot_chambre_led": {
+   "entity_id": "light.vivid_pilot_chambre_led",
+   "state": "off",
+   "last_changed": "2026-12-24T13:55:28.140209+00:00",
+   "attributes": {
+    "supported_color_modes": [
+     "rgb"
+    ],
+    "color_mode": null,
+    "brightness": null,
+    "hs_color": null,
+    "rgb_color": null,
+    "xy_color": null,
+    "vivid_pilot_node": "chambre__led",
+    "vivid_pilot_kind": "group",
+    "entity_id": [
+     "light.chambre_miroir_leds"
+    ],
+    "friendly_name": "Chambre LEDs",
+    "supported_features": 32
+   }
+  },
+  "light.vivid_pilot_chambre_light": {
+   "entity_id": "light.vivid_pilot_chambre_light",
+   "state": "off",
+   "last_changed": "2026-12-24T13:55:28.140596+00:00",
+   "attributes": {
+    "min_color_temp_kelvin": 2000,
+    "max_color_temp_kelvin": 6500,
+    "supported_color_modes": [
+     "color_temp"
+    ],
+    "color_mode": null,
+    "brightness": null,
+    "color_temp_kelvin": null,
+    "hs_color": null,
+    "rgb_color": null,
+    "xy_color": null,
+    "vivid_pilot_node": "chambre__light",
+    "vivid_pilot_kind": "group",
+    "entity_id": [
+     "light.chambre_lampe_de_chevet"
+    ],
+    "friendly_name": "Chambre Lamps",
     "supported_features": 32
    }
   },
   "light.vivid_pilot_salon_led": {
    "entity_id": "light.vivid_pilot_salon_led",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.266829+00:00",
+   "last_changed": "2026-12-24T13:55:28.196506+00:00",
    "attributes": {
     "supported_color_modes": [
      "rgb"
@@ -3449,28 +3625,101 @@
     "supported_features": 32
    }
   },
-  "binary_sensor.vivid_pilot_all_presence": {
-   "entity_id": "binary_sensor.vivid_pilot_all_presence",
+  "light.vivid_pilot_all_light": {
+   "entity_id": "light.vivid_pilot_all_light",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.209442+00:00",
+   "last_changed": "2026-12-24T13:55:28.196510+00:00",
    "attributes": {
-    "vivid_pilot_node": "all__presence",
-    "vivid_pilot_kind": "any",
-    "count_on": 1,
-    "members_on": [
-     "binary_sensor.salon_presence"
+    "min_color_temp_kelvin": 2000,
+    "max_color_temp_kelvin": 6500,
+    "supported_color_modes": [
+     "color_temp"
     ],
+    "color_mode": "color_temp",
+    "brightness": 230,
+    "color_temp_kelvin": null,
+    "hs_color": null,
+    "rgb_color": null,
+    "xy_color": null,
+    "vivid_pilot_node": "all__light",
+    "vivid_pilot_kind": "group",
     "entity_id": [
-     "binary_sensor.salon_presence"
+     "switch.bureau_lampe_de_bureau",
+     "light.chambre_lampe_de_chevet",
+     "light.cuisine_plafonnier",
+     "light.salon_lampadaire"
     ],
-    "device_class": "occupancy",
-    "friendly_name": "Maison Presence"
+    "friendly_name": "Home Lamps",
+    "supported_features": 32
+   }
+  },
+  "light.vivid_pilot_salle_de_bain_led": {
+   "entity_id": "light.vivid_pilot_salle_de_bain_led",
+   "state": "off",
+   "last_changed": "2026-12-24T13:55:28.141763+00:00",
+   "attributes": {
+    "supported_color_modes": [
+     "rgb"
+    ],
+    "color_mode": null,
+    "brightness": null,
+    "hs_color": null,
+    "rgb_color": null,
+    "xy_color": null,
+    "vivid_pilot_node": "salle_de_bain__led",
+    "vivid_pilot_kind": "group",
+    "entity_id": [
+     "light.salle_de_bain_miroir_salle_de_bain"
+    ],
+    "friendly_name": "Salle de bain LEDs",
+    "supported_features": 32
+   }
+  },
+  "binary_sensor.vivid_pilot_label_telephones_all_home": {
+   "entity_id": "binary_sensor.vivid_pilot_label_telephones_all_home",
+   "state": "off",
+   "last_changed": "2026-12-24T13:55:28.144164+00:00",
+   "attributes": {
+    "vivid_pilot_label": "telephones",
+    "vivid_pilot_category": "tracker",
+    "vivid_pilot_kind": "all_home",
+    "entity_id": [
+     "device_tracker.telephone_bleu",
+     "device_tracker.telephone_rouge",
+     "device_tracker.telephone_vert"
+    ],
+    "members_home": [
+     "device_tracker.telephone_bleu",
+     "device_tracker.telephone_rouge"
+    ],
+    "members_away": [
+     "device_tracker.telephone_vert"
+    ],
+    "members_unknown": [],
+    "count_home": 2,
+    "friendly_name": "Téléphones Everyone home"
+   }
+  },
+  "binary_sensor.vivid_pilot_salon_door": {
+   "entity_id": "binary_sensor.vivid_pilot_salon_door",
+   "state": "off",
+   "last_changed": "2026-12-24T13:55:28.144568+00:00",
+   "attributes": {
+    "vivid_pilot_node": "salon__door",
+    "vivid_pilot_kind": "any",
+    "count_on": 0,
+    "members_on": [],
+    "entity_id": [
+     "binary_sensor.salon_porte_d_entree"
+    ],
+    "device_class": "door",
+    "friendly_name": "Salon Doors"
    }
   },
   "binary_sensor.vivid_pilot_chambre_window": {
    "entity_id": "binary_sensor.vivid_pilot_chambre_window",
    "state": "off",
-   "last_changed": "2026-11-13T17:12:32.210022+00:00",
+   "last_changed": "2026-12-24T13:55:28.144924+00:00",
    "attributes": {
     "vivid_pilot_node": "chambre__window",
     "vivid_pilot_kind": "any",
@@ -3483,66 +3732,35 @@
     "friendly_name": "Chambre Windows"
    }
   },
-  "binary_sensor.vivid_pilot_bureau_door": {
-   "entity_id": "binary_sensor.vivid_pilot_bureau_door",
+  "binary_sensor.vivid_pilot_label_telephones_any_home": {
+   "entity_id": "binary_sensor.vivid_pilot_label_telephones_any_home",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.210512+00:00",
+   "last_changed": "2026-12-24T13:55:28.145305+00:00",
    "attributes": {
-    "vivid_pilot_node": "bureau__door",
-    "vivid_pilot_kind": "any",
-    "count_on": 1,
-    "members_on": [
-     "binary_sensor.bureau_porte_bureau"
-    ],
+    "vivid_pilot_label": "telephones",
+    "vivid_pilot_category": "tracker",
+    "vivid_pilot_kind": "any_home",
     "entity_id": [
-     "binary_sensor.bureau_porte_bureau"
+     "device_tracker.telephone_bleu",
+     "device_tracker.telephone_rouge",
+     "device_tracker.telephone_vert"
     ],
-    "device_class": "door",
-    "friendly_name": "Bureau Doors"
-   }
-  },
-  "binary_sensor.vivid_pilot_all_door": {
-   "entity_id": "binary_sensor.vivid_pilot_all_door",
-   "state": "on",
-   "last_changed": "2026-11-13T17:12:32.211035+00:00",
-   "attributes": {
-    "vivid_pilot_node": "all__door",
-    "vivid_pilot_kind": "any",
-    "count_on": 1,
-    "members_on": [
-     "binary_sensor.bureau_porte_bureau"
+    "members_home": [
+     "device_tracker.telephone_bleu",
+     "device_tracker.telephone_rouge"
     ],
-    "entity_id": [
-     "binary_sensor.bureau_porte_bureau",
-     "binary_sensor.salon_porte_d_entree"
+    "members_away": [
+     "device_tracker.telephone_vert"
     ],
-    "device_class": "door",
-    "friendly_name": "Maison Doors"
-   }
-  },
-  "binary_sensor.vivid_pilot_all_window": {
-   "entity_id": "binary_sensor.vivid_pilot_all_window",
-   "state": "on",
-   "last_changed": "2026-11-13T17:12:32.211523+00:00",
-   "attributes": {
-    "vivid_pilot_node": "all__window",
-    "vivid_pilot_kind": "any",
-    "count_on": 1,
-    "members_on": [
-     "binary_sensor.salon_fenetre"
-    ],
-    "entity_id": [
-     "binary_sensor.chambre_fenetre_chambre",
-     "binary_sensor.salon_fenetre"
-    ],
-    "device_class": "window",
-    "friendly_name": "Maison Windows"
+    "members_unknown": [],
+    "count_home": 2,
+    "friendly_name": "Téléphones Someone home"
    }
   },
   "binary_sensor.vivid_pilot_salon_window": {
    "entity_id": "binary_sensor.vivid_pilot_salon_window",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.212088+00:00",
+   "last_changed": "2026-12-24T13:55:28.145673+00:00",
    "attributes": {
     "vivid_pilot_node": "salon__window",
     "vivid_pilot_kind": "any",
@@ -3560,7 +3778,7 @@
   "binary_sensor.vivid_pilot_salon_presence": {
    "entity_id": "binary_sensor.vivid_pilot_salon_presence",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.212572+00:00",
+   "last_changed": "2026-12-24T13:55:28.146005+00:00",
    "attributes": {
     "vivid_pilot_node": "salon__presence",
     "vivid_pilot_kind": "any",
@@ -3575,26 +3793,101 @@
     "friendly_name": "Salon Presence"
    }
   },
-  "binary_sensor.vivid_pilot_salon_door": {
-   "entity_id": "binary_sensor.vivid_pilot_salon_door",
-   "state": "off",
-   "last_changed": "2026-11-13T17:12:32.213098+00:00",
+  "binary_sensor.vivid_pilot_all_door": {
+   "entity_id": "binary_sensor.vivid_pilot_all_door",
+   "state": "on",
+   "last_changed": "2026-12-24T13:55:28.146423+00:00",
    "attributes": {
-    "vivid_pilot_node": "salon__door",
+    "vivid_pilot_node": "all__door",
     "vivid_pilot_kind": "any",
-    "count_on": 0,
-    "members_on": [],
+    "count_on": 1,
+    "members_on": [
+     "binary_sensor.bureau_porte_bureau"
+    ],
     "entity_id": [
+     "binary_sensor.bureau_porte_bureau",
      "binary_sensor.salon_porte_d_entree"
     ],
     "device_class": "door",
-    "friendly_name": "Salon Doors"
+    "friendly_name": "Home Doors"
+   }
+  },
+  "binary_sensor.vivid_pilot_all_window": {
+   "entity_id": "binary_sensor.vivid_pilot_all_window",
+   "state": "on",
+   "last_changed": "2026-12-24T13:55:28.146746+00:00",
+   "attributes": {
+    "vivid_pilot_node": "all__window",
+    "vivid_pilot_kind": "any",
+    "count_on": 1,
+    "members_on": [
+     "binary_sensor.salon_fenetre"
+    ],
+    "entity_id": [
+     "binary_sensor.chambre_fenetre_chambre",
+     "binary_sensor.salon_fenetre"
+    ],
+    "device_class": "window",
+    "friendly_name": "Home Windows"
+   }
+  },
+  "binary_sensor.vivid_pilot_all_presence": {
+   "entity_id": "binary_sensor.vivid_pilot_all_presence",
+   "state": "on",
+   "last_changed": "2026-12-24T13:55:28.147146+00:00",
+   "attributes": {
+    "vivid_pilot_node": "all__presence",
+    "vivid_pilot_kind": "any",
+    "count_on": 1,
+    "members_on": [
+     "binary_sensor.salon_presence"
+    ],
+    "entity_id": [
+     "binary_sensor.salon_presence"
+    ],
+    "device_class": "occupancy",
+    "friendly_name": "Home Presence"
+   }
+  },
+  "binary_sensor.vivid_pilot_bureau_door": {
+   "entity_id": "binary_sensor.vivid_pilot_bureau_door",
+   "state": "on",
+   "last_changed": "2026-12-24T13:55:28.147502+00:00",
+   "attributes": {
+    "vivid_pilot_node": "bureau__door",
+    "vivid_pilot_kind": "any",
+    "count_on": 1,
+    "members_on": [
+     "binary_sensor.bureau_porte_bureau"
+    ],
+    "entity_id": [
+     "binary_sensor.bureau_porte_bureau"
+    ],
+    "device_class": "door",
+    "friendly_name": "Bureau Doors"
+   }
+  },
+  "notify.vivid_pilot_label_telephones_notify": {
+   "entity_id": "notify.vivid_pilot_label_telephones_notify",
+   "state": "unknown",
+   "last_changed": "2026-12-24T13:55:28.149053+00:00",
+   "attributes": {
+    "vivid_pilot_label": "telephones",
+    "vivid_pilot_category": "notify",
+    "vivid_pilot_kind": "notify",
+    "entity_id": [
+     "notify.telephone_bleu",
+     "notify.telephone_rouge",
+     "notify.telephone_vert"
+    ],
+    "friendly_name": "Téléphones Group notification",
+    "supported_features": 1
    }
   },
   "scene.vivid_pilot_bureau_light_state": {
    "entity_id": "scene.vivid_pilot_bureau_light_state",
    "state": "unknown",
-   "last_changed": "2026-11-13T17:12:32.229034+00:00",
+   "last_changed": "2026-12-24T13:55:28.164288+00:00",
    "attributes": {
     "vivid_pilot_node": "bureau__light",
     "vivid_pilot_kind": "state",
@@ -3609,7 +3902,7 @@
   "sensor.vivid_pilot_bureau_light_power": {
    "entity_id": "sensor.vivid_pilot_bureau_light_power",
    "state": "9.8",
-   "last_changed": "2026-11-13T17:12:32.234029+00:00",
+   "last_changed": "2026-12-24T13:55:28.169195+00:00",
    "attributes": {
     "state_class": "measurement",
     "vivid_pilot_node": "bureau__light",
@@ -3622,7 +3915,7 @@
   "sensor.vivid_pilot_bureau_light_energy": {
    "entity_id": "sensor.vivid_pilot_bureau_light_energy",
    "state": "0.0",
-   "last_changed": "2026-11-13T17:12:32.234975+00:00",
+   "last_changed": "2026-12-24T13:55:28.170299+00:00",
    "attributes": {
     "state_class": "total_increasing",
     "vivid_pilot_node": "bureau__light",
@@ -3635,7 +3928,7 @@
   "light.vivid_pilot_bureau_light": {
    "entity_id": "light.vivid_pilot_bureau_light",
    "state": "on",
-   "last_changed": "2026-11-13T17:12:32.266834+00:00",
+   "last_changed": "2026-12-24T13:55:28.196514+00:00",
    "attributes": {
     "supported_color_modes": [
      "brightness"
@@ -3653,25 +3946,25 @@
   }
  },
  "areas": {
-  "salle_de_bain": {
-   "area_id": "salle_de_bain",
-   "name": "Salle de bain"
+  "salon": {
+   "area_id": "salon",
+   "name": "Salon"
+  },
+  "chambre": {
+   "area_id": "chambre",
+   "name": "Chambre"
   },
   "bureau": {
    "area_id": "bureau",
    "name": "Bureau"
   },
-  "salon": {
-   "area_id": "salon",
-   "name": "Salon"
+  "salle_de_bain": {
+   "area_id": "salle_de_bain",
+   "name": "Salle de bain"
   },
   "cuisine": {
    "area_id": "cuisine",
    "name": "Cuisine"
-  },
-  "chambre": {
-   "area_id": "chambre",
-   "name": "Chambre"
   }
  },
  "language": "fr"

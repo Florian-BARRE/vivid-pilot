@@ -70,6 +70,9 @@ also works on its own.
 - **The last lighting of every room.** Each room remembers how its lights were,
   continuously, and restores it with one tap or one service call. Turning
   everything off never overwrites it.
+- **Groups by label too.** Put one label on all the phones: one notification for
+  everyone, "someone home", "everyone home", the lowest battery. Any label works
+  ([label groups](https://github.com/Florian-BARRE/vivid-pilot/blob/main/docs/concepts/labels.md)).
 - **Visible and correctable.** A sidebar panel shows every detection and why it
   was made; change a kind, a room or a power source in two taps.
 - **Live.** Add a lamp to an area and it joins the room's group at once, no
