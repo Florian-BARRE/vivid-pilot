@@ -14,6 +14,9 @@ export class NarrowPane implements ReactiveController {
     host.addController(this);
   }
 
+  /** Nothing to set up; a controller declares at least one host callback. */
+  hostConnected(): void {}
+
   /** The pane a narrow screen shows. */
   get current(): Pane {
     return this.pane;
