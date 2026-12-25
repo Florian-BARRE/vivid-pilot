@@ -28,6 +28,9 @@ Three tabs: **Tree**, **Memory**, **Utilities**.
   settings, then one card per kind with each device.
 - A device's icon lights up in its color when it is on; a pencil marks a
   correction made by hand.
+- **On a phone**, or any screen too narrow for both, the tree shows first;
+  touching a room, a kind or a label opens its page in place of the tree, and
+  **Back to the tree** (or the Tree tab) returns to it.
 - **Cards / Graph** (top right) switches to the whole tree as a graph:
 
 <p align="center">

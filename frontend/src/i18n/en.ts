@@ -89,6 +89,7 @@ export const en = {
   ignore: "Ignore",
   chosen_by_hand: "Chosen by hand",
   detected_as: "Detected: {reason}",
+  back_to_tree: "Back to the tree",
   back_to_detection: "Back to the detection",
   scope_device: "Whole device",
   scope_entity: "This entity",

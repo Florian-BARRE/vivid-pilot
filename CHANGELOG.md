@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **On a phone, touching a room, a kind or a label opens its page**: on a narrow screen the page opened under the tree, almost off the screen, as if nothing had happened. The tree now shows first and the page takes its place, with **Back to the tree** to return; the Tree tab returns to it too. Nothing changes on a wide screen.
+
 ## 0.7.0 — 2026-12-24
 
 - **Label groups**: put a Home Assistant label on devices, whatever their room, and Vivid Pilot turns it into a group. First use: the phones. One label gives one notification for all of them, *Someone home*, *Everyone home* and the lowest battery; adding a phone is putting the label on it.
