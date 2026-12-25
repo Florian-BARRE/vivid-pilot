@@ -2,20 +2,23 @@
 // VividPilotPanel: the sidebar panel shell. It subscribes to the payload,
 // builds the shared PanelModel on every update, and routes between the tabs
 // (tree — list or graph —, memory, utilities) and the
-// two sheets (entity editor, memory settings).
+// two sheets (entity editor, memory settings). On a narrow screen the tree
+// tab shows one pane at a time (NarrowPane): the tree, then the picked page.
 
-import { LitElement, css, html, nothing, type PropertyValues } from "lit";
+import { LitElement, html, nothing, type PropertyValues } from "lit";
 import { keyed } from "lit/directives/keyed.js";
 
 import { PilotApi } from "../api/pilot-api";
 import { setLanguage, t, type StringKey } from "../i18n";
-import { renderIcon } from "../theme/icon";
+import { CHEVRON_ICON, renderIcon } from "../theme/icon";
 import { sharedStyles, themeTokens } from "../theme/styles";
 import { UI_ICONS } from "../theme/ui-icons";
 import { LiveAggregator } from "../tree/live-aggregator";
 import { PanelModel } from "../tree/panel-model";
 import type { PilotPayload } from "../tree/types";
 import type { HomeAssistant } from "../types/home-assistant";
+import { NarrowPane } from "./narrow-pane";
+import { panelStyles } from "./vivid-pilot-panel.styles";
 
 type Tab = "tree" | "memory" | "utilities";
 const TABS: Array<[Tab, StringKey, string]> = [
@@ -53,6 +56,7 @@ export class VividPilotPanel extends LitElement {
   error = "";
   toast = "";
   private toastTimer?: number;
+  private readonly pane = new NarrowPane(this);
 
   private aggregator?: LiveAggregator;
   private api?: PilotApi;
@@ -97,7 +101,29 @@ export class VividPilotPanel extends LitElement {
   private onSelect = (event: CustomEvent<string>) => {
     this.selected = event.detail;
     this.tab = "tree";
+    this.pane.showDetail();
+    void this.updateComplete.then(() => this.revealPane());
   };
+  private onTab(tab: Tab): void {
+    this.tab = tab;
+    // The tree tab is also the way back to the tree on a narrow screen.
+    if (tab === "tree") this.pane.showTree();
+  }
+  private onBack = () => {
+    this.pane.showTree();
+    void this.updateComplete.then(() => this.revealPane());
+  };
+  /** On a narrow screen one pane replaced the other: start at its top, focus in it. */
+  private revealPane(): void {
+    const detail = this.pane.current === "detail";
+    const shown = this.renderRoot.querySelector<HTMLElement>(detail ? ".back" : "aside");
+    const other = this.renderRoot.querySelector<HTMLElement>(detail ? "aside" : "main");
+    // On a wide screen both panes show and nothing must move.
+    if (!shown || !other || other.offsetParent) return;
+    shown.focus({ preventScroll: true });
+    const layout = this.renderRoot.querySelector(".layout");
+    if (layout && layout.getBoundingClientRect().top < 0) layout.scrollIntoView();
+  }
   private onEdit = (event: CustomEvent<string>) => {
     this.editing = event.detail;
   };
@@ -128,7 +154,7 @@ export class VividPilotPanel extends LitElement {
                 type="button"
                 class="tab ${this.tab === id ? "active" : ""}"
                 aria-current=${this.tab === id ? "page" : "false"}
-                @click=${() => (this.tab = id)}
+                @click=${() => this.onTab(id)}
               >
                 ${renderIcon(icon, "currentColor", 17)}<span>${t(label)}</span>
               </button>`,
@@ -172,11 +198,13 @@ export class VividPilotPanel extends LitElement {
         @vp-close=${this.onClose}
         @vp-toast=${this.onToast}
       >
-        ${
-          this.tab === "tree"
-            ? this.renderTree(model)
-            : keyed(this.tab, html`<main class="full enter">${this.renderTab(model)}</main>`)
-        }
+        <div class="panes ${this.pane.current}">
+          ${
+            this.tab === "tree"
+              ? this.renderTree(model)
+              : keyed(this.tab, html`<main class="full enter">${this.renderTab(model)}</main>`)
+          }
+        </div>
         ${
           this.editing
             ? html`<vivid-pilot-leaf-editor
@@ -210,10 +238,13 @@ export class VividPilotPanel extends LitElement {
     return keyed(
       "list",
       html`
-        <aside class="enter">
+        <aside class="enter" tabindex="-1">
           <vivid-pilot-tree .model=${model} selected=${this.selected}></vivid-pilot-tree>
         </aside>
         <main>
+          <button type="button" class="back" @click=${this.onBack}>
+            ${renderIcon(CHEVRON_ICON, "currentColor", 16)}<span>${t("back_to_tree")}</span>
+          </button>
           ${
             this.selected === "labels"
               ? html`<vivid-pilot-labels-view .model=${model}></vivid-pilot-labels-view>`
@@ -236,123 +267,5 @@ export class VividPilotPanel extends LitElement {
     }
   }
 
-  static override styles = [
-    themeTokens,
-    sharedStyles,
-    css`
-      :host {
-        display: block;
-        min-height: 100vh;
-        background: var(--vp-bg);
-      }
-      header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px 16px;
-        padding: 10px 24px;
-        border-bottom: 1px solid var(--vp-divider);
-        background: var(--vp-card);
-      }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 18px;
-        font-weight: 600;
-        margin-right: 8px;
-      }
-      nav,
-      .modes {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px;
-      }
-      .modes {
-        margin-left: auto;
-        padding: 4px;
-        border-radius: 999px;
-        background: var(--vp-raised);
-      }
-      .tab,
-      .modes button {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        min-height: 38px;
-        padding: 0 14px 0 12px;
-        border: 0;
-        border-radius: 999px;
-        background: transparent;
-        cursor: pointer;
-        color: var(--vp-muted);
-        transition:
-          background 0.15s ease,
-          color 0.15s ease;
-      }
-      .tab:hover,
-      .modes button:hover {
-        color: var(--vp-text);
-      }
-      .modes button.on {
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-      }
-      @media (max-width: 720px) {
-        .tab span,
-        .modes span {
-          display: none;
-        }
-        .tab,
-        .modes button {
-          padding: 0 11px;
-        }
-      }
-      .tab.active,
-      .modes button.on {
-        color: var(--vp-text);
-        font-weight: 700;
-        background: var(--vp-selected);
-      }
-      .modes button.on {
-        background: var(--vp-card);
-      }
-      .layout {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-        padding: 20px 24px;
-        max-width: 1440px;
-        margin: 0 auto;
-        box-sizing: border-box;
-      }
-      aside {
-        flex: 1 1 280px;
-        max-width: 360px;
-        min-width: 0;
-      }
-      main {
-        flex: 999 1 560px;
-        min-width: 0;
-      }
-      main.full {
-        flex: 1 1 100%;
-      }
-      .message {
-        padding: 24px;
-      }
-      .toast {
-        position: fixed;
-        z-index: 20;
-        left: 50%;
-        bottom: 24px;
-        transform: translateX(-50%);
-        max-width: min(560px, calc(100vw - 32px));
-        padding: 12px 16px;
-        border-radius: 12px;
-        background: var(--vp-text);
-        color: var(--vp-card);
-        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
-      }
-    `,
-  ];
+  static override styles = [themeTokens, sharedStyles, panelStyles];
 }

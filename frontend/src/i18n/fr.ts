@@ -91,6 +91,7 @@ export const fr: Record<StringKey, string> = {
   ignore: "Ignorer",
   chosen_by_hand: "Choisi à la main",
   detected_as: "Détecté : {reason}",
+  back_to_tree: "Retour à l'arbre",
   back_to_detection: "Revenir à la détection",
   scope_device: "Tout l'appareil",
   scope_entity: "Cette entité",
