@@ -9,7 +9,7 @@ from homeassistant.core import HomeAssistant, State
 
 from custom_components.vivid_pilot.entities.merged_light import MergedLight
 
-from .helpers import tick
+from .support import tick
 
 WLED_ON = {
     "supported_color_modes": ["rgb"],

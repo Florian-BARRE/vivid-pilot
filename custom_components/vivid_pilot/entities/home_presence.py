@@ -12,6 +12,7 @@ from homeassistant.components.binary_sensor import BinarySensorEntity
 from homeassistant.const import STATE_HOME
 
 from .aggregates import UNAVAILABLE, MembersMixin
+from .kinds import EntityKind
 
 
 class HomePresenceSensor(MembersMixin, BinarySensorEntity):
@@ -32,7 +33,7 @@ class HomePresenceSensor(MembersMixin, BinarySensorEntity):
     def is_on(self) -> bool | None:
         positions = self._positions()
         # One member settles the answer: someone home, or someone away.
-        any_home = self.spec.kind == "any_home"
+        any_home = self.spec.kind is EntityKind.ANY_HOME
         if positions["home" if any_home else "away"]:
             return any_home
         if positions["unknown"] or not self._member_ids:

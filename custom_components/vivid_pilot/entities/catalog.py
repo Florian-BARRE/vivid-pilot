@@ -13,6 +13,7 @@ from enum import StrEnum
 from ..nodes import NodeKey, NodeMembers
 from ..power import PowerModel
 from ..tree import Category, HomeTree, LabelNode
+from .kinds import EntityKind
 
 MEASURES: tuple[Category, ...] = (
     Category.TEMPERATURE,
@@ -56,7 +57,7 @@ class EntitySpec:
     """One entity to generate."""
 
     platform: str
-    kind: str
+    kind: EntityKind
     node: NodeKey
     unique_id: str
     object_id: str
@@ -103,7 +104,7 @@ class EntityCatalog:
                 if key.is_home
                 else ("room_state" if key.category is None else f"{key.category.value}_state")
             )
-            specs.append(self._spec("scene", "state", key, translation, device, "state"))
+            specs.append(self._spec("scene", EntityKind.STATE, key, translation, device, "state"))
 
         # Home level.
         home_key = NodeKey()
@@ -123,12 +124,12 @@ class EntityCatalog:
         for category, (platform, translation) in GROUPS.items():
             if category in present:
                 key = replace(base, category=category)
-                specs.append(self._spec(platform, "group", key, translation, device))
+                specs.append(self._spec(platform, EntityKind.GROUP, key, translation, device))
         # Openings and presence.
         for category, translation in OPENINGS.items():
             if category in present:
                 key = replace(base, category=category)
-                specs.append(self._spec("binary_sensor", "any", key, translation, device))
+                specs.append(self._spec("binary_sensor", EntityKind.ANY, key, translation, device))
         # Climate: mean, min and max of each measure.
         for category in MEASURES:
             if category in present:
@@ -136,7 +137,7 @@ class EntityCatalog:
         # Batteries: the lowest level.
         if Category.BATTERY in present:
             key = replace(base, category=Category.BATTERY)
-            specs.append(self._spec("sensor", "battery", key, "battery", device))
+            specs.append(self._spec("sensor", EntityKind.BATTERY, key, "battery", device))
         return specs
 
     def _label(self, label: LabelNode) -> list[EntitySpec]:
@@ -147,7 +148,7 @@ class EntityCatalog:
         specs: list[EntitySpec] = []
         if Category.NOTIFY in present:
             key = replace(base, category=Category.NOTIFY)
-            specs.append(self._spec("notify", "notify", key, "group_notify", device))
+            specs.append(self._spec("notify", EntityKind.NOTIFY, key, "group_notify", device))
         if Category.TRACKER in present:
             key = replace(base, category=Category.TRACKER)
             specs.extend(
@@ -155,14 +156,14 @@ class EntityCatalog:
                     self._spec("binary_sensor", kind, key, kind, device),
                     object_id=base.object_id(kind),
                 )
-                for kind in ("any_home", "all_home")
+                for kind in (EntityKind.ANY_HOME, EntityKind.ALL_HOME)
             )
         return specs + self._aggregates(base, present, device)
 
     @staticmethod
     def _spec(
         platform: str,
-        kind: str,
+        kind: EntityKind,
         key: NodeKey,
         translation_key: str,
         device: DeviceSpec,
@@ -186,9 +187,9 @@ class EntityCatalog:
                 key,
                 f"{category.value}_{stat}",
                 device,
-                None if stat == "mean" else stat,
+                None if stat is EntityKind.MEAN else stat,
             )
-            for stat in ("mean", "min", "max")
+            for stat in (EntityKind.MEAN, EntityKind.MIN, EntityKind.MAX)
         ]
 
     def _power(self, room_key: NodeKey, power: PowerModel, device: DeviceSpec) -> list[EntitySpec]:
@@ -205,7 +206,7 @@ class EntityCatalog:
                 specs.append(
                     EntitySpec(
                         platform="sensor",
-                        kind="strip_power",
+                        kind=EntityKind.STRIP_POWER,
                         node=room_key,
                         unique_id=f"strip__{source.leaf_id}__power",
                         object_id=f"vivid_pilot_{leaf_object}_power",
@@ -220,7 +221,7 @@ class EntityCatalog:
         """A node's power sensor and the energy sensor integrating it."""
         return [
             self._spec("sensor", kind, key, f"{prefix}{kind}", device, kind)
-            for kind in ("power", "energy")
+            for kind in (EntityKind.POWER, EntityKind.ENERGY)
         ]
 
     @staticmethod

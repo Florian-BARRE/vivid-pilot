@@ -1,5 +1,5 @@
 # ====== Code Summary ======
-# Test helpers shared by the test modules: move the clock forward.
+# tick: move Home Assistant's clock forward and let it settle (shared by the tests).
 
 from __future__ import annotations
 

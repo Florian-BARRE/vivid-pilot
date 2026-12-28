@@ -15,6 +15,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .base import PilotContext, PilotEntity
 from .catalog import EntitySpec
+from .kinds import EntityKind
 from .label_devices import LabelDevices
 
 _LOGGER = logging.getLogger(__name__)
@@ -29,7 +30,7 @@ class EntitySync:
         self,
         hass: HomeAssistant,
         context: PilotContext,
-        factories: dict[tuple[str, str], EntityFactory],
+        factories: dict[tuple[str, EntityKind], EntityFactory],
     ) -> None:
         self._hass = hass
         self._context = context

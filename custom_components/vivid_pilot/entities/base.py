@@ -77,7 +77,7 @@ class PilotEntity(Entity):
         """The card contract, then the entity's own attributes."""
         return {
             **self._place(),
-            "vivid_pilot_kind": self._spec.kind,
+            "vivid_pilot_kind": self._spec.kind.value,
             **self._attributes(),
         }
 
