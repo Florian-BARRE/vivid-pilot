@@ -9,7 +9,7 @@ import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 
-from .support import tick
+from ..support import tick
 
 
 async def test_illuminance_and_battery(hass: HomeAssistant, home, loaded) -> None:

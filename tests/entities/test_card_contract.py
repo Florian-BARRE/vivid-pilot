@@ -2,9 +2,10 @@
 # Tests of the card contract: what Vivid Cards reads from the generated
 # entities (docs/reference/entities.md). Every entity names its node and its
 # kind, each kind carries the attributes cards use, and the public values of
-# EntityKind are locked: a renamed or removed kind fails here before it breaks
-# a card. The cards' own copy of the list is `PilotKind`, in
-# src/core/pilot/pilot-index.ts of the vivid-cards repository.
+# EntityKind and of the categories are locked: a renamed or removed one fails
+# here before it breaks a card. The cards' own copy of both lists is in the
+# vivid-cards repository (tests/support/fixtures/pilot-contract.ts, compared
+# there with src/core/pilot/).
 
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ from homeassistant.helpers import entity_registry as er
 
 from custom_components.vivid_pilot.entities import FACTORIES, EntityKind
 from custom_components.vivid_pilot.nodes import NodeKey
+from custom_components.vivid_pilot.tree import CATEGORY_ORDER, LABEL_ONLY, Category
 
 from ..support import tick
 
@@ -35,6 +37,27 @@ ROOM_KINDS = {
     "strip_power",
 }
 LABEL_KINDS = {"notify", "any_home", "all_home"}
+
+# The published categories of a room or of the home, in the order cards list
+# them; the same rule holds: add freely, never rename or remove.
+ROOM_CATEGORIES = [
+    "light",
+    "led",
+    "switch",
+    "door",
+    "window",
+    "presence",
+    "temperature",
+    "humidity",
+    "pressure",
+    "co2",
+    "illuminance",
+    "battery",
+    "power",
+]
+# Categories only a label group has, and the one that leaves the tree.
+LABEL_CATEGORIES = {"notify", "tracker"}
+OUT_OF_TREE = {"ignored"}
 
 # Attributes cards read, per kind, beside the node and the kind.
 ATTRIBUTES: dict[str, set[str]] = {
@@ -58,6 +81,15 @@ def _generated(hass: HomeAssistant) -> list[State]:
 def test_the_published_kinds_are_locked() -> None:
     """The values of EntityKind are exactly the published ones."""
     assert {kind.value for kind in EntityKind} == ROOM_KINDS | LABEL_KINDS
+
+
+def test_the_published_categories_are_locked() -> None:
+    """The categories of a node key are exactly the published ones."""
+    assert [category.value for category in CATEGORY_ORDER] == ROOM_CATEGORIES
+    assert {category.value for category in LABEL_ONLY} == LABEL_CATEGORIES
+    assert {category.value for category in Category} == (
+        set(ROOM_CATEGORIES) | LABEL_CATEGORIES | OUT_OF_TREE
+    )
 
 
 def test_every_kind_has_an_entity_class_and_is_documented() -> None:

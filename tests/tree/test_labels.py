@@ -17,7 +17,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from custom_components.vivid_pilot.const import DOMAIN
 from custom_components.vivid_pilot.nodes import NodeKey
 
-from .support import tick
+from ..support import tick
 
 ANY_HOME = "binary_sensor.vivid_pilot_label_phones_any_home"
 ALL_HOME = "binary_sensor.vivid_pilot_label_phones_all_home"
