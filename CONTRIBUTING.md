@@ -16,7 +16,7 @@ cd frontend && npm ci         # the panel
 | ------------------------------- | ----------------------------------------------------------- |
 | `custom_components/vivid_pilot/` | The integration (what the Marketplace installs)            |
 | `frontend/`                     | The sidebar panel (Lit + TypeScript + Vite)                 |
-| `tests/`                        | pytest with `pytest-homeassistant-custom-component`         |
+| `tests/`                        | pytest with `pytest-homeassistant-custom-component`; `tests/structure/` guards the rules of AGENTS.md |
 | `docs/`                         | The documentation; `docs/design/` makes its pictures        |
 
 ## Before a pull request

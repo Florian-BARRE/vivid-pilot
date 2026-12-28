@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **The panel's commands are for administrators only**, like the panel itself. A signed-in user who is not an administrator could call them directly and move a device to another room, change a setting or forget a memory; such a call is now refused. Nothing changes for an administrator, for the entities, the services or Vivid Cards.
+- A release is published only when every check passes.
+
 ## 0.7.1 — 2026-12-25
 
 - **On a phone, touching a room, a kind or a label opens its page**: on a narrow screen the page opened under the tree, almost off the screen, as if nothing had happened. The tree now shows first and the page takes its place, with **Back to the tree** to return; the Tree tab returns to it too. Nothing changes on a wide screen.

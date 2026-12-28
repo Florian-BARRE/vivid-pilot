@@ -20,10 +20,26 @@ Vivid Pilot scans the Home Assistant registries, groups devices by room (HA area
 ## Building blocks
 
 - One config entry (`single_config_entry`); the config flow only confirms.
-- Sidebar panel (admin only): a Lit web component registered with `panel_custom`, served from `custom_components/vivid_pilot/frontend`, talking to the integration through websocket commands (`vivid_pilot/…`). One tab per module.
+- Sidebar panel (admin only): a Lit web component registered with `panel_custom`, served from `custom_components/vivid_pilot/frontend`, talking to the integration through websocket commands (`vivid_pilot/…`). The commands are for administrators too: any other user gets `unauthorized`. One tab per module.
 - `PilotStore` (`helpers.storage.Store`, `.storage/vivid_pilot`): overrides, settings and room memories.
 - `PilotRuntime`: composition root; builds and starts every module.
 - Tree engine: a `PilotTree` recomputes all → rooms and labels → categories → entities from the registries and the overrides, then adds or removes generated entities.
+
+## Layers
+
+Each sub-package imports only the ones below it, always through their facade (`__init__.py`); `runtime.py` alone assembles them. `tests/structure/imports/test_layers.py` holds the same table and fails on any other import.
+
+| Sub-package | May import |
+|---|---|
+| `tree`, `storage`, `panel`, `messaging` | none |
+| `nodes` | `tree` |
+| `power` | `nodes`, `tree` |
+| `memory` | `nodes`, `storage` |
+| `control` | `memory`, `nodes`, `tree` |
+| `entities` | `control`, `memory`, `messaging`, `nodes`, `power`, `tree` |
+| `api` | `entities`, `messaging`, `nodes`, `tree` (and the runtime, for typing only) |
+
+`const.py` and `language.py` are shared by all.
 
 ## Tree model
 
@@ -92,7 +108,7 @@ Entity ids use the `vivid_pilot_` prefix (HA forbids hyphens in entity ids): `vi
 
 - Each room has a virtual device "Room · <name>" placed in its area; its generated entities belong to it. `all` entities belong to a "Home" device without area.
 - Stable `unique_id`s: `<area_id>__<category>__<kind>` (`all` for the top), and a `translation_key` per kind.
-- **Card contract** (0.5.0): every generated entity's state carries `vivid_pilot_node` (`all`, `salon`, `salon__light`, `all__battery`…) and `vivid_pilot_kind` (`group`, `state`, `mean`, `min`, `max`, `any`, `power`, `energy`, `battery`, `strip_power`). Vivid Cards finds Pilot entities from these two attributes only — never from names or entity ids, so renaming never breaks a card. Groups, aggregates and scenes also list their members in `entity_id`.
+- **Card contract** (0.5.0): every generated entity's state carries `vivid_pilot_node` (`all`, `salon`, `salon__light`, `all__battery`…) and `vivid_pilot_kind` (`group`, `state`, `mean`, `min`, `max`, `any`, `power`, `energy`, `battery`, `strip_power`). Vivid Cards finds Pilot entities from these two attributes only — never from names or entity ids, so renaming never breaks a card. Groups, aggregates and scenes also list their members in `entity_id`. The kinds are the values of `EntityKind` (`entities/kinds.py`); `tests/entities/test_card_contract.py` locks them and the attributes of each kind, and Vivid Cards keeps its own copy of the list (`PilotKind`). A kind or an attribute can be added; renaming or removing one is a breaking change for released cards.
 - **Card contract for labels**: `vivid_pilot_label` (label id), `vivid_pilot_category` and `vivid_pilot_kind` (`notify`, `any_home`, `all_home`, or a kind above), and no `vivid_pilot_node`: cards take any node they do not know for a room, so released cards ignore labels and future ones read these attributes.
 - Climate min / max / mean are three separate sensors on purpose: only an entity's state gets long-term statistics, history graphs and the 7-day / 30-day charts Vivid Cards reads; attributes would be lost after the recorder purge. Min / max over time is not a separate entity: the long-term statistics of each sensor already keep the hourly min / mean / max.
 
