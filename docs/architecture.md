@@ -130,7 +130,7 @@ Entity ids use the `vivid_pilot_` prefix (HA forbids hyphens in entity ids): `vi
   The group (what turning the node on / off commands) and the memory (what is restored) are separate lists, so a night light can be switched off with the room without being restored.
 - **Updated continuously**: any state or attribute change of a member, debounced per node (2 s default), stores the state of the node's memory members — only when at least one is on and none is unavailable, never during a turn-off. Each node follows the rule independently: turning the LEDs off while the lamps stay on updates `salon_state` to "lamps on, LEDs off" while `salon_led_state` keeps the last LED colours.
 - Persisted in the store (survives restarts, unlike `scene.create`); restored through `helpers.state.async_reproduce_state`.
-- Configurable fallback when empty; services `vivid_pilot.save` / `restore` / `forget` targeting a node.
+- Configurable fallback when empty; services `vivid_pilot.save` / `restore` / `forget` targeting a node (`forget` is for administrators; a call without a user, such as an automation, passes).
 
 ## Panel
 

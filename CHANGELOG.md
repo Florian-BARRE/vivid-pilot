@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - **The panel's commands are for administrators only**, like the panel itself. A signed-in user who is not an administrator could call them directly and move a device to another room, change a setting or forget a memory; such a call is now refused. Nothing changes for an administrator, for the entities, the services or Vivid Cards.
+- **Erasing a lighting memory is for administrators only** (`vivid_pilot.forget`). A signed-in user who is not an administrator is refused; saving and restoring stay open to everyone, and automations and scripts keep working. Vivid Cards never erases a memory, so nothing changes for the cards.
 
 ### Internal
 

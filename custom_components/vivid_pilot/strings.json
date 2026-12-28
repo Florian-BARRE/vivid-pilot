@@ -169,7 +169,7 @@
     },
     "forget": {
       "name": "Forget memory",
-      "description": "Delete the stored state of a node.",
+      "description": "Delete the stored state of a node. Administrators only; automations can call it.",
       "fields": {
         "node": {
           "name": "Node",

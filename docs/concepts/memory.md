@@ -92,10 +92,11 @@ wait before saving.
 | ---------------------- | --------------------------------------- |
 | `vivid_pilot.save`     | saves the node now (if something is on) |
 | `vivid_pilot.restore`  | restores the node's memory              |
-| `vivid_pilot.forget`   | erases it                               |
+| `vivid_pilot.forget`   | erases it (administrators only)         |
 
 Each takes a `node`: `all`, a room (`salon`), or a kind of a room
-(`salon__led`, `salon__light`, `salon__switch`).
+(`salon__led`, `salon__light`, `salon__switch`). Every user can save and
+restore; only an administrator can erase, and automations always can.
 
 ```yaml
 action: vivid_pilot.restore
