@@ -1,62 +1,67 @@
-# AGENTS.md — conventions of the Vivid Pilot repository
+# Vivid Pilot
 
-Read this before changing anything. The design lives in `docs/architecture.md`.
+Home Assistant integration, shipped through HACS: it sorts the home by room and by kind and builds the groups,
+aggregates, power and lighting memories that [Vivid Cards](https://github.com/Florian-BARRE/vivid-cards) shows.
+Run, test and install: [`README.md`](README.md).
 
-## Layout
+<!-- ai-dev-kit:begin public - common block, public variant (no workplace reference), written by kit project check --fix --public from the kit's template; change the template, never this copy -->
+## How work is done here
 
-| Path | Role |
-|---|---|
-| `custom_components/vivid_pilot/` | The integration (what HACS installs) |
-| `├── __init__.py` | Thin entry point: builds and starts `PilotRuntime` |
-| `├── runtime.py` | Composition root: builds every object with injected settings |
-| `├── const.py` | Constants only |
-| `├── config_flow.py` | One confirmation step; settings live in the panel |
-| `├── storage/` | `PilotStore` — the only persistence point (`.storage/vivid_pilot`) |
-| `├── panel/` | `PanelRegistrar` — serves the bundle, adds the sidebar panel |
-| `├── api/` | `PilotWebsocketApi` — commands called by the panel, administrators only |
-| `├── tree/` | Categories, `CategoryDetector`, `TreeBuilder`, live `PilotTree` (all → room → category → entities), `LabelBuilder` (label groups) |
-| `├── nodes/` | `NodeKey` (all / room / label / category), `NodeSettings`, `NodeMembers` (group and memory members) |
-| `├── power/` | `PowerModel`: measured, WLED and nominal sources, no double counting |
-| `├── memory/` | `MemoryEngine`: per-node debounced capture, persistence, restore |
-| `├── control/` | `GroupController`: turn a node on (restore) / off |
-| `├── messaging/` | `GroupMessenger`: one message to every member of a label group; the only code that knows the mobile app |
-| `├── entities/` | `EntityCatalog` (what to generate), `EntityKind` (the kinds, public), `EntitySync`, entity classes; platform files (`light.py`…) only register |
-| `├── frontend/` | Built panel bundle (generated, not committed) |
-| `frontend/` | Panel sources (Lit + TypeScript + Vite) |
-| `tests/` | pytest with `pytest-homeassistant-custom-component`; `support/` shared test code, `structure/` guards, new tests at the path of what they test (`tests/api/…`) |
-| `scripts/` | Release helpers (`check_versions.py`) |
-| `docs/` | Architecture and module documentation |
+- **Memory, always**: before any work, load `workspace`, `workspace-tree` (where the subject belongs) and `brain-memory`, read the directives and recall this project's tag (given by the lead's
+  spec, never written in this public repository).
+  A worker retains nothing and reports what lasts to its lead; alone with the owner, retain it.
+- **Writing code**: load `code-cycle` (Developer part) and `coding-standards`.
+- **Reviewing a merge request**: load `code-cycle` (Reviewer part) and `coding-standards`.
+- **Results and questions** go to whoever gave you the task.
+- The project's own rules follow below: they add to the skills, they never repeat them.
+<!-- ai-dev-kit:end -->
 
-New modules (rooms, memory, utilities) each get their own sub-package under `custom_components/vivid_pilot/` with a facade `__init__.py` (`__all__`), are built in `runtime.py`, and declare what they may import in `tests/structure/imports/test_layers.py` and in the layers of `docs/architecture.md`.
+## Checks
 
-## Rules
+- Fast (before every push): `uv run ruff check . && uv run ruff format --check . && uv run pytest` (lint, format,
+  every test with the structure guards; under a minute) and `uv run python scripts/check_versions.py`.
+- Full (before a merge, when the panel changed too):
+  `cd frontend && npm run lint && npm run format:check && npm test && npm run build`. CI runs both.
+- The structure guards alone: `uv run pytest tests/structure`. An exemption is one named line in the guard.
 
-- **Code, comments and identifiers in English.** User-facing texts go through translations (`strings.json`, `translations/fr.json`, `translations/en.json`; French first for the panel).
-- **Rooms come from area membership, never from entity ids or names.** Label groups come from Home Assistant labels; they never feed the home's totals, and only the notification, position and battery of a phone are read. Roles come from the registries (platform, device class, supported features). Generated entities follow the tree (all → room → category, see `docs/architecture.md`), use the `vivid_pilot_` entity id prefix, belong to a per-room virtual device placed in the area, and have stable `unique_id`s (`<area_id>__<category>__<kind>`) and a `translation_key` per kind.
-- Every file starts with a `====== Code Summary ======` header, 400 lines max, one main class per file, settings injected through constructors (only `runtime.py` assembles them).
-- Logs narrate `START <operation> (key=value)` / `END …`, no secrets.
-- **The card contract is public.** Vivid Cards reads `vivid_pilot_node`, `vivid_pilot_kind` (`EntityKind`) and the attributes of `docs/reference/entities.md`. Add a kind or an attribute freely; renaming or removing one breaks released cards: say so in the PR and the CHANGELOG, and change `PilotKind` in vivid-cards with it.
-- **Websocket commands are for administrators** (`require_admin`), like the panel; a new command is added to `tests/api/test_websocket.py`.
-- **Rules a tool can check are tests** (`tests/structure/`): size, header, names, layers and facades, categories shared with the panel, translation keys. A guard is satisfied by its intent, never worked around; an exemption is one named line in the guard.
-- **Version source of truth: `manifest.json`.** `pyproject.toml` and `frontend/package.json` must match (`scripts/check_versions.py`, enforced in CI).
+## Commands
 
-## Tooling choices (deviations from the default stack, on purpose)
+A new worktree has no dependency installed and nothing running. A worker runs these only when its task needs them,
+and removes what it installed before it reports:
 
-- **Logging uses the standard `logging` module**, not loggerplusplus: Home Assistant integrations must log through `logging.getLogger(__name__)` so users control levels from `configuration.yaml`, and an integration should not ship extra runtime requirements.
-- **No configplusplus**: an integration has no environment or config files of its own; settings come from the config entry and the store.
-- uv is used for the dev tooling only (`uv sync --locked`, `uv run …`); the integration itself has no Python requirements.
+- Prepare (install dependencies): `uv sync --locked`, and `cd frontend && npm ci` for the panel.
+- Nothing to start or stop: the tests bring their own Home Assistant. Never touch a real instance.
 
-## Checks before a commit
+## Rules of this project
 
-```bash
-uv run ruff check . && uv run ruff format --check .
-uv run python scripts/check_versions.py
-uv run pytest
-cd frontend && npm run lint && npm run format:check && npm test && npm run build
-```
-
-## Git and releases
-
-- Authorship: commits and PRs show only **Florian Barre** (`94544310+Florian-BARRE@users.noreply.github.com`), `commit.gpgsign false`. No Claude co-author trailer, session link or "Generated with" line.
+- Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before changing the code: the layout, where a module and its tests go.
+- Code, comments, identifiers and commit messages in English ([Conventional Commits](https://www.conventionalcommits.org/));
+  every text shown to the user goes through translations (`strings.json`, `translations/`, the panel's `i18n/`),
+  in English and in French.
+- Rooms come from area membership, never from entity ids or names; label groups come from Home Assistant labels
+  and never feed the home's totals; only the notification, position and battery of a phone are read. Roles come
+  from the registries (platform, device class, supported features).
+- Generated entities follow the tree of [`docs/architecture.md`](docs/architecture.md), use the `vivid_pilot_`
+  prefix, belong to a virtual device per room, and keep stable `unique_id`s (`<area_id>__<category>__<kind>`).
+- The card contract is public: Vivid Cards reads `vivid_pilot_node`, `vivid_pilot_kind` (`EntityKind`) and the
+  attributes of `docs/reference/entities.md`. Adding is free; renaming or removing a kind, a category or an
+  attribute means changing Vivid Cards too: say so in the pull request and the changelog.
+- Websocket commands are for administrators (`require_admin`), like the panel; a new command is added to
+  `tests/api/test_websocket.py`.
+- Imports go down the layers of `docs/architecture.md`, through facades; only `runtime.py` assembles, settings
+  are injected through constructors. Logs narrate `START <operation> (key=value)` / `END …`, no secrets.
+- Tooling, on purpose: the standard `logging` module (users set levels in `configuration.yaml`) and no extra
+  runtime requirement; uv is for the dev tools only.
+- This repository is public: no personal data (names, real device or entity ids, addresses, positions, tokens)
+  in code, demo data, tests or documentation: examples are made up.
+- Authorship: commits and PRs show only **Florian Barre** (`94544310+Florian-BARRE@users.noreply.github.com`),
+  `commit.gpgsign false`. No Claude co-author trailer, session link or "Generated with" line.
 - Work on `feature/…` branches; merge to `main` only after Flo has validated the real rendering.
-- Releasing = bump the version in the three files + a CHANGELOG entry, merged on `main`. `auto-release.yml` then runs the checks, builds the panel, zips the integration folder and publishes `vX.Y.Z`; nothing is published when a check fails. Actions are pinned to a commit.
+- The version lives in `manifest.json`; `pyproject.toml` and `frontend/package.json` match it. On `main`, a new
+  version with its `CHANGELOG.md` entry publishes a release (`auto-release.yml`): change it only with the owner's
+  agreement. A change of a workflow in `.github/` is the owner's to merge.
+
+## Documents
+
+[`docs/README.md`](docs/README.md) is the index: the concepts, the guides, the reference of entities, the
+[architecture](docs/architecture.md). The changelog is [`CHANGELOG.md`](CHANGELOG.md).
