@@ -16,6 +16,7 @@ from homeassistant.const import UnitOfPower
 
 from ..tree import Category
 from .base import PilotEntity
+from .kinds import EntityKind
 
 BINARY_CLASSES = {
     Category.DOOR: BinarySensorDeviceClass.DOOR,
@@ -96,17 +97,17 @@ class ClimateSensor(MembersMixin, SensorEntity):
         if not values:
             return None
         numbers = [value for value, _, _ in values]
-        if self.spec.kind == "min":
+        if self.spec.kind is EntityKind.MIN:
             return min(numbers)
-        if self.spec.kind == "max":
+        if self.spec.kind is EntityKind.MAX:
             return max(numbers)
         return round(sum(numbers) / len(numbers), 2)
 
     def _attributes(self) -> dict[str, Any]:
         values = self._values()
-        if not values or self.spec.kind == "mean":
+        if not values or self.spec.kind is EntityKind.MEAN:
             return {"entity_id": self._member_ids}
-        pick = min if self.spec.kind == "min" else max
+        pick = min if self.spec.kind is EntityKind.MIN else max
         return {"entity_id": self._member_ids, "source": pick(values)[1]}
 
 

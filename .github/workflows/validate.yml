@@ -1,6 +1,7 @@
 # ====== Code Summary ======
 # Home Assistant and HACS validation of the integration (manifest, structure,
 # HACS metadata), on pushes, pull requests and once a day.
+# Actions are pinned to a commit; the comment names the branch and the day.
 
 name: validate
 
@@ -18,12 +19,12 @@ jobs:
   hassfest:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: home-assistant/actions/hassfest@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: home-assistant/actions/hassfest@9e9565e68f5a70d874202871f4c4064d23814235 # master, 2026-12-28
 
   hacs:
     runs-on: ubuntu-latest
     steps:
-      - uses: hacs/action@main
+      - uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa # main, 2026-12-28
         with:
           category: integration

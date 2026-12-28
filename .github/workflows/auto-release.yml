@@ -1,7 +1,12 @@
 # ====== Code Summary ======
 # Automatic release: when main carries a manifest version that has no tag yet,
-# build the panel, zip the integration folder (HACS zip_release) and publish
-# the release vX.Y.Z with the matching CHANGELOG entry as notes.
+# run the quality gate (check.yml), then build the panel, zip the integration
+# folder (HACS zip_release) and publish the release vX.Y.Z with the matching
+# CHANGELOG entry as notes. Nothing is published when the gate fails or when
+# the CHANGELOG has no entry for the version. A semver pre-release version
+# (0.8.0-beta.1) becomes a GitHub pre-release: HACS shows it only with "Show
+# beta versions". One release runs at a time.
+# Actions are pinned to a commit; the comment names the version.
 
 name: auto-release
 
@@ -10,13 +15,23 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: auto-release
+  cancel-in-progress: false
 
 jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
   release:
+    needs: check
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -26,14 +41,16 @@ jobs:
 
       - name: Skip if already released
         id: tag
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
         run: |
-          if git rev-parse "v${{ steps.version.outputs.value }}" >/dev/null 2>&1; then
+          if git rev-parse "v$VERSION" >/dev/null 2>&1; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.tag.outputs.exists == 'false'
         with:
           node-version: 22
@@ -52,15 +69,26 @@ jobs:
 
       - name: Release notes
         if: steps.tag.outputs.exists == 'false'
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
         run: |
-          awk -v v="## ${{ steps.version.outputs.value }}" \
+          awk -v v="## [$VERSION]" \
             '$0 ~ "^## " { if (found) exit; if (index($0, v) == 1) found=1; next } found' \
             CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "CHANGELOG.md has no entry for $VERSION" >&2
+            exit 1
+          fi
 
       - name: Publish
         if: steps.tag.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.value }}
         run: |
-          gh release create "v${{ steps.version.outputs.value }}" vivid_pilot.zip \
-            --title "v${{ steps.version.outputs.value }}" --notes-file notes.md
+          prerelease=()
+          if [[ "$VERSION" == *-* ]]; then prerelease=(--prerelease); fi
+          gh release create "v$VERSION" vivid_pilot.zip \
+            --target "$GITHUB_SHA" \
+            --title "v$VERSION" --notes-file notes.md \
+            "${prerelease[@]}"

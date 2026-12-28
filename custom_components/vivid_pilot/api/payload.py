@@ -14,6 +14,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
 from ..const import DEFAULT_BATTERY_LOW
+from ..entities import EntityKind
 
 if TYPE_CHECKING:
     from ..runtime import PilotRuntime
@@ -40,10 +41,10 @@ class PayloadBuilder:
             entity_id = registry.async_get_entity_id(spec.platform, self._domain, spec.unique_id)
             if entity_id is None:
                 continue
-            if spec.kind == "strip_power" and spec.source:
+            if spec.kind is EntityKind.STRIP_POWER and spec.source:
                 strips[spec.source] = entity_id
             else:
-                entities[str(spec.node)][f"{spec.platform}:{spec.kind}"] = entity_id
+                entities[str(spec.node)][f"{spec.platform}:{spec.kind.value}"] = entity_id
 
         # 2. Settings and memory of every memory-capable node.
         nodes = {

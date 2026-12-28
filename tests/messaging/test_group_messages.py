@@ -18,7 +18,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import label_registry as lr
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from .helpers import tick
+from ..support import tick
 
 PHONES = "notify.vivid_pilot_label_phones_notify"
 FAMILY = "notify.vivid_pilot_label_family_notify"

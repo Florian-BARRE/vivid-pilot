@@ -71,10 +71,14 @@ And, by kind:
 | ---------------------- | -------------- | ---------------------------------------- |
 | `vivid_pilot.save`     | `node`         | saves the node's lighting now, if something is on |
 | `vivid_pilot.restore`  | `node`         | restores the node's memory               |
-| `vivid_pilot.forget`   | `node`         | erases the node's memory                 |
+| `vivid_pilot.forget`   | `node`         | erases the node's memory (administrators only) |
 
 `node` is `all`, a room (`salon`) or a kind of a room (`salon__light`,
 `salon__led`, `salon__switch`). See [lighting memory](../concepts/memory.md).
+
+Saving and restoring are open to every user. Erasing is for administrators: a
+user who is not one is refused, while an automation or a script (a call
+without a user) always passes.
 
 ### `vivid_pilot.notify`
 

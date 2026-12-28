@@ -17,7 +17,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from custom_components.vivid_pilot.const import DOMAIN
 from custom_components.vivid_pilot.nodes import NodeKey
 
-from .helpers import tick
+from ..support import tick
 
 ANY_HOME = "binary_sensor.vivid_pilot_label_phones_any_home"
 ALL_HOME = "binary_sensor.vivid_pilot_label_phones_all_home"
@@ -211,6 +211,20 @@ async def test_card_contract(hass: HomeAssistant, phones: Phones) -> None:
     assert attributes["vivid_pilot_label"] == "phones"
     assert attributes["vivid_pilot_category"] == "battery"
     assert attributes["vivid_pilot_kind"] == "battery"
+    # The kinds only a label has, each under its category.
+    for entity_id, category, kind in (
+        (NOTIFY, "notify", "notify"),
+        (ANY_HOME, "tracker", "any_home"),
+        (ALL_HOME, "tracker", "all_home"),
+    ):
+        attributes = hass.states.get(entity_id).attributes
+        assert "vivid_pilot_node" not in attributes
+        assert (attributes["vivid_pilot_label"], attributes["vivid_pilot_category"]) == (
+            "phones",
+            category,
+        )
+        assert attributes["vivid_pilot_kind"] == kind
+        assert "entity_id" in attributes
 
 
 async def test_labels_stay_out_of_the_home(hass: HomeAssistant, phones: Phones, loaded) -> None:

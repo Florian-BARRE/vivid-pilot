@@ -17,6 +17,7 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_registry as er
 
+from ..entities import EntityKind
 from ..messaging import Message, MessageOptions
 from ..nodes import NodeKey
 
@@ -95,6 +96,6 @@ class NotifyService:
         entry = er.async_get(self._hass).async_get(entity_id)
         if entry is not None and entry.platform == self._domain:
             for spec in self._runtime.specs:
-                if spec.kind == "notify" and spec.unique_id == entry.unique_id:
+                if spec.kind is EntityKind.NOTIFY and spec.unique_id == entry.unique_id:
                     return spec.node
         return None

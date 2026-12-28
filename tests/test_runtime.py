@@ -17,7 +17,7 @@ from pytest_homeassistant_custom_component.common import (
 
 from custom_components.vivid_pilot.nodes import NodeKey
 
-from .helpers import tick as _tick
+from .support import tick as _tick
 
 
 async def test_generated_entities(hass: HomeAssistant, home, loaded) -> None:

@@ -169,7 +169,7 @@
     },
     "forget": {
       "name": "Oublier",
-      "description": "Efface l'état mémorisé d'un nœud.",
+      "description": "Efface l'état mémorisé d'un nœud. Réservé aux administrateurs ; les automatisations peuvent l'appeler.",
       "fields": {
         "node": {
           "name": "Nœud",
