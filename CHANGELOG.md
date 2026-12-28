@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-28
+
 ### Changed
 
 - **The panel's commands are for administrators only**, like the panel itself. A signed-in user who is not an administrator could call them directly and move a device to another room, change a setting or forget a memory; such a call is now refused. Nothing changes for an administrator, for the entities, the services or Vivid Cards.
@@ -143,7 +145,8 @@ All notable changes to this project are documented here. The format follows
 - Tooling: uv, ruff, pytest (pytest-homeassistant-custom-component), Vite + TypeScript + ESLint + Prettier for the panel.
 - CI: checks, hassfest + HACS validation, automatic release with a HACS zip.
 
-[Unreleased]: https://github.com/Florian-BARRE/vivid-pilot/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/Florian-BARRE/vivid-pilot/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/Florian-BARRE/vivid-pilot/releases/tag/v0.7.2
 [0.7.1]: https://github.com/Florian-BARRE/vivid-pilot/releases/tag/v0.7.1
 [0.7.0]: https://github.com/Florian-BARRE/vivid-pilot/releases/tag/v0.7.0
 [0.6.2]: https://github.com/Florian-BARRE/vivid-pilot/releases/tag/v0.6.2
