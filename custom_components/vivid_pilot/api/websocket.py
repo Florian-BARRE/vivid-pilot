@@ -10,6 +10,8 @@
 #   settings/update
 # Every change is written to the store, then the runtime rebuilds what
 # depends on it and the panel receives the new payload.
+# Every command is for administrators only, like the panel itself: a command
+# can move a device to another room or forget a memory.
 
 from __future__ import annotations
 
@@ -118,7 +120,7 @@ class PilotWebsocketApi:
             websocket_api.async_register_command(
                 self._hass,
                 command_type,
-                self._wrap(handler),
+                websocket_api.require_admin(self._wrap(handler)),
                 websocket_api.BASE_COMMAND_MESSAGE_SCHEMA.extend(
                     {vol.Required("type"): command_type, **schema}
                 ),
@@ -126,7 +128,7 @@ class PilotWebsocketApi:
         websocket_api.async_register_command(
             self._hass,
             f"{self._prefix}/subscribe",
-            self._subscribe,
+            websocket_api.require_admin(self._subscribe),
             websocket_api.BASE_COMMAND_MESSAGE_SCHEMA.extend(
                 {vol.Required("type"): f"{self._prefix}/subscribe"}
             ),
@@ -139,11 +141,14 @@ class PilotWebsocketApi:
         async def _run(
             hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
         ) -> None:
+            _LOGGER.debug("START panel command (type=%s)", msg["type"])
             try:
                 result = await handler(connection, msg)
             except ValueError as error:
+                _LOGGER.warning("END panel command refused (type=%s, error=%s)", msg["type"], error)
                 connection.send_error(msg["id"], "invalid", str(error))
                 return
+            _LOGGER.debug("END panel command (type=%s)", msg["type"])
             connection.send_result(msg["id"], result)
 
         return _run
