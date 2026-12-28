@@ -47,7 +47,8 @@ and removes what it installed before it reports:
   attributes of `docs/reference/entities.md`. Adding is free; renaming or removing a kind, a category or an
   attribute means changing Vivid Cards too: say so in the pull request and the changelog.
 - Websocket commands are for administrators (`require_admin`), like the panel; a new command is added to
-  `tests/api/test_websocket.py`.
+  `tests/api/test_websocket.py`. So is erasing a memory (`vivid_pilot.forget`); saving and restoring are open
+  to every user, and a call without a user (an automation) always passes.
 - Imports go down the layers of `docs/architecture.md`, through facades; only `runtime.py` assembles, settings
   are injected through constructors. Logs narrate `START <operation> (key=value)` / `END …`, no secrets.
 - Tooling, on purpose: the standard `logging` module (users set levels in `configuration.yaml`) and no extra
@@ -55,8 +56,10 @@ and removes what it installed before it reports:
 - This repository is public: no personal data (names, real device or entity ids, addresses, positions, tokens)
   in code, demo data, tests or documentation: examples are made up.
 - Authorship: commits and PRs show only **Florian Barre** (`94544310+Florian-BARRE@users.noreply.github.com`),
-  `commit.gpgsign false`. No Claude co-author trailer, session link or "Generated with" line.
-- Work on `feature/…` branches; merge to `main` only after Flo has validated the real rendering.
+  `commit.gpgsign false`. No agent signature in this repository: no `Agent:` trailer, no co-author trailer,
+  no mention of Claude or of any assistant, no session link or "Generated with" line, in a commit or a PR.
+- Work on a branch of its own, never on `main`; merge to `main` only after the owner has validated the real
+  rendering.
 - The version lives in `manifest.json`; `pyproject.toml` and `frontend/package.json` match it. On `main`, a new
   version with its `CHANGELOG.md` entry publishes a release (`auto-release.yml`): change it only with the owner's
   agreement. A change of a workflow in `.github/` is the owner's to merge.
