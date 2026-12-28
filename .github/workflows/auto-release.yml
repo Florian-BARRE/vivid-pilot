@@ -2,7 +2,10 @@
 # Automatic release: when main carries a manifest version that has no tag yet,
 # run the quality gate (check.yml), then build the panel, zip the integration
 # folder (HACS zip_release) and publish the release vX.Y.Z with the matching
-# CHANGELOG entry as notes. Nothing is published when the gate fails.
+# CHANGELOG entry as notes. Nothing is published when the gate fails or when
+# the CHANGELOG has no entry for the version. A semver pre-release version
+# (0.8.0-beta.1) becomes a GitHub pre-release: HACS shows it only with "Show
+# beta versions". One release runs at a time.
 # Actions are pinned to a commit; the comment names the version.
 
 name: auto-release
@@ -14,6 +17,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: auto-release
+  cancel-in-progress: false
+
 jobs:
   check:
     uses: ./.github/workflows/check.yml
@@ -24,7 +31,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -43,7 +50,7 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.tag.outputs.exists == 'false'
         with:
           node-version: 22
@@ -65,9 +72,13 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.value }}
         run: |
-          awk -v v="## $VERSION" \
+          awk -v v="## [$VERSION]" \
             '$0 ~ "^## " { if (found) exit; if (index($0, v) == 1) found=1; next } found' \
             CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "CHANGELOG.md has no entry for $VERSION" >&2
+            exit 1
+          fi
 
       - name: Publish
         if: steps.tag.outputs.exists == 'false'
@@ -75,5 +86,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.value }}
         run: |
+          prerelease=()
+          if [[ "$VERSION" == *-* ]]; then prerelease=(--prerelease); fi
           gh release create "v$VERSION" vivid_pilot.zip \
-            --title "v$VERSION" --notes-file notes.md
+            --target "$GITHUB_SHA" \
+            --title "v$VERSION" --notes-file notes.md \
+            "${prerelease[@]}"
