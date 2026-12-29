@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **House packages behind the sign-in**: the file of the 3D house card of Vivid Cards can now sit in `vivid_pilot/houses/` in Home Assistant's configuration folder and be read at `/api/vivid_pilot/house/<name>.zip` by signed-in users only, administrators or not. Home Assistant's `www` folder is readable by anyone who knows the address, and its media folder refuses such a file. A restart of Home Assistant is needed after the update; see [house packages](docs/guides/vivid-cards.md#house-packages).
+
 ## [0.7.2] - 2026-12-28
 
 ### Changed

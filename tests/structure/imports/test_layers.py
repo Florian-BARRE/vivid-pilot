@@ -19,6 +19,7 @@ ALLOWED: dict[str, frozenset[str]] = {
     "tree": frozenset(),
     "storage": frozenset(),
     "panel": frozenset(),
+    "house": frozenset(),
     "messaging": frozenset(),
     "nodes": frozenset({"tree"}),
     "power": frozenset({"nodes", "tree"}),

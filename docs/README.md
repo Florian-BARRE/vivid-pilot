@@ -39,7 +39,7 @@ with the [installation](../README.md#installation).
 | Page                                         | What it covers                                                         |
 | -------------------------------------------- | ---------------------------------------------------------------------- |
 | [The panel](guides/panel.md)                 | A tour of the sidebar panel: tree, graph, device sheet, memories, tools |
-| [With Vivid Cards](guides/vivid-cards.md)    | Which card shows what, and how a card picks a room or a group          |
+| [With Vivid Cards](guides/vivid-cards.md)    | Which card shows what, how a card picks a room or a group, house packages |
 | [Troubleshooting](guides/troubleshooting.md) | A device in the wrong room, a power counted twice, an empty memory…    |
 
 ## Development

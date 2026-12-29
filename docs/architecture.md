@@ -23,6 +23,7 @@ Vivid Pilot scans the Home Assistant registries, groups devices by room (HA area
 - Sidebar panel (admin only): a Lit web component registered with `panel_custom`, served from `custom_components/vivid_pilot/frontend`, talking to the integration through websocket commands (`vivid_pilot/…`). The commands are for administrators too: any other user gets `unauthorized`. One tab per module.
 - `PilotStore` (`helpers.storage.Store`, `.storage/vivid_pilot`): overrides, settings and room memories.
 - `PilotRuntime`: composition root; builds and starts every module.
+- `HousePackageView` (`house/`): `GET /api/vivid_pilot/house/<name>.zip` serves the house packages of the Vivid Cards 3D card from `<config>/vivid_pilot/houses/`, to signed-in users only (any user, not only administrators: a dashboard is shown to everyone). It only reads: one flat folder, names of a fixed shape, 100 MB at most. The address is part of the card contract: see [house packages](guides/vivid-cards.md#house-packages).
 - Tree engine: a `PilotTree` recomputes all → rooms and labels → categories → entities from the registries and the overrides, then adds or removes generated entities.
 
 ## Layers
@@ -31,7 +32,7 @@ Each sub-package imports only the ones below it, always through their facade (`_
 
 | Sub-package | May import |
 |---|---|
-| `tree`, `storage`, `panel`, `messaging` | none |
+| `tree`, `storage`, `panel`, `house`, `messaging` | none |
 | `nodes` | `tree` |
 | `power` | `nodes`, `tree` |
 | `memory` | `nodes`, `storage` |
