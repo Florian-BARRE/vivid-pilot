@@ -1,8 +1,9 @@
 # ====== Code Summary ======
 # PilotTree: keeps the current HomeTree up to date. It builds the tree once
 # on start, rebuilds it (debounced) whenever the entity, device, area or label
-# registry changes or an entity is provided again after an absence, and
-# notifies subscribers (e.g. the panel) of each new tree.
+# registry changes, an entity is provided again after an absence or an
+# integration finishes loading, and notifies subscribers (e.g. the panel) of
+# each new tree.
 
 from __future__ import annotations
 
@@ -11,6 +12,12 @@ import logging
 from collections.abc import Callable, Mapping, Set
 from typing import Any
 
+from homeassistant.config_entries import (
+    SIGNAL_CONFIG_ENTRY_CHANGED,
+    ConfigEntry,
+    ConfigEntryChange,
+    ConfigEntryState,
+)
 from homeassistant.const import EVENT_HOMEASSISTANT_STARTED, EVENT_STATE_CHANGED
 from homeassistant.core import (
     CALLBACK_TYPE,
@@ -24,6 +31,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import label_registry as lr
 from homeassistant.helpers.debounce import Debouncer
+from homeassistant.helpers.dispatcher import async_dispatcher_connect
 
 from .builder import TreeBuilder
 from .leaves import is_restored
@@ -83,6 +91,11 @@ class PilotTree:
                 EVENT_STATE_CHANGED, self._on_change, event_filter=self._is_return
             )
         )
+        # Entities kept while their integration was not loaded leave if it loads
+        # without them: again no registry changes.
+        self._unsubscribers.append(
+            async_dispatcher_connect(self._hass, SIGNAL_CONFIG_ENTRY_CHANGED, self._on_config_entry)
+        )
         # At boot other integrations are still loading (their entities look
         # "restored"): rebuild once Home Assistant has fully started.
         if not self._hass.is_running:
@@ -126,6 +139,16 @@ class PilotTree:
     @callback
     def _on_change(self, _event: Event[Any]) -> None:
         """A registry changed: schedule a debounced rebuild."""
+        self._schedule_rebuild()
+
+    @callback
+    def _on_config_entry(self, _change: ConfigEntryChange, entry: ConfigEntry) -> None:
+        """An integration is loaded: what it does not provide is now known."""
+        if entry.state is ConfigEntryState.LOADED:
+            self._schedule_rebuild()
+
+    @callback
+    def _schedule_rebuild(self) -> None:
         self._hass.async_create_task(self._debouncer.async_call())
 
     @staticmethod

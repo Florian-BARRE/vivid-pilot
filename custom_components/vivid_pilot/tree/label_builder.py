@@ -75,8 +75,8 @@ class LabelBuilder:
             device = devices.async_get(entry.device_id) if entry.device_id else None
             if not entry.labels and not (device and device.labels):
                 continue
-            # Unlike in a room, an entity whose integration is not loaded stays a
-            # member: a phone without news is an unknown position, not an absence.
+            # Unlike in a room, an entity its loaded integration no longer provides
+            # stays a member: a phone without news is an unknown position, not an absence.
             if self._detector.is_candidate(entry):
                 found.append((entry, device))
         return found
