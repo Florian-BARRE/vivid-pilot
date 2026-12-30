@@ -5120,7 +5120,7 @@ wheels = [
 
 [[package]]
 name = "vivid-pilot"
-version = "0.7.2"
+version = "0.8.0b2"
 source = { virtual = "." }
 
 [package.dev-dependencies]

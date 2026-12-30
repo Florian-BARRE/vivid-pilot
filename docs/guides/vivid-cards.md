@@ -44,6 +44,36 @@ pilot: salon__led     # the LEDs of the Salon
 | Climate                                | [Climate badges](https://github.com/Florian-BARRE/vivid-cards/blob/main/docs/badges/climate-badges.md), [climate card](https://github.com/Florian-BARRE/vivid-cards/blob/main/docs/cards/climate.md) |
 | Energy per room                        | [Electricity cards](https://github.com/Florian-BARRE/vivid-cards/blob/main/docs/guides/electricity.md)      |
 
+## House packages
+
+The 3D house card of Vivid Cards shows a **house package**: one `.zip` with the
+3D model of the home and the list of what is in it. Such a file tells a lot
+about a home, and Home Assistant has no place for it that asks for a sign-in:
+its `www` folder (`/local/…`) is readable by anyone who knows the address, and
+its media folder only takes sounds, videos and pictures. Vivid Pilot serves it
+instead, to signed-in users only.
+
+1. Create the folder `vivid_pilot/houses/` in Home Assistant's configuration
+   folder (the one that holds `configuration.yaml`) and put the package in it,
+   with the Samba, File editor or SSH app. No restart is needed for a file.
+2. In the card, give the address `/api/vivid_pilot/house/<name>.zip`.
+
+```yaml
+type: custom:vivid-house-3d-card
+package: /api/vivid_pilot/house/my-home.zip
+```
+
+| Rule | Value |
+| --- | --- |
+| Who reads a package | Any signed-in user of this Home Assistant, administrator or not; nobody else |
+| Name of a file | Lower-case letters, digits, `-` and `_`, then `.zip` (64 characters before the extension at most); no sub-folder |
+| Size | 100 MB at most, the bound of the card |
+| Answers | `401` without a sign-in, `404` for a name that is not a package of the folder, `413` over the size |
+
+The card reads the address with the account that is signed in: no token is
+typed or stored. A package is protected, not encrypted: it is part of Home
+Assistant's backups, and a copy left in `www` stays public — remove it.
+
 ## Label groups
 
 [Label groups](../concepts/labels.md) have no card of their own yet: use them in

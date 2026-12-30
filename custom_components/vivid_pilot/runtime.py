@@ -3,7 +3,8 @@
 # object once with its injected settings, wires them together and drives
 # them: each new tree updates the power model, the memories and the
 # generated entities, then refreshes the panel. Any state
-# change of a tree entity refreshes the generated entities.
+# change of a tree entity refreshes the generated entities. It also adds the
+# signed-in view of the house packages.
 
 from __future__ import annotations
 
@@ -25,6 +26,10 @@ from .const import (
     ENERGY_INTERVAL_SECONDS,
     EXCLUDED_PLATFORMS,
     HOME_DEVICE_NAMES,
+    HOUSE_PACKAGE_FOLDER,
+    HOUSE_PACKAGE_MAX_BYTES,
+    HOUSE_PACKAGE_URL,
+    HOUSE_PACKAGE_VIEW_NAME,
     MEMORY_DEBOUNCE_SECONDS,
     MESSAGE_TIMEOUT_SECONDS,
     PANEL_BUNDLE_FILE,
@@ -43,6 +48,7 @@ from .const import (
 )
 from .control import GroupController
 from .entities import FACTORIES, EntityCatalog, EntitySpec, EntitySync, PilotContext
+from .house import HousePackageSettings, HousePackageView
 from .language import in_language
 from .memory import MemoryEngine
 from .messaging import GroupMessenger, MobileAppActions
@@ -79,6 +85,7 @@ class PilotRuntime:
     entities: EntitySync
     hub: PanelHub
     panel: PanelRegistrar
+    house: HousePackageView
     api: PilotWebsocketApi
     services: PilotServices
     notify_service: NotifyService
@@ -149,6 +156,15 @@ class PilotRuntime:
                 version=version,
             ),
         )
+        house = HousePackageView(
+            hass,
+            HousePackageSettings(
+                url=HOUSE_PACKAGE_URL,
+                view_name=HOUSE_PACKAGE_VIEW_NAME,
+                folder=Path(hass.config.path(HOUSE_PACKAGE_FOLDER)),
+                max_bytes=HOUSE_PACKAGE_MAX_BYTES,
+            ),
+        )
         runtime = cls(
             hass=hass,
             version=version,
@@ -162,6 +178,7 @@ class PilotRuntime:
             entities=EntitySync(hass, context, FACTORIES),
             hub=hub,
             panel=panel,
+            house=house,
             api=None,  # type: ignore[arg-type]  # set right below (needs the runtime)
             services=None,  # type: ignore[arg-type]
             notify_service=None,  # type: ignore[arg-type]
@@ -185,6 +202,7 @@ class PilotRuntime:
         self.services.register()
         self.notify_service.register()
         await self.panel.register()
+        self.house.add_route()
         _LOGGER.info("END vivid_pilot runtime start (rooms=%d)", len(self.tree.tree.rooms))
 
     async def async_stop(self) -> None:

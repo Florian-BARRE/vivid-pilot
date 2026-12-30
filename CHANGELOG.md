@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.8.0-beta.2] - 2026-12-30
+
+### Fixed
+
+- **A device that was away comes back into its groups.** A light unplugged while Home Assistant restarted, or while its integration reloaded, left its room's groups, totals and memories, and did not return with the device until the next change of a room, a device or a label. It now stays a member while its integration is not loaded, and an entity that did leave joins again as soon as it is back.
+
+## [0.8.0-beta.1] - 2026-12-29
+
+### Added
+
+- **House packages behind the sign-in**: the file of the 3D house card of Vivid Cards can now sit in `vivid_pilot/houses/` in Home Assistant's configuration folder and be read at `/api/vivid_pilot/house/<name>.zip` by signed-in users only, administrators or not. Home Assistant's `www` folder is readable by anyone who knows the address, and its media folder refuses such a file. A restart of Home Assistant is needed after the update; see [house packages](docs/guides/vivid-cards.md#house-packages).
+
 ## [0.7.2] - 2026-12-28
 
 ### Changed

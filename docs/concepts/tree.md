@@ -29,6 +29,9 @@ flowchart LR
 - **Live**: add a lamp to the *Salon* area and it joins the Salon's lamps at
   once, without a restart. Entity, device, area and label changes all rebuild the
   tree.
+- **An absence is not a departure**: an unplugged device stays in its groups,
+  unavailable, even if Home Assistant restarts meanwhile. An entity its loaded
+  integration no longer provides leaves the tree, and joins again if it returns.
 - **Labels** are a second way to gather devices, beside the rooms: see
   [label groups](labels.md).
 

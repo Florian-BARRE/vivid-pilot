@@ -24,6 +24,16 @@ PANEL_STATIC_URL: Final = "/vivid_pilot_static"
 PANEL_BUNDLE_FILE: Final = "vivid-pilot-panel.js"
 PANEL_FRONTEND_DIR: Final = "frontend"
 
+# ====== House packages ======
+# The zip a Vivid Cards 3D card shows, served to signed-in users only. The URL
+# is part of the card contract: Vivid Cards accepts it as a package address.
+HOUSE_PACKAGE_URL: Final = "/api/vivid_pilot/house"
+HOUSE_PACKAGE_VIEW_NAME: Final = "api:vivid_pilot:house"
+# Folder of the packages, under Home Assistant's configuration folder.
+HOUSE_PACKAGE_FOLDER: Final = "vivid_pilot/houses"
+# The largest package Vivid Cards opens.
+HOUSE_PACKAGE_MAX_BYTES: Final = 100 * 1024 * 1024
+
 # ====== Websocket API ======
 # Commands are "vivid_pilot/<name>"; see api/websocket.py for the list.
 WS_PREFIX: Final = DOMAIN

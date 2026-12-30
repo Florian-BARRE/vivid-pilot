@@ -21,6 +21,7 @@ cd frontend && npm ci         # the panel
 | `├── config_flow.py` | One confirmation step; settings live in the panel |
 | `├── storage/` | `PilotStore` — the only persistence point (`.storage/vivid_pilot`) |
 | `├── panel/` | `PanelRegistrar` — serves the bundle, adds the sidebar panel |
+| `├── house/` | `HousePackageView` — serves the house packages of the 3D card to signed-in users |
 | `├── api/` | `PilotWebsocketApi` — commands called by the panel, administrators only |
 | `├── tree/` | Categories, `CategoryDetector`, `TreeBuilder`, live `PilotTree` (all → room → category → entities), `LabelBuilder` (label groups) |
 | `├── nodes/` | `NodeKey` (all / room / label / category), `NodeSettings`, `NodeMembers` (group and memory members) |

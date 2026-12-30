@@ -14,7 +14,7 @@ Vivid Pilot scans the Home Assistant registries, groups devices by room (HA area
 2. **Corrections always win** over detection; they are stored and survive restarts and rescans.
 3. **Area membership, never ids or names.** A device belongs to a room because it is in that area (an entity's own area wins over its device's). Roles come from the registries: platform, device class, supported features. Generated entities are attached to the room's area too, and are found by area + role.
    Labels are the one other way to gather devices, and the user's own choice: see [label groups](#label-groups).
-4. **Live.** Entity, device, area and label registry updates trigger a recompute; a lamp added to the "Living room" area joins it without a restart.
+4. **Live.** Entity, device, area and label registry updates trigger a recompute; a lamp added to the "Living room" area joins it without a restart. An entity whose integration is not loaded stays; one its loaded integration no longer provides leaves. Neither changes a registry, so an integration that finishes loading and an entity that returns trigger a recompute too.
 5. **Modular.** Independent modules: Rooms, Memory & scenes, then Utilities. Automations stay in Home Assistant: they use the generated groups, scenes and aggregates. A new module never changes the others.
 
 ## Building blocks
@@ -23,6 +23,7 @@ Vivid Pilot scans the Home Assistant registries, groups devices by room (HA area
 - Sidebar panel (admin only): a Lit web component registered with `panel_custom`, served from `custom_components/vivid_pilot/frontend`, talking to the integration through websocket commands (`vivid_pilot/…`). The commands are for administrators too: any other user gets `unauthorized`. One tab per module.
 - `PilotStore` (`helpers.storage.Store`, `.storage/vivid_pilot`): overrides, settings and room memories.
 - `PilotRuntime`: composition root; builds and starts every module.
+- `HousePackageView` (`house/`): `GET /api/vivid_pilot/house/<name>.zip` serves the house packages of the Vivid Cards 3D card from `<config>/vivid_pilot/houses/`, to signed-in users only (any user, not only administrators: a dashboard is shown to everyone). It only reads: one flat folder, names of a fixed shape, 100 MB at most. The address is part of the card contract: see [house packages](guides/vivid-cards.md#house-packages).
 - Tree engine: a `PilotTree` recomputes all → rooms and labels → categories → entities from the registries and the overrides, then adds or removes generated entities.
 
 ## Layers
@@ -31,7 +32,7 @@ Each sub-package imports only the ones below it, always through their facade (`_
 
 | Sub-package | May import |
 |---|---|
-| `tree`, `storage`, `panel`, `messaging` | none |
+| `tree`, `storage`, `panel`, `house`, `messaging` | none |
 | `nodes` | `tree` |
 | `power` | `nodes`, `tree` |
 | `memory` | `nodes`, `storage` |
