@@ -14,7 +14,7 @@ Vivid Pilot scans the Home Assistant registries, groups devices by room (HA area
 2. **Corrections always win** over detection; they are stored and survive restarts and rescans.
 3. **Area membership, never ids or names.** A device belongs to a room because it is in that area (an entity's own area wins over its device's). Roles come from the registries: platform, device class, supported features. Generated entities are attached to the room's area too, and are found by area + role.
    Labels are the one other way to gather devices, and the user's own choice: see [label groups](#label-groups).
-4. **Live.** Entity, device, area and label registry updates trigger a recompute; a lamp added to the "Living room" area joins it without a restart.
+4. **Live.** Entity, device, area and label registry updates trigger a recompute; a lamp added to the "Living room" area joins it without a restart. An entity whose integration is not loaded stays; one its loaded integration no longer provides leaves. Neither changes a registry, so an integration that finishes loading and an entity that returns trigger a recompute too.
 5. **Modular.** Independent modules: Rooms, Memory & scenes, then Utilities. Automations stay in Home Assistant: they use the generated groups, scenes and aggregates. A new module never changes the others.
 
 ## Building blocks

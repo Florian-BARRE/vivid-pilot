@@ -9,7 +9,8 @@ from collections import defaultdict
 from collections.abc import Callable, Iterable, Mapping
 from typing import Any
 
-from homeassistant.core import HomeAssistant
+from homeassistant.config_entries import ConfigEntryState
+from homeassistant.core import HomeAssistant, State
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
@@ -18,6 +19,14 @@ from .detector import Detection
 from .model import CategoryNode, TreeLeaf
 
 type Detect = Callable[[er.RegistryEntry], Detection | None]
+
+# Home Assistant marks so the placeholder state of an entity nothing provides.
+_ATTR_RESTORED = "restored"
+
+
+def is_restored(state: State | None) -> bool:
+    """True for the placeholder Home Assistant writes for an entity not provided."""
+    return state is not None and bool(state.attributes.get(_ATTR_RESTORED))
 
 
 class LeafFactory:
@@ -57,10 +66,18 @@ class LeafFactory:
             options=options,
         )
 
-    def is_orphan(self, entity_id: str) -> bool:
-        """True for a registry entry no integration provides any more."""
-        state = self._hass.states.get(entity_id)
-        return state is not None and bool(state.attributes.get("restored"))
+    def is_orphan(self, entry: er.RegistryEntry) -> bool:
+        """True for a registry entry its integration no longer provides.
+
+        While the integration itself is not loaded (device unplugged during a
+        restart, reload in progress), nothing says the entity is gone: it stays.
+        """
+        if not is_restored(self._hass.states.get(entry.entity_id)):
+            return False
+        if entry.config_entry_id is None:
+            return True
+        source = self._hass.config_entries.async_get_entry(entry.config_entry_id)
+        return source is None or source.state is ConfigEntryState.LOADED
 
     @staticmethod
     def sort(leaves: Iterable[TreeLeaf]) -> tuple[TreeLeaf, ...]:

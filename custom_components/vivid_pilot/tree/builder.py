@@ -50,7 +50,7 @@ class TreeBuilder:
         ignored: list[TreeLeaf] = []
         for entry in entities.entities.values():
             override = overrides.get(entry.entity_id, {})
-            if not self._is_shown(entry, override) or self._leaves.is_orphan(entry.entity_id):
+            if not self._is_shown(entry, override) or self._leaves.is_orphan(entry):
                 continue
             device = devices.async_get(entry.device_id) if entry.device_id else None
             leaf = self._leaves.build(entry, device, override, self._detector.detect)
