@@ -166,6 +166,20 @@ async def test_entity_no_longer_provided_leaves_then_returns(
     assert sorted(strips.members()) == [DESK, SHELF]
 
 
+async def test_entity_gone_during_the_absence_leaves(hass: HomeAssistant, strips: Strips) -> None:
+    """Kept while its integration retries, it leaves once that one loads without it."""
+    strips.unplugged.add("desk")
+    await strips.reload("desk")
+    await strips.rebuild()
+    assert sorted(strips.members()) == [DESK, SHELF]
+
+    strips.unplugged.clear()
+    strips.dropped.add("desk")
+    assert await strips.reload("desk") is ConfigEntryState.LOADED
+    await strips.settle()
+    assert strips.members() == [SHELF]
+
+
 async def test_entity_without_config_entry_returns(hass: HomeAssistant, strips: Strips) -> None:
     """A YAML light has no config entry to ask: it leaves, and returns by its state."""
     registry = er.async_get(hass)
