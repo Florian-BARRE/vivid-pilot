@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- **A device that was away comes back into its groups.** A light unplugged while Home Assistant restarted, or while its integration reloaded, left its room's groups, totals and memories, and did not return with the device until the next change of a room, a device or a label. It now stays a member while its integration is not loaded, and an entity that did leave joins again as soon as it is back.
+
 ## [0.8.0-beta.1] - 2026-12-29
 
 ### Added
